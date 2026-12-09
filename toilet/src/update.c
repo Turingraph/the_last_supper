@@ -21,7 +21,7 @@ bool	get_bool(pthread_mutex_t *mutex, bool src)
 	return (dst);
 }
 
-void	set_long(pthread_mutex_t *mutex, long *dst, long src)
+void	set_size_t(pthread_mutex_t *mutex, size_t *dst, size_t src)
 {
 	if (mutex == NULL || dst == NULL)
 		return ;
@@ -30,9 +30,9 @@ void	set_long(pthread_mutex_t *mutex, long *dst, long src)
 	pthread_mutex_unlock(mutex);
 }
 
-long	get_long(pthread_mutex_t *mutex, long src)
+size_t	get_size_t(pthread_mutex_t *mutex, size_t src)
 {
-	long	dst;
+	size_t	dst;
 
 	if (mutex == NULL)
 		return (false);
@@ -45,7 +45,7 @@ long	get_long(pthread_mutex_t *mutex, long src)
 void	write_pthstr(pthread_mutex_t *mutex, const char *str, int fd)
 {
 	if (mutex == NULL || str == NULL)
-		return (false);
+		return ;
 	pthread_mutex_lock(mutex);
 	write(fd, str, f_strlen(str));
 	pthread_mutex_unlock(mutex);

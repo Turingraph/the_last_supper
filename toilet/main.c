@@ -1,49 +1,37 @@
 #include "src/src.h"
 #include <sys/time.h>
 
-size_t	get_current_time(void)
+bool	toilet_emb(const t_toilet_user *dst)
 {
-	struct timeval	time;
-
-	if (gettimeofday(&time, NULL) == -1)
-		write(2, "gettimeofday() error\n", 22);
-	return ((size_t)(time.tv_sec * 1000 + time.tv_usec / 1000));
+	if (dst == NULL
+		|| get_time() - get_last_time(dst) > get_size_t(dst->update_lock, dst->time_to_wait))
+		return (true);
+	return (false);
 }
 
 void	*toilet_user_action(void *args)
 {
 	t_toilet_user	*dst;
-	size_t			current;
 	size_t			i;
 
-	current = get_current_time();
 	dst = (t_toilet_user *)args;
 	i = 0;
-	while (dst->is_continue[0] && i < 100)
+	while (get_is_continue((const t_toilet_user *)dst) && i < 100)
 	{
-		if (get_current_time() - current > dst->toilet_time.time_to_wait)
+		write_toilet_action((const t_toilet_user *)dst, E_WAIT, get_time());
+		pthread_mutex_lock(dst->toilet_lock);
+		write_toilet_action((const t_toilet_user *)dst, E_TOILET, get_time());
+		wait_until(get_time() + dst->time_to_poop);
+		pthread_mutex_unlock(dst->toilet_lock);
+		if (toilet_emb((const t_toilet_user *)dst))
+			break;
+		else
 		{
-			pthread_mutex_lock(dst->mutex);
-			ft_putnbr_fd(dst->id, 1, "0123456789", 1);
-			write(1, " make embarrassing mistake.\n", 28);
-			dst->is_continue[0] = false;
-			pthread_mutex_unlock(dst->mutex);
-		}
-		else if (dst->is_continue[0])
-		{
-			pthread_mutex_lock(dst->mutex);
-			ft_putnbr_fd(i, 1, "0123456789", 1);
-			write(1, "\t", 1);
-			ft_putnbr_fd(dst->id, 1, "0123456789", 1);
-			write(1, " go to toilet.\n", 15);
-			usleep(dst->toilet_time.time_to_poop);
-			ft_putnbr_fd(i, 1, "0123456789", 1);
-			write(1, "\t", 1);
-			ft_putnbr_fd(dst->id, 1, "0123456789", 1);
-			write(1, " stop use toilet.\n", 18);
-			pthread_mutex_unlock(dst->mutex);
-			usleep(dst->toilet_time.time_to_free);
-			current = get_current_time();
+			write_toilet_action((const t_toilet_user *)dst, E_GOOUT, get_time());
+			set_num_pth_toilet(dst);
+			while (get_num_pth_toilet((const t_toilet_user *)dst) != dst->num_pth)
+				usleep(500);
+			set_last_time(dst);
 		}
 		i += 1;
 	}
@@ -51,19 +39,21 @@ void	*toilet_user_action(void *args)
 }
 
 void	toilet_main(size_t queue_length,
-	size_t time_to_poop, size_t time_to_free, size_t time_to_wait)
+	size_t time_to_poop, size_t time_to_free)
 {
 	pthread_t		*pths;
 	t_toilet_user	*toilet_users;
 	size_t			i;
+	size_t			num_pth_toilet;
 
 	if (queue_length < 2)
 		return ;
 	pths = malloc(sizeof(pthread_t) * queue_length);
 	if (pths == NULL)
 		return ;
+	num_pth_toilet = 0;
 	toilet_users = create_toilet_user_args(queue_length,
-			time_to_poop, time_to_free, time_to_wait);
+			time_to_poop, time_to_free, &num_pth_toilet);
 	i = 0;
 	while (i < queue_length)
 	{
@@ -85,9 +75,8 @@ int	main(int len, char **str)
 	int	queue_length;
 	int	time_to_poop;
 	int	time_to_free;
-	int	time_to_wait;
 
-	if (len < 5)
+	if (len < 4)
 		return (0);
 	queue_length = f_abs(f_atoi((const char *)str[1], NULL, "0123456789",
 				f_strlen((const char *)str[1])));
@@ -95,14 +84,12 @@ int	main(int len, char **str)
 				f_strlen((const char *)str[2])));
 	time_to_free = f_abs(f_atoi((const char *)str[3], NULL, "0123456789",
 				f_strlen((const char *)str[3])));
-	time_to_wait = f_abs(f_atoi((const char *)str[4], NULL, "0123456789",
-				f_strlen((const char *)str[4])));
 	toilet_main((size_t)queue_length, (size_t)time_to_poop,
-		(size_t)time_to_free, (size_t)time_to_wait);
+		(size_t)time_to_free);
 	return (0);
 }
 
 /*
 valgrind --leak-check=full --show-leak-kinds=all ./out/main.out 10 100 100 5000
-./out/main.out 10 100 100 5000
+./out/main.out 3 10 100
 */

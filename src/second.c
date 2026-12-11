@@ -59,7 +59,7 @@ int	main(void)
 	last = 0;
 	start = get_time();
 	i = 0;
-	while (i < 1000 && ((get_time() - start - last < 30 && i > 0) || i == 0))
+	while (i < 1000 && ((get_time() - start - last < 300 && i > 0) || i == 0))
 	{
 		if (i > 0)
 			write_result(i, get_time() - start, last, 10000 * (i - 1) / 1000);
@@ -69,7 +69,7 @@ int	main(void)
 		usleep(10000 * i);
 		i += 1;
 	}
-	return (i);
+	return (0);
 }
 
 /*

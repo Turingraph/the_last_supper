@@ -66,4 +66,5 @@ int	main(int len, char **str)
 
 /*
 valgrind --leak-check=full --show-leak-kinds=all ./out/main.out 10 100 300
+valgrind --tool=helgrind ./out/main.out 10 100 300
 */

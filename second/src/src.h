@@ -94,10 +94,10 @@ bool			schrodinger_time(t_agent *agent);
 // update.c
 
 void			set_bool(pthread_mutex_t *mutex, bool *dst, bool src);
-bool			get_bool(pthread_mutex_t *mutex, bool src);
+bool			get_bool(pthread_mutex_t *mutex, bool *src);
 void			set_uint64(pthread_mutex_t *mutex, u_int64_t *dst,
 					u_int64_t src);
-u_int64_t		get_uint64(pthread_mutex_t *mutex, u_int64_t src);
+u_int64_t		get_uint64(pthread_mutex_t *mutex, u_int64_t *src);
 
 // utils.c
 
@@ -106,7 +106,7 @@ size_t			ft_strlen(const char *str);
 // write.c
 
 size_t			ft_putnbr_fd(int n, int fd, const char *base, size_t digits);
-void			write_args_results(t_agent *src, size_t ith, size_t wait);
+void			write_args_hbd(t_agent *src, size_t ith, size_t wait);
 void			write_args_die(t_agent *src);
 
 #endif

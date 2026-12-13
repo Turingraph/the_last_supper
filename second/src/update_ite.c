@@ -4,7 +4,7 @@ u_int64_t	get_agent_ite(t_agent *src)
 {
 	if (src == NULL)
 		return (0);
-	return (get_uint64(&src->lock_ite, src->record_ite.ite));
+	return (get_uint64(&src->lock_ite, &src->record_ite.ite));
 }
 
 void	set_agent_ite(t_agent *src)
@@ -37,5 +37,5 @@ bool	schrodinger_alive(t_agent *src)
 {
 	if (src == NULL)
 		return (false);
-	return (get_bool(&src->lock_alive, src->alive));
+	return (get_bool(&src->lock_alive, &src->alive));
 }

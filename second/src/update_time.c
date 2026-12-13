@@ -4,14 +4,14 @@ u_int64_t	get_time_start(t_agent *src)
 {
 	if (src == NULL)
 		return (0);
-	return (get_uint64(&src->lock_time, src->record_time.start));
+	return (get_uint64(&src->lock_time, &src->record_time.start));
 }
 
 u_int64_t	get_time_last(t_agent *src)
 {
 	if (src == NULL)
 		return (0);
-	return (get_uint64(&src->lock_time, src->record_time.last));
+	return (get_uint64(&src->lock_time, &src->record_time.last));
 }
 
 void	set_time_start(t_agent *dst)

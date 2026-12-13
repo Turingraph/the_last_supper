@@ -133,4 +133,5 @@ int	main(void)
 /*
 cc -Wall -Wextra -Werror add2k.c
 valgrind --leak-check=full --show-leak-kinds=all ./a.out
+valgrind --tool=helgrind ./a.out
 */

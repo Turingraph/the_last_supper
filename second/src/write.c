@@ -80,7 +80,7 @@ size_t	ft_putnbr_fd(int n, int fd, const char *base, size_t digits)
 // get_time() - start = last + 10000 * (i - 1) / 1000
 // now = last + wait
 
-void	write_args_results(t_agent *src, size_t ith, size_t wait)
+void	write_args_hbd(t_agent *src, size_t ith, size_t wait)
 {
 	if (src == NULL || src->lock == NULL)
 		return ;
@@ -94,6 +94,7 @@ void	write_args_results(t_agent *src, size_t ith, size_t wait)
 	ft_putnbr_fd(src->record_time.last, 1, "0123456789", 1);
 	write(1, "\t+ ", 3);
 	ft_putnbr_fd(wait, 1, "0123456789", 1);
+	write(1, "\n", 1);
 	pthread_mutex_unlock(&src->lock->lock_write);
 }
 

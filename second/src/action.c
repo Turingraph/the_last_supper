@@ -58,7 +58,7 @@ void	*action_agent(void *input)
 		if (get_agent_ite((t_agent *)agent) > 0)
 			write_wait = get_agent_ite((t_agent *)agent) - (u_int64_t)1;
 		write_wait *= 10;
-		write_args_results((t_agent *)agent,
+		write_args_hbd((t_agent *)agent,
 			get_agent_ite((t_agent *)agent), write_wait);
 		set_time_last(agent);
 		usleep(10000 * get_agent_ite((t_agent *)agent));

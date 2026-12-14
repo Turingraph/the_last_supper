@@ -85,16 +85,19 @@ void	write_args_hbd(t_agent *src, size_t ith, size_t wait)
 	if (src == NULL || src->lock == NULL)
 		return ;
 	pthread_mutex_lock(&src->lock->lock_write);
-	ft_putnbr_fd(src->id, 1, "0123456789", 1);
-	write(1, ".\t", 2);
-	ft_putnbr_fd(ith, 1, "0123456789", 1);
-	write(1, ".\t", 2);
-	ft_putnbr_fd(get_time() - src->record_time.start, 1, "0123456789", 1);
-	write(1, "\t= ", 3);
-	ft_putnbr_fd(src->record_time.last, 1, "0123456789", 1);
-	write(1, "\t+ ", 3);
-	ft_putnbr_fd(wait, 1, "0123456789", 1);
-	write(1, "\n", 1);
+	if (schrodinger_alive(src))
+	{
+		ft_putnbr_fd(src->id, 1, "0123456789", 1);
+		write(1, ".\t", 2);
+		ft_putnbr_fd(ith, 1, "0123456789", 1);
+		write(1, "th\t", 3);
+		ft_putnbr_fd(get_time() - src->record_time.start, 1, "0123456789", 1);
+		write(1, "\t= ", 3);
+		ft_putnbr_fd(src->record_time.last, 1, "0123456789", 1);
+		write(1, "\t+ ", 3);
+		ft_putnbr_fd(wait, 1, "0123456789", 1);
+		write(1, "\n", 1);
+	}
 	pthread_mutex_unlock(&src->lock->lock_write);
 }
 

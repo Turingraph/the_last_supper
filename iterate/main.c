@@ -26,7 +26,6 @@ bool	pthagent_join(t_agent_arr *arr, pthread_t *pth)
 	int	i;
 
 	i = -1;
-	// while (++i < (int)arr->length)
 	while (++i < (int)arr->length + 1)
 	{
 		if (0 != pthread_join(pth[i], NULL))
@@ -93,4 +92,5 @@ int	main(int len, char **str)
 /*
 valgrind --leak-check=full --show-leak-kinds=all ./out/main.out 10 10 30
 valgrind --tool=helgrind ./out/main.out 10 10 300
+./out/main.out 10 10 300
 */

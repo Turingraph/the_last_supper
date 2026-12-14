@@ -114,9 +114,9 @@ t_agents_arr	create_agents(size_t length, const char **str)
 	while (++i < (int)input.length && i - 3 < (int)dst.length)
 	{
 		if (input.arr[i] > 0)
-			dst.arr[i].record_ite.max_ite = input.arr[i];
+			dst.arr[i - 3].record_ite.max_ite = input.arr[i];
 		else
-			dst.arr[i].record_time.max_wait = -input.arr[i];
+			dst.arr[i - 3].record_time.max_wait = -input.arr[i];
 	}
 	destroy_intarr(&input);
 	return (dst);

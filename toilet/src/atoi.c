@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   atoi.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: phsottat <phsottat@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/02 12:54:49 by phsottat          #+#    #+#             */
-/*   Updated: 2026/12/07 10:19:07 by phsottat         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "src.h"
 
 // time : O(n)
@@ -49,7 +37,7 @@ long int	f_atolongi(const char *src,
 	size_t		i;
 
 	if (digits == 0)
-		digits = f_strlen(src);
+		digits = ft_strlen(src);
 	i = 0;
 	y = 0;
 	while ((is_int == NULL || *is_int != false) && *src != '\0' && i < digits)
@@ -57,11 +45,11 @@ long int	f_atolongi(const char *src,
 		y += (long int)f_atoonei(*src, base, is_int);
 		if (is_int != NULL && *is_int == false)
 			return (-1);
-		y *= f_strlen(base);
+		y *= ft_strlen(base);
 		src += 1;
 		i += 1;
 	}
-	y /= f_strlen(base);
+	y /= ft_strlen(base);
 	return (y);
 }
 
@@ -110,77 +98,42 @@ int	f_atoi(const char *src, bool *is_int, const char *base, size_t digits)
 	return ((int) y);
 }
 
-// time : O(1)
-// space: O(1)
-size_t	display_int(int fd, long x, const char *base, bool is_write)
-{
-	size_t	i;
-	long	d;
-	char	coef;
-	size_t	len;
 
-	if (base == NULL)
-		return (0);
-	i = 0;
-	len = f_strlen(base);
-	d = 1;
-	while (d < x)
-		d *= len;
-	if (d > x)
-		d /= len;
-	while (d > 0)
-	{
-		coef = base[x / d];
-		if (is_write == true)
-			write(fd, &coef, 1);
-		x = x % d;
-		d /= len;
-		i += 1;
-	}
-	return (i);
+t_intarr	destroy_intarr(t_intarr *dst)
+{
+	t_intarr	out;
+
+	out.length = 0;
+	out.arr = NULL;
+	if (dst == NULL)
+		return (out);
+	free(dst->arr);
+	dst->arr = NULL;
+	dst->length = 0;
+	return (*dst);
 }
 
-/**
- * Write an integer to a file descriptor using the specified base.
- *
- * The output is padded with the first character of base until it
- * reaches digits characters.
- *
- * time/space: O(n) / O(1)
- * 
- * status: public api
- *
- * @param n integer to write
- * @param fd file descriptor used for output
- * @param base numeric base used for representation, return 0 if base is NULL
- * @param digits minimum number of characters to write
- *
- * @return number of characters written
- */
-size_t	ft_putnbr_fd(int n, int fd, const char *base, size_t digits)
+t_intarr	create_intarr(size_t length, const char **str)
 {
-	size_t	i;
-	size_t	j;
+	t_intarr	dst;
+	bool		isint;
+	int			i;
 
-	if (base != NULL)
+	dst.arr = NULL;
+	dst.length = 0;
+	if (str == NULL || length == 0)
+		return (dst);
+	dst.arr = malloc(sizeof(int) * length);
+	if (dst.arr == NULL)
+		return (dst);
+	dst.length = length;
+	isint = true;
+	i = -1;
+	while (++i < (int)length)
 	{
-		i = 0;
-		j = 0;
-		if (n > 0)
-			j = display_int(fd, (long)n, base, 0);
-		else if (n < 0)
-		{
-			n *= -1;
-			j = display_int(fd, n, base, 0);
-			i += (size_t)write(fd, "-", 1);
-		}
-		if (j > digits)
-			j = digits;
-		while (i < digits - j)
-			i += (size_t)write(fd, base, 1);
-		if (n != 0)
-			i += display_int(fd, n, base, 1);
-		return (i);
+		dst.arr[i] = f_atoi(str[i], &isint, "0123456789", ft_strlen(str[i]));
+		if (!isint)
+			return (destroy_intarr(&dst));
 	}
-	return (0);
+	return (dst);
 }

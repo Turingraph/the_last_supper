@@ -1,95 +1,78 @@
 #include "src/src.h"
-#include <sys/time.h>
 
-bool	toilet_emb(const t_toilet_user *dst)
+bool	pthagent_create(t_agent_arr *agent_arr, pthread_t *ptharr)
 {
-	if (dst == NULL
-		|| get_time() - get_last_time(dst) > get_size_t(dst->update_lock, dst->time_to_wait))
-		return (true);
-	return (false);
-}
+	int	i;
 
-void	*toilet_user_action(void *args)
-{
-	t_toilet_user	*dst;
-	size_t			i;
-
-	dst = (t_toilet_user *)args;
-	i = 0;
-	while (get_is_continue((const t_toilet_user *)dst) && i < 100)
+	i = -1;
+	while (++i < (int)agent_arr->length)
 	{
-		write_toilet_action((const t_toilet_user *)dst, E_WAIT, get_time());
-		pthread_mutex_lock(dst->toilet_lock);
-		write_toilet_action((const t_toilet_user *)dst, E_TOILET, get_time());
-		wait_until(get_time() + dst->time_to_poop);
-		pthread_mutex_unlock(dst->toilet_lock);
-		if (toilet_emb((const t_toilet_user *)dst))
-			break;
-		else
+		if (0 != pthread_create(ptharr + i,
+				NULL, action_agent, agent_arr->arr + i))
 		{
-			write_toilet_action((const t_toilet_user *)dst, E_GOOUT, get_time());
-			set_num_pth_toilet(dst);
-			while (get_num_pth_toilet((const t_toilet_user *)dst) != dst->num_pth)
-				usleep(500);
-			set_last_time(dst);
+			free(ptharr);
+			destroy_agent_arr(agent_arr);
+			return (false);
 		}
-		i += 1;
 	}
-	return (NULL);
+	if (pthread_create(ptharr + i, NULL,
+			action_monitor, agent_arr) != 0)
+	{
+		free(ptharr);
+		destroy_agent_arr(agent_arr);
+		return (false);
+	}
+	// i += 1;
+	// if (pthread_create(ptharr + i, NULL,
+	// 		action_reset, agent_arr) != 0)
+	// {
+	// 	free(ptharr);
+	// 	destroy_agent_arr(agent_arr);
+	// 	return (false);
+	// }
+	return (true);
 }
 
-void	toilet_main(size_t queue_length,
-	size_t time_to_poop, size_t time_to_free)
+bool	pthagent_join(t_agent_arr *agent_arr, pthread_t *ptharr)
 {
-	pthread_t		*pths;
-	t_toilet_user	*toilet_users;
-	size_t			i;
-	size_t			num_pth_toilet;
+	int	i;
 
-	if (queue_length < 2)
-		return ;
-	pths = malloc(sizeof(pthread_t) * queue_length);
-	if (pths == NULL)
-		return ;
-	num_pth_toilet = 0;
-	toilet_users = create_toilet_user_args(queue_length,
-			time_to_poop, time_to_free, &num_pth_toilet);
-	i = 0;
-	while (i < queue_length)
+	i = -1;
+	while (++i < (int)agent_arr->length + 1)//2)
 	{
-		pthread_create(pths + i, NULL, toilet_user_action, toilet_users + i);
-		i += 1;
+		if (0 != pthread_join(ptharr[i], NULL))
+		{
+			free(ptharr);
+			destroy_agent_arr(agent_arr);
+			return (false);
+		}
 	}
-	i = 0;
-	while (i < queue_length)
-	{
-		pthread_join(pths[i], NULL);
-		i += 1;
-	}
-	destroy_toilet_user_args(toilet_users);
-	free(pths);
+	return (true);
 }
 
 int	main(int len, char **str)
 {
-	int	queue_length;
-	int	time_to_poop;
-	int	time_to_free;
+	t_agent_arr	agent_arr;
+	pthread_t	*ptharr;
 
 	if (len < 4)
 		return (0);
-	queue_length = f_abs(f_atoi((const char *)str[1], NULL, "0123456789",
-				f_strlen((const char *)str[1])));
-	time_to_poop = f_abs(f_atoi((const char *)str[2], NULL, "0123456789",
-				f_strlen((const char *)str[2])));
-	time_to_free = f_abs(f_atoi((const char *)str[3], NULL, "0123456789",
-				f_strlen((const char *)str[3])));
-	toilet_main((size_t)queue_length, (size_t)time_to_poop,
-		(size_t)time_to_free);
+	agent_arr = create_agents((size_t)(len - 1), (const char **)(str + 1));
+	if (agent_arr.arr == NULL || agent_arr.length == 0)
+		return (1);
+	ptharr = malloc(sizeof(pthread_t) * (agent_arr.length + 2));
+	if (ptharr == NULL)
+		return (destroy_agent_arr(&agent_arr).length + 2);
+	if (pthagent_create(&agent_arr, ptharr) == false)
+		return (3);
+	if (pthagent_join(&agent_arr, ptharr) == false)
+		return (4);
+	free(ptharr);
+	destroy_agent_arr(&agent_arr);
 	return (0);
 }
 
 /*
-valgrind --leak-check=full --show-leak-kinds=all ./out/main.out 10 100 100 5000
-./out/main.out 3 10 100
+valgrind --leak-check=full --show-leak-kinds=all ./out/main.out 10 100 300
+valgrind --tool=helgrind ./out/main.out 10 100 300
 */

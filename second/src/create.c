@@ -1,18 +1,18 @@
 #include "src.h"
 
-t_agents_arr	destroy_agents_arr(t_agents_arr *dst)
+t_agent_arr	destroy_agent_arr(t_agent_arr *dst)
 {
-	t_agents_arr	out;
+	t_agent_arr	out;
 	int				i;
 
 	out.length = 0;
 	out.arr = NULL;
 	if (dst == NULL)
 		return (out);
-	if (dst->length > 0 && dst->arr != NULL && dst->arr[0].lock != NULL)
+	if (dst->length > 0 && dst->arr != NULL && dst->arr[0].lock_write != NULL)
 	{
-		pthread_mutex_destroy(&dst->arr[0].lock->lock_write);
-		free(dst->arr[0].lock);
+		pthread_mutex_destroy(dst->arr[0].lock_write);
+		free(dst->arr[0].lock_write);
 	}
 	i = -1;
 	while (dst->arr != NULL && ++i < (int)dst->length)
@@ -27,25 +27,24 @@ t_agents_arr	destroy_agents_arr(t_agents_arr *dst)
 	return (*dst);
 }
 
-bool	add_lock(t_agents_arr *arr)
+bool	add_lock(t_agent_arr *arr)
 {
-	t_lock	*dst;
-	int		i;
+	pthread_mutex_t	*lock_write;
+	int				i;
 
 	if (arr == NULL)
 		return (false);
-	dst = malloc(sizeof(t_lock));
-	if (dst == NULL)
+	lock_write = malloc(sizeof(pthread_mutex_t));
+	if (lock_write == NULL)
 		return (false);
-	pthread_mutex_init(&dst->lock_write, NULL);
-	dst->arr = *arr;
+	pthread_mutex_init(lock_write, NULL);
 	i = -1;
 	while (++i < (int)arr->length)
-		arr->arr[i].lock = dst;
+		arr->arr[i].lock_write = lock_write;
 	return (true);
 }
 
-bool	add_record(t_agents_arr *dst,
+bool	add_record(t_agent_arr *dst,
 	u_int64_t max_wait, u_int64_t max_ite)
 {
 	int	i;
@@ -66,34 +65,33 @@ bool	add_record(t_agents_arr *dst,
 	return (true);
 }
 
-t_agents_arr	create_agents_arr(size_t length,
+t_agent_arr	create_agent_arr(size_t length,
 	u_int64_t max_wait, u_int64_t max_ite)
 {
-	t_agents_arr	dst;
+	t_agent_arr	dst;
 	int				i;
 
 	if (length < 1 || max_wait < 2 || max_ite < 2)
-		return (destroy_agents_arr(NULL));
+		return (destroy_agent_arr(NULL));
 	dst.length = length;
 	dst.arr = malloc(sizeof(t_agent) * length);
 	if (dst.arr == NULL)
-		return (destroy_agents_arr(NULL));
+		return (destroy_agent_arr(NULL));
 	i = -1;
 	while (++i < (int)length)
 	{
 		dst.arr[i].alive = false;
 		dst.arr[i].id = (size_t)i;
-		dst.arr[i].lock = NULL;
 		pthread_mutex_init(&dst.arr[i].lock_alive, NULL);
 	}
 	if (add_record(&dst, max_wait, max_ite) == false || add_lock(&dst) == false)
-		return (destroy_agents_arr(&dst));
+		return (destroy_agent_arr(&dst));
 	return (dst);
 }
 
-t_agents_arr	create_agents(size_t length, const char **str)
+t_agent_arr	create_agents(size_t length, const char **str)
 {
-	t_agents_arr	dst;
+	t_agent_arr	dst;
 	t_intarr		input;
 	int				i;
 
@@ -102,9 +100,9 @@ t_agents_arr	create_agents(size_t length, const char **str)
 		|| input.arr[0] < 1 || input.arr[1] < 2 || input.arr[2] < 2)
 	{
 		destroy_intarr(&input);
-		return (destroy_agents_arr(NULL));
+		return (destroy_agent_arr(NULL));
 	}
-	dst = create_agents_arr((size_t)input.arr[0],
+	dst = create_agent_arr((size_t)input.arr[0],
 			(u_int64_t)input.arr[1], (u_int64_t)input.arr[2]);
 	if (dst.arr == NULL || dst.length == 0)
 		destroy_intarr(&input);

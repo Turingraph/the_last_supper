@@ -1,6 +1,6 @@
 #include "src.h"
 
-void	set_all_agents_alive(t_agents_arr *dst,
+void	set_all_agents_alive(t_agent_arr *dst,
 	bool state, void (*set_agent)(t_agent *agent))
 {
 	int	i;
@@ -16,28 +16,28 @@ void	set_all_agents_alive(t_agents_arr *dst,
 	}
 }
 
-void	*action_lock(void *input)
+void	*action_monitor(void *input)
 {
 	size_t	i;
-	t_lock	*lock;
+	t_agent_arr	*lock;
 	bool	alive;
 
 	if (input == NULL)
 		return (NULL);
-	lock = (t_lock *)input;
+	lock = (t_agent_arr *)input;
 	alive = true;
-	set_all_agents_alive(&lock->arr, true, set_time_start);
+	set_all_agents_alive(lock, true, set_time_start);
 	i = 0;
-	while (i < lock->arr.length && alive)
+	while (i < lock->length && alive)
 	{
-		if (!schrodinger_ite((t_agent *)lock->arr.arr + i)
-			|| !schrodinger_time((t_agent *)lock->arr.arr + i))
+		if (!schrodinger_ite((t_agent *)lock->arr + i)
+			|| !schrodinger_time((t_agent *)lock->arr + i))
 		{
 			alive = false;
-			write_args_die((t_agent *)lock->arr.arr + i);
-			set_all_agents_alive(&lock->arr, false, NULL);
+			write_args_die((t_agent *)lock->arr + i);
+			set_all_agents_alive(lock, false, NULL);
 		}
-		i = (i + 1) % lock->arr.length;
+		i = (i + 1) % lock->length;
 	}
 	return (NULL);
 }

@@ -1,25 +1,6 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   time.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: jergashe <jergashe@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/02/06 09:36:39 by jergashe          #+#    #+#             */
-/*   Updated: 2023/02/27 11:29:15 by jergashe         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "src.h"
-
-u_int64_t	get_time(void)
-{
-	struct timeval	tv;
-
-	if (gettimeofday(&tv, NULL))
-		return (0);
-	return ((tv.tv_sec * (u_int64_t)1000) + (tv.tv_usec / 1000));
-}
+#include <sys/time.h>
 
 void	wait_until(u_int64_t wakeup_time)
 {
@@ -50,4 +31,13 @@ void	ft_usleep(uint64_t sleep_time)
 	start = get_time();
 	while ((get_time() - start) < sleep_time)
 		usleep(500);
+}
+
+u_int64_t	get_time(void)
+{
+	struct timeval	tv;
+
+	if (gettimeofday(&tv, NULL))
+		return (0);
+	return ((tv.tv_sec * (u_int64_t)1000) + (tv.tv_usec / 1000));
 }

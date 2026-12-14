@@ -82,9 +82,9 @@ size_t	ft_putnbr_fd(int n, int fd, const char *base, size_t digits)
 
 void	write_args_hbd(t_agent *src, size_t ith, size_t wait)
 {
-	if (src == NULL || src->lock == NULL)
+	if (src == NULL || src->lock_write == NULL)
 		return ;
-	pthread_mutex_lock(&src->lock->lock_write);
+	pthread_mutex_lock(src->lock_write);
 	if (schrodinger_alive(src))
 	{
 		ft_putnbr_fd(src->id, 1, "0123456789", 1);
@@ -98,15 +98,15 @@ void	write_args_hbd(t_agent *src, size_t ith, size_t wait)
 		ft_putnbr_fd(wait, 1, "0123456789", 1);
 		write(1, "\n", 1);
 	}
-	pthread_mutex_unlock(&src->lock->lock_write);
+	pthread_mutex_unlock(src->lock_write);
 }
 
 void	write_args_die(t_agent *src)
 {
-	if (src == NULL || src->lock == NULL)
+	if (src == NULL || src->lock_write == NULL)
 		return ;
-	pthread_mutex_lock(&src->lock->lock_write);
+	pthread_mutex_lock(src->lock_write);
 	ft_putnbr_fd(src->id, 1, "0123456789", 1);
 	write(1, " is died.\n", 10);
-	pthread_mutex_unlock(&src->lock->lock_write);
+	pthread_mutex_unlock(src->lock_write);
 }

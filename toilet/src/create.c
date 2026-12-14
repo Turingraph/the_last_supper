@@ -1,108 +1,119 @@
 #include "src.h"
 
-bool	addmutex_toilet_user_args(t_toilet_user *dst, size_t length)
+t_agent_arr	destroy_agent_arr(t_agent_arr *dst)
 {
-	bool			*is_continue;
-	pthread_mutex_t	*toilet_lock;
-	pthread_mutex_t	*update_lock;
-	pthread_mutex_t	*printf_lock;
-	size_t			i;
+	t_agent_arr	out;
 
-	if (length == 0 || dst == NULL)
+	out.length = 0;
+	out.arr = NULL;
+	if (dst == NULL || dst->arr == NULL || dst->length == 0)
+		return (out);
+	if (dst->arr[0].lock_write != NULL)
+		pthread_mutex_destroy(dst->arr[0].lock_write);
+	free(dst->arr[0].lock_write);
+	if (dst->arr[0].lock_toilet != NULL)
+		pthread_mutex_destroy(dst->arr[0].lock_toilet);
+	free(dst->arr[0].lock_toilet);
+	free(dst->arr);
+	dst->arr = NULL;
+	dst->length = 0;
+	return (*dst);
+}
+
+t_agent	init_agent(size_t i, u_int64_t max_wait,
+		u_int64_t max_ite, u_int64_t wait)
+{
+	t_agent	dst;
+
+	dst.id = (size_t)i;
+	dst.alive = false;
+	dst.need_toilet = false;
+	dst.record_time.start = 0;
+	dst.record_time.wait = wait;
+	dst.record_time.max_wait = max_wait;
+	dst.record_ite.ite = 0;
+	dst.record_ite.max_ite = max_ite;
+	pthread_mutex_init(&dst.lock_need_toilet, NULL);
+	pthread_mutex_init(&dst.lock_time, NULL);
+	pthread_mutex_init(&dst.lock_alive, NULL);
+	pthread_mutex_init(&dst.lock_ite, NULL);
+	dst.lock_toilet = NULL;
+	dst.lock_write = NULL;
+	return (dst);
+}
+
+bool	add_lock(t_agent_arr *dst)
+{
+	pthread_mutex_t	*lock_toilet;
+	pthread_mutex_t	*lock_write;
+	int				i;
+
+	if (dst == NULL || dst->arr == NULL || dst->length == 0)
 		return (false);
-	is_continue = malloc(sizeof(bool));
-	if (is_continue == NULL)
-		return (false);
-	toilet_lock = malloc(sizeof(pthread_mutex_t));
-	if (!toilet_lock)
+	lock_toilet = malloc(sizeof(pthread_mutex_t));
+	lock_write = malloc(sizeof(pthread_mutex_t));
+	if (lock_toilet == NULL || lock_write == NULL)
 	{
-		free(is_continue);
+		free(lock_toilet);
+		free(lock_write);
 		return (false);
 	}
-	update_lock = malloc(sizeof(pthread_mutex_t));
-	if (!update_lock)
+	pthread_mutex_init(lock_toilet, NULL);
+	pthread_mutex_init(lock_write, NULL);
+	i = -1;
+	while (++i < (int)dst->length)
 	{
-		free(is_continue);
-		free(toilet_lock);
-		return (false);
-	}
-	printf_lock = malloc(sizeof(pthread_mutex_t));
-	if (!printf_lock)
-	{
-		free(is_continue);
-		free(toilet_lock);
-		free(update_lock);
-		return (false);
-	}
-	*is_continue = true;
-	pthread_mutex_init(toilet_lock, NULL);
-	pthread_mutex_init(update_lock, NULL);
-	pthread_mutex_init(printf_lock, NULL);
-	i = 0;
-	while (i < length)
-	{
-		dst[i].toilet_lock = toilet_lock;
-		dst[i].update_lock = update_lock;
-		dst[i].printf_lock = printf_lock;
-		dst[i].is_continue = is_continue;
-		i += 1;
+		dst->arr[i].lock_toilet = lock_toilet;
+		dst->arr[i].lock_write = lock_write;
 	}
 	return (true);
 }
 
-void	destroy_toilet_user_args(t_toilet_user *dst)
+t_agent_arr	create_agent_arr(size_t length,
+	u_int64_t max_wait, u_int64_t max_ite, u_int64_t wait)
 {
-	if (dst == NULL)
-		return ;
-	free(dst[0].is_continue);
-	if (dst[0].toilet_lock != NULL)
-	{
-		pthread_mutex_destroy(dst[0].toilet_lock);
-		free(dst[0].toilet_lock);
-	}
-	if (dst[0].update_lock != NULL)
-	{
-		pthread_mutex_destroy(dst[0].update_lock);
-		free(dst[0].update_lock);
-	}
-	if (dst[0].printf_lock != NULL)
-	{
-		pthread_mutex_destroy(dst[0].printf_lock);
-		free(dst[0].printf_lock);
-	}
-	free(dst);
+	t_agent_arr		dst;
+	int				i;
+
+	if (length < 1 || max_wait < 1 || max_ite < 1)
+		return (destroy_agent_arr(NULL));
+	dst.arr = malloc(sizeof(t_agent) * length);
+	if (dst.arr == NULL)
+		return (destroy_agent_arr(NULL));
+	dst.length = length;
+	i = -1;
+	while (++i < (int)length)
+		dst.arr[i] = init_agent((size_t)i, max_wait, max_ite, wait);
+	if (add_lock(&dst) == false)
+		return (destroy_agent_arr(&dst));
+	return (dst);
 }
 
-t_toilet_user	*create_toilet_user_args(size_t queue_length,
-	size_t time_to_poop, size_t time_to_wait, size_t *num_pth_toilet)
+t_agent_arr	create_agents(size_t length, const char **str)
 {
-	t_toilet_user	*dst;
-	size_t			i;
+	t_intarr	input;
+	t_agent_arr	dst;
+	int			i;
 
-	if (queue_length < 2)
-		return (NULL);
-	dst = malloc(sizeof(t_toilet_user) * queue_length);
-	if (dst == NULL)
-		return (NULL);
-	i = 0;
-	while (i < queue_length)
+	input = create_intarr(length, str);
+	if (input.arr == NULL || input.length < 4)
+		destroy_intarr(&input);
+	if (input.arr == NULL || input.length < 4)
+		return (destroy_agent_arr(NULL));
+	dst = create_agent_arr((size_t)input.arr[0], (u_int64_t)input.arr[1],
+			(u_int64_t)input.arr[2], (u_int64_t)input.arr[3]);
+	if (dst.arr == NULL || dst.length == 0)
+		destroy_intarr(&input);
+	if (dst.arr == NULL || dst.length == 0)
+		return (destroy_agent_arr(&dst));
+	i = 3;
+	while (++i - 4 < (int)dst.length && i < (int)input.length)
 	{
-		dst[i].id = i;
-		dst[i].time_to_wait = time_to_wait;
-		dst[i].time_to_poop = time_to_poop;
-		dst[i].toilet_lock = NULL;
-		dst[i].is_continue = NULL;
-		dst[i].printf_lock = NULL;
-		dst[i].update_lock = NULL;
-		dst[i].num_pth = queue_length;
-		dst[i].num_pth_toilet = num_pth_toilet;
-		dst[i].last_time = 0;
-		i += 1;
+		if (input.arr[i] > 0)
+			dst.arr[i - 4].record_time.wait = input.arr[i];
+		else
+			dst.arr[i - 4].record_time.max_wait = -input.arr[i];
 	}
-	if (addmutex_toilet_user_args(dst, queue_length) == false)
-	{
-		destroy_toilet_user_args(dst);
-		return (NULL);
-	}
+	destroy_intarr(&input);
 	return (dst);
 }

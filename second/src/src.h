@@ -26,7 +26,6 @@ typedef struct t_record_ite
 	u_int64_t	max_ite;
 }	t_record_ite;
 
-struct	s_lock;
 
 typedef struct t_agent
 {
@@ -35,26 +34,20 @@ typedef struct t_agent
 	pthread_mutex_t	lock_alive;
 	pthread_mutex_t	lock_time;
 	pthread_mutex_t	lock_ite;
+	pthread_mutex_t	*lock_write;
 	t_record_time	record_time;
 	t_record_ite	record_ite;
-	struct s_lock	*lock;
 }	t_agent;
 
-typedef struct t_agents_arr
+typedef struct t_agent_arr
 {
 	size_t		length;
 	t_agent		*arr;
-}	t_agents_arr;
-
-typedef struct s_lock
-{
-	pthread_mutex_t	lock_write;
-	t_agents_arr	arr;
-}	t_lock;
+}	t_agent_arr;
 
 // action.c
 
-void			*action_lock(void *input);
+void			*action_monitor(void *input);
 void			*action_agent(void *input);
 
 // atoi.c
@@ -66,8 +59,8 @@ t_intarr		create_intarr(size_t length, const char **str);
 
 // create.c
 
-t_agents_arr	destroy_agents_arr(t_agents_arr *dst);
-t_agents_arr	create_agents(size_t length, const char **str);
+t_agent_arr	destroy_agent_arr(t_agent_arr *dst);
+t_agent_arr	create_agents(size_t length, const char **str);
 
 // time.c
 

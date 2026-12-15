@@ -80,14 +80,15 @@ size_t	ft_putnbr_fd(int n, int fd, const char *base, size_t digits)
 // get_time() - start = last + 10000 * (i - 1) / 1000
 // now = last + wait
 
-
-
 void	write_args_die(t_agent *src)
 {
 	if (src == NULL || src->lock_write == NULL)
 		return ;
 	pthread_mutex_lock(src->lock_write);
-	ft_putnbr_fd(src->id, 1, "0123456789", 1);
-	write(1, " is died.\n", 10);
+	if (schrodinger_alive(src) == true)
+	{
+		ft_putnbr_fd(src->id, 1, "0123456789", 1);
+		write(1, " is died.\n", 10);
+	}
 	pthread_mutex_unlock(src->lock_write);
 }

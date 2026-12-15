@@ -56,7 +56,7 @@ typedef struct t_agent_arr
 // action.c
 
 void			*action_monitor(void *input);
-// void			*action_reset(void *input);
+void			*action_reset(void *input);
 void			*action_agent(void *input);
 
 // atoi.c

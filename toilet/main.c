@@ -22,14 +22,14 @@ bool	pthagent_create(t_agent_arr *agent_arr, pthread_t *ptharr)
 		destroy_agent_arr(agent_arr);
 		return (false);
 	}
-	// i += 1;
-	// if (pthread_create(ptharr + i, NULL,
-	// 		action_reset, agent_arr) != 0)
-	// {
-	// 	free(ptharr);
-	// 	destroy_agent_arr(agent_arr);
-	// 	return (false);
-	// }
+	i += 1;
+	if (pthread_create(ptharr + i, NULL,
+			action_reset, agent_arr) != 0)
+	{
+		free(ptharr);
+		destroy_agent_arr(agent_arr);
+		return (false);
+	}
 	return (true);
 }
 
@@ -38,7 +38,7 @@ bool	pthagent_join(t_agent_arr *agent_arr, pthread_t *ptharr)
 	int	i;
 
 	i = -1;
-	while (++i < (int)agent_arr->length + 1)//2)
+	while (++i < (int)agent_arr->length + 2)
 	{
 		if (0 != pthread_join(ptharr[i], NULL))
 		{

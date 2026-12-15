@@ -3,7 +3,7 @@
 void	set_all_agents_start(t_agent *agent, bool state)
 {
 	set_agent_alive(agent, state);
-	set_need_toilet(agent, true);
+	set_need_toilet(agent, state);
 	set_time_start(agent);
 }
 
@@ -16,7 +16,7 @@ size_t	set_all_agents_alive(t_agent_arr *dst,
 		return (0);
 	i = -1;
 	while (++i < (int)dst->length)
-			set_agent(dst->arr + i, state);
+		set_agent(dst->arr + i, state);
 	return (0);
 }
 

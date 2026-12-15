@@ -7,12 +7,6 @@
 # include <stdint.h>
 # include <pthread.h>
 
-/*
-1.	wait for s seconds
-2.	go to toilet
-3.	wait until everyone is finish
-*/
-
 typedef struct t_intarr
 {
 	size_t	length;

@@ -13,18 +13,18 @@ typedef struct t_intarr
 	int		*arr;
 }	t_intarr;
 
-typedef struct t_record_time
+typedef struct t_recordt
 {
-	u_int64_t	start;
-	u_int64_t	last;
-	u_int64_t	max_wait;
-}	t_record_time;
+	uint64_t	start;
+	uint64_t	last;
+	uint64_t	max_wait;
+}	t_recordt;
 
-typedef struct t_record_ite
+typedef struct t_recordi
 {
-	u_int64_t	ite;
-	u_int64_t	max_ite;
-}	t_record_ite;
+	uint64_t	ite;
+	uint64_t	max_ite;
+}	t_recordi;
 
 
 typedef struct t_agent
@@ -35,8 +35,8 @@ typedef struct t_agent
 	pthread_mutex_t	lock_time;
 	pthread_mutex_t	lock_ite;
 	pthread_mutex_t	*lock_write;
-	t_record_time	record_time;
-	t_record_ite	record_ite;
+	t_recordt	record_time;
+	t_recordi	record_ite;
 }	t_agent;
 
 typedef struct t_agent_arr
@@ -64,33 +64,33 @@ t_agent_arr	create_agents(size_t length, const char **str);
 
 // time.c
 
-void			wait_until(u_int64_t wakeup_time);
+void			wait_until(uint64_t wakeup_time);
 void			ft_usleep(uint64_t sleep_time);
-u_int64_t		get_time(void);
+uint64_t		get_time(void);
 
 // update_ite.c
 
-u_int64_t		get_agent_ite(t_agent *src);
-void			set_agent_ite(t_agent *src);
+uint64_t		get_recordi_ite(t_agent *src);
+void			set_recordi_ite(t_agent *src);
 bool			schrodinger_ite(t_agent *src);
-bool			schrodinger_alive(t_agent *src);
+bool			get_recordb(t_agent *src);
 void			set_agent_alive(t_agent *src, bool state);
 
 // update_time.c
 
-u_int64_t		get_time_start(t_agent *src);
-u_int64_t		get_time_last(t_agent *src);
-void			set_time_start(t_agent *dst);
-void			set_time_last(t_agent *dst);
+uint64_t		get_recordt_start(t_agent *src);
+uint64_t		get_recordt_last(t_agent *src);
+void			set_recordt_start(t_agent *dst);
+void			set_recordt_last(t_agent *dst);
 bool			schrodinger_time(t_agent *agent);
 
 // update.c
 
 void			set_bool(pthread_mutex_t *mutex, bool *dst, bool src);
 bool			get_bool(pthread_mutex_t *mutex, bool *src);
-void			set_uint64(pthread_mutex_t *mutex, u_int64_t *dst,
-					u_int64_t src);
-u_int64_t		get_uint64(pthread_mutex_t *mutex, u_int64_t *src);
+void			set_uint64(pthread_mutex_t *mutex, uint64_t *dst,
+					uint64_t src);
+uint64_t		get_uint64(pthread_mutex_t *mutex, uint64_t *src);
 
 // utils.c
 

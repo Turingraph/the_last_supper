@@ -3,8 +3,8 @@
 void	set_all_agents_start(t_agent *agent, bool state)
 {
 	set_agent_alive(agent, state);
-	set_need_toilet(agent, state);
-	set_time_start(agent);
+	set_need_skibidi(agent, state);
+	set_recordt_start(agent);
 }
 
 size_t	set_all_agents_alive(t_agent_arr *dst,
@@ -35,7 +35,7 @@ void	*action_monitor(void *input)
 	{
 		if (!schrodinger_ite(lock->arr + i)
 			|| (!schrodinger_time(lock->arr + i)
-				&& get_need_toilet(lock->arr + i)))
+				&& get_need_skibidi(lock->arr + i)))
 		{
 			alive = false;
 			write_args_die(lock->arr + i);
@@ -64,9 +64,9 @@ void	*action_reset(void *input)
 		i = 0;
 		while (i < lock->length)
 		{
-			if (schrodinger_alive(lock->arr + i) == false)
+			if (get_recordb(lock->arr + i) == false)
 				alive = false;
-			if (!get_need_toilet(lock->arr + i))
+			if (!get_need_skibidi(lock->arr + i))
 				j += 1;
 			i += 1;
 		}
@@ -76,16 +76,16 @@ void	*action_reset(void *input)
 	return (NULL);
 }
 
-void	do_toilet(t_agent *src)
+void	do_skibidi(t_agent *src)
 {
 	if (src == NULL || src->lock_write == NULL)
 		return ;
-	pthread_mutex_lock(src->lock_toilet);
+	pthread_mutex_lock(src->lock_skibidi);
 	pthread_mutex_lock(src->lock_write);
-	if (!schrodinger_alive(src) || !get_need_toilet(src))
+	if (!get_recordb(&src->life) || !get_need_skibidi(src))
 	{
 		pthread_mutex_unlock(src->lock_write);
-		pthread_mutex_unlock(src->lock_toilet);
+		pthread_mutex_unlock(src->lock_skibidi);
 		return ;
 	}
 	ft_putnbr_fd(src->id, 1, "0123456789", 1);
@@ -97,10 +97,10 @@ void	do_toilet(t_agent *src)
 	ft_putnbr_fd(src->record_time.max_wait, 1, "0123456789", 1);
 	write(1, "\n", 1);
 	pthread_mutex_unlock(src->lock_write);
-	set_bool(&src->lock_need_toilet, &src->need_toilet, false);
+	set_bool(&src->lock_need_skibidi, &src->need_skibidi, false);
 	ft_usleep(src->record_time.wait);
-	set_agent_ite(src);
-	pthread_mutex_unlock(src->lock_toilet);
+	set_recordi_ite(src);
+	pthread_mutex_unlock(src->lock_skibidi);
 }
 
 void	*action_agent(void *input)
@@ -110,10 +110,10 @@ void	*action_agent(void *input)
 	if (input == NULL)
 		return (NULL);
 	agent = (t_agent *)input;
-	while (get_need_toilet((t_agent *)agent) == false
-		|| schrodinger_alive((t_agent *)agent) == false)
+	while (get_need_skibidi((t_agent *)agent) == false
+		|| get_recordb((t_agent *)agent) == false)
 		usleep(500);
-	while (schrodinger_alive((t_agent *)agent))
-		do_toilet(agent);
+	while (get_recordb((t_agent *)agent))
+		do_skibidi(agent);
 	return (NULL);
 }

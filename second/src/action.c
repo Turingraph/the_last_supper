@@ -26,7 +26,7 @@ void	*action_monitor(void *input)
 		return (NULL);
 	lock = (t_agent_arr *)input;
 	alive = true;
-	set_all_agents_alive(lock, true, set_time_start);
+	set_all_agents_alive(lock, true, set_recordt_start);
 	i = 0;
 	while (i < lock->length && alive)
 	{
@@ -45,24 +45,24 @@ void	*action_monitor(void *input)
 void	*action_agent(void *input)
 {
 	t_agent		*agent;
-	u_int64_t	write_wait;
+	uint64_t	write_wait;
 
 	if (input == NULL)
 		return (NULL);
 	agent = (t_agent *)input;
-	while (schrodinger_alive((t_agent *)agent) == false)
+	while (get_recordb((t_agent *)agent) == false)
 		usleep(500);
 	write_wait = 0;
-	while (schrodinger_alive((t_agent *)agent))
+	while (get_recordb((t_agent *)agent))
 	{
-		if (get_agent_ite((t_agent *)agent) > 0)
-			write_wait = get_agent_ite((t_agent *)agent) - (u_int64_t)1;
+		if (get_recordi_ite((t_agent *)agent) > 0)
+			write_wait = get_recordi_ite((t_agent *)agent) - (uint64_t)1;
 		write_wait *= 10;
 		write_args_hbd((t_agent *)agent,
-			get_agent_ite((t_agent *)agent), write_wait);
-		set_time_last(agent);
-		usleep(10000 * get_agent_ite((t_agent *)agent));
-		set_agent_ite(agent);
+			get_recordi_ite((t_agent *)agent), write_wait);
+		set_recordt_last(agent);
+		usleep(10000 * get_recordi_ite((t_agent *)agent));
+		set_recordi_ite(agent);
 	}
 	return (NULL);
 }

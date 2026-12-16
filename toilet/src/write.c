@@ -83,7 +83,7 @@ void	write_args_die(t_agent *src)
 	if (src == NULL || src->lock_write == NULL)
 		return ;
 	pthread_mutex_lock(src->lock_write);
-	if (schrodinger_alive(src) == true)
+	if (get_recordb(&src->life) == true)
 	{
 		ft_putnbr_fd(src->id, 1, "0123456789", 1);
 		write(1, " is died.\n", 10);

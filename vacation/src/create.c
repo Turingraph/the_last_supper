@@ -1,0 +1,92 @@
+#include "src.h"
+
+t_agent_arr	destroy_agent_arr(t_agent_arr *dst)
+{
+	t_agent_arr	out;
+	int			i;
+
+	out.arr = NULL;
+	out.length = 0;
+	if (dst == NULL || dst->arr == NULL || dst->length == 0)
+		return (out);
+	i = -1;
+	while (++i < (int)dst->length)
+	{
+		pthread_mutex_destroy(&dst->arr[i].life.lock);
+		pthread_mutex_destroy(&dst->arr[i].turn_on.lock);
+		pthread_mutex_destroy(&dst->arr[i].record_ite.lock_ite);
+		pthread_mutex_destroy(&dst->arr[i].record_time.lock_start);
+		pthread_mutex_destroy(&dst->arr[i].record_time.lock_last);
+	}
+	pthread_mutex_destroy(&dst->lock_write);
+	free(dst->arr);
+	dst->arr = NULL;
+	dst->length = 0;
+	return (*dst);
+}
+
+t_agent	init_agent(size_t id, uint64_t max_ite,
+	uint64_t max_wait, pthread_mutex_t *lock_write)
+{
+	t_agent	dst;
+
+	dst.id = id;
+	dst.life.state = true;
+	dst.record_ite.is_finite_ite = true;
+	pthread_mutex_init(&dst.life.lock, NULL);
+	pthread_mutex_init(&dst.turn_on.lock, NULL);
+	pthread_mutex_init(&dst.record_ite.lock_ite, NULL);
+	pthread_mutex_init(&dst.record_time.lock_start, NULL);
+	pthread_mutex_init(&dst.record_time.lock_last, NULL);
+	dst.record_ite.max_ite = max_ite;
+	dst.record_time.max_wait = max_wait;
+	dst.lock_write = lock_write;
+	return (dst);
+}
+
+t_agent_arr	create_agent_arr(size_t length,
+	uint64_t max_ite, uint64_t max_wait)
+{
+	int			i;
+	t_agent_arr	dst;
+
+	if (length < 1)
+		return (destroy_agent_arr(NULL));
+	dst.length = length;
+	dst.arr = malloc_talk(sizeof(t_agent) * length, "create_agent_arr");
+	if (dst.arr == NULL)
+		return (destroy_agent_arr(NULL));
+	pthread_mutex_init(&dst.lock_write, NULL);
+	i = -1;
+	while (++i < (int)dst.length)
+		dst.arr[i] = init_agent((size_t)i, max_wait, max_ite, &dst.lock_write);
+	return (dst);
+}
+
+t_agent_arr	create_agents(size_t length, const char **str,
+	void (*edit_option)(t_agent *dst, uint64_t option))
+{
+	t_intarr	input;
+	t_agent_arr	dst;
+	uint64_t	max_wait;
+	int			i;
+
+	input = create_intarr(length, str);
+	if (input.arr == NULL || input.length < 2 || input.arr[0] < 1)
+		return (destroy_agent_arr(NULL));
+	max_wait = 100;
+	if (input.length > 2 && input.arr[2] > 100)
+		max_wait = (uint64_t)input.arr[2];
+	dst = create_agent_arr((size_t)input.arr[0],
+			(uint64_t)input.arr[1], max_wait);
+	if (dst.arr == NULL || input.length < 4 || edit_option == NULL)
+	{
+		destroy_intarr(&input);
+		return (dst);
+	}
+	i = -2;
+	while (++i < input.length && i - 3 < (int)dst.length)
+		edit_option(dst.arr + i, (uint64_t)input.arr[i]);
+	destroy_intarr(&input);
+	return (dst);
+}

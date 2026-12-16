@@ -108,9 +108,9 @@ void	write_args_action(t_agent *src, t_say_action act)
 	if (src == NULL || src->lock_write == NULL)
 		return ;
 	pthread_mutex_lock(src->lock_write);
-	if (schrodinger_alive(src) == true)
+	if (get_recordb(&src->life) == true)
 	{
-		ft_putnbr_fd(get_time() - get_time_start(src), 1, "0123456789", 1);
+		ft_putnbr_fd(get_time() - get_recordt_start(src), 1, "0123456789", 1);
 		write(1, "\t", 1);
 		ft_putnbr_fd(src->id, 1, "0123456789", 1);
 		write_say_action(act, true);

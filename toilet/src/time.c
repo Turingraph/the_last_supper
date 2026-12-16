@@ -2,10 +2,10 @@
 #include "src.h"
 #include <sys/time.h>
 
-void	wait_until(u_int64_t wakeup_time)
+void	wait_until(uint64_t wakeup_time)
 {
 	int			margin;
-	u_int64_t	time;
+	uint64_t	time;
 
 	margin = 5;
 	while (1)
@@ -26,18 +26,18 @@ void	wait_until(u_int64_t wakeup_time)
 
 void	ft_usleep(uint64_t sleep_time)
 {
-	u_int64_t	start;
+	uint64_t	start;
 
 	start = get_time();
 	while ((get_time() - start) < sleep_time)
 		usleep(500);
 }
 
-u_int64_t	get_time(void)
+uint64_t	get_time(void)
 {
 	struct timeval	tv;
 
 	if (gettimeofday(&tv, NULL))
 		return (0);
-	return ((tv.tv_sec * (u_int64_t)1000) + (tv.tv_usec / 1000));
+	return ((tv.tv_sec * (uint64_t)1000) + (tv.tv_usec / 1000));
 }

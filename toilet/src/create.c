@@ -11,66 +11,66 @@ t_agent_arr	destroy_agent_arr(t_agent_arr *dst)
 	if (dst->arr[0].lock_write != NULL)
 		pthread_mutex_destroy(dst->arr[0].lock_write);
 	free(dst->arr[0].lock_write);
-	if (dst->arr[0].lock_toilet != NULL)
-		pthread_mutex_destroy(dst->arr[0].lock_toilet);
-	free(dst->arr[0].lock_toilet);
+	if (dst->arr[0].lock_skibidi != NULL)
+		pthread_mutex_destroy(dst->arr[0].lock_skibidi);
+	free(dst->arr[0].lock_skibidi);
 	free(dst->arr);
 	dst->arr = NULL;
 	dst->length = 0;
 	return (*dst);
 }
 
-t_agent	init_agent(size_t i, u_int64_t max_wait,
-		u_int64_t max_ite, u_int64_t wait)
+t_agent	init_agent(size_t i, uint64_t max_wait,
+		uint64_t max_ite, uint64_t wait)
 {
 	t_agent	dst;
 
 	dst.id = (size_t)i;
 	dst.alive = false;
-	dst.need_toilet = false;
+	dst.need_skibidi = false;
 	dst.record_time.start = 0;
 	dst.record_time.wait = wait;
 	dst.record_time.max_wait = max_wait;
 	dst.record_ite.ite = 0;
 	dst.record_ite.max_ite = max_ite;
-	pthread_mutex_init(&dst.lock_need_toilet, NULL);
+	pthread_mutex_init(&dst.lock_need_skibidi, NULL);
 	pthread_mutex_init(&dst.lock_time, NULL);
 	pthread_mutex_init(&dst.lock_alive, NULL);
 	pthread_mutex_init(&dst.lock_ite, NULL);
-	dst.lock_toilet = NULL;
+	dst.lock_skibidi = NULL;
 	dst.lock_write = NULL;
 	return (dst);
 }
 
 bool	add_lock(t_agent_arr *dst)
 {
-	pthread_mutex_t	*lock_toilet;
+	pthread_mutex_t	*lock_skibidi;
 	pthread_mutex_t	*lock_write;
 	int				i;
 
 	if (dst == NULL || dst->arr == NULL || dst->length == 0)
 		return (false);
-	lock_toilet = malloc(sizeof(pthread_mutex_t));
+	lock_skibidi = malloc(sizeof(pthread_mutex_t));
 	lock_write = malloc(sizeof(pthread_mutex_t));
-	if (lock_toilet == NULL || lock_write == NULL)
+	if (lock_skibidi == NULL || lock_write == NULL)
 	{
-		free(lock_toilet);
+		free(lock_skibidi);
 		free(lock_write);
 		return (false);
 	}
-	pthread_mutex_init(lock_toilet, NULL);
+	pthread_mutex_init(lock_skibidi, NULL);
 	pthread_mutex_init(lock_write, NULL);
 	i = -1;
 	while (++i < (int)dst->length)
 	{
-		dst->arr[i].lock_toilet = lock_toilet;
+		dst->arr[i].lock_skibidi = lock_skibidi;
 		dst->arr[i].lock_write = lock_write;
 	}
 	return (true);
 }
 
 t_agent_arr	create_agent_arr(size_t length,
-	u_int64_t max_wait, u_int64_t max_ite, u_int64_t wait)
+	uint64_t max_wait, uint64_t max_ite, uint64_t wait)
 {
 	t_agent_arr		dst;
 	int				i;
@@ -100,8 +100,8 @@ t_agent_arr	create_agents(size_t length, const char **str)
 		destroy_intarr(&input);
 	if (input.arr == NULL || input.length < 4)
 		return (destroy_agent_arr(NULL));
-	dst = create_agent_arr((size_t)input.arr[0], (u_int64_t)input.arr[1],
-			(u_int64_t)input.arr[2], (u_int64_t)input.arr[3]);
+	dst = create_agent_arr((size_t)input.arr[0], (uint64_t)input.arr[1],
+			(uint64_t)input.arr[2], (uint64_t)input.arr[3]);
 	if (dst.arr == NULL || dst.length == 0)
 		destroy_intarr(&input);
 	if (dst.arr == NULL || dst.length == 0)

@@ -2,13 +2,13 @@
 #include<stdlib.h>
 #include <sys/time.h>
 
-u_int64_t	get_time(void)
+uint64_t	get_time(void)
 {
 	struct timeval	tv;
 
 	if (gettimeofday(&tv, NULL))
 		return (0);
-	return ((tv.tv_sec * (u_int64_t)1000) + (tv.tv_usec / 1000));
+	return ((tv.tv_sec * (uint64_t)1000) + (tv.tv_usec / 1000));
 }
 
 void	ft_putnbr_fd(int n, int fd)
@@ -37,8 +37,8 @@ void	ft_putnbr_fd(int n, int fd)
 	}
 }
 
-void	write_result(size_t i, u_int64_t time,
-	u_int64_t last, u_int64_t wait)
+void	write_result(size_t i, uint64_t time,
+	uint64_t last, uint64_t wait)
 {
 	ft_putnbr_fd(i, 1);
 	write(1, ". ", 2);
@@ -53,8 +53,8 @@ void	write_result(size_t i, u_int64_t time,
 int	main(void)
 {
 	size_t		i;
-	u_int64_t	start;
-	u_int64_t	last;
+	uint64_t	start;
+	uint64_t	last;
 
 	last = 0;
 	start = get_time();

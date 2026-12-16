@@ -1,42 +1,47 @@
 #include "src.h"
 
-u_int64_t	get_time_start(t_agent *src)
+uint64_t	get_recordt_start(t_recordt *src)
 {
 	if (src == NULL)
 		return (0);
-	return (get_uint64(&src->lock_time, &src->record_time.start));
+	return (get_uint64(&src->lock_start, &src->start));
 }
 
-u_int64_t	get_time_last(t_agent *src)
+uint64_t	get_recordt_last(t_recordt *src)
 {
 	if (src == NULL)
 		return (0);
-	return (get_uint64(&src->lock_time, &src->record_time.last));
+	return (get_uint64(&src->lock_last, &src->last));
 }
 
-void	set_time_start(t_agent *dst)
+void	set_recordt_start(t_recordt *src)
 {
-	if (dst == NULL)
+	if (src == NULL)
 		return ;
-	set_uint64(&dst->lock_time, &dst->record_time.start, get_time());
+	set_uint64(&src->lock_start, &src->start, get_time());
 }
 
-void	set_time_last(t_agent *dst)
+/**
+ * get_time() - get_recordt_start(src) = last time
+ * The reason I minus start because I want to reset
+ * time record as 0s before start the similation.
+ */
+void	set_recordt_last(t_recordt *src)
 {
-	if (dst == NULL)
+	if (src == NULL)
 		return ;
-	set_uint64(&dst->lock_time, &dst->record_time.last,
-		get_time() - dst->record_time.start);
+	set_uint64(&src->lock_last, &src->last,
+		get_time() - get_recordt_start(src));
 }
 
-bool	schrodinger_time(t_agent *agent)
+bool	schrodinger_time(t_recordt *src, t_3rd_chakra *chakra)
 {
-	u_int64_t	out;
+	uint64_t	out;
 
-	if (agent == NULL)
+	if (src == NULL)
 		return (false);
-	out = get_time() - get_time_start(agent) - get_time_last(agent);
-	if (out < agent->record_time.max_wait)
-		return (true);
-	return (false);
+	out = get_recordt_last(src);
+	if (get_time() - out > src->max_wait && get_iseat(chakra))
+		return (false);
+	return (true);
 }

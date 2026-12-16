@@ -45,7 +45,7 @@ bool	add_lock(t_agent_arr *arr)
 }
 
 bool	add_record(t_agent_arr *dst,
-	u_int64_t max_wait, u_int64_t max_ite)
+	uint64_t max_wait, uint64_t max_ite)
 {
 	int	i;
 
@@ -66,7 +66,7 @@ bool	add_record(t_agent_arr *dst,
 }
 
 t_agent_arr	create_agent_arr(size_t length,
-	u_int64_t max_wait, u_int64_t max_ite)
+	uint64_t max_wait, uint64_t max_ite)
 {
 	t_agent_arr	dst;
 	int				i;
@@ -103,7 +103,7 @@ t_agent_arr	create_agents(size_t length, const char **str)
 		return (destroy_agent_arr(NULL));
 	}
 	dst = create_agent_arr((size_t)input.arr[0],
-			(u_int64_t)input.arr[1], (u_int64_t)input.arr[2]);
+			(uint64_t)input.arr[1], (uint64_t)input.arr[2]);
 	if (dst.arr == NULL || dst.length == 0)
 		destroy_intarr(&input);
 	if (dst.arr == NULL || dst.length == 0)

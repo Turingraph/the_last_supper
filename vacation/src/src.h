@@ -4,15 +4,8 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdbool.h>
-# include <stdint.h>
 # include <pthread.h>
 # include <stdint.h>
-
-typedef struct t_start_sim
-{
-	bool			start;
-	pthread_mutex_t	lock;
-}	t_start_sim;
 
 /*
 Input
@@ -74,7 +67,6 @@ typedef struct t_agent
 	t_recordi		record_ite;
 	pthread_mutex_t	*lock_write;
 	void			*options;
-	t_start_sim		*start_sim;
 }	t_agent;
 
 /*
@@ -93,11 +85,14 @@ typedef struct t_agent_arr
 int				f_atoi(const char *src, bool *is_int,
 					const char *base, size_t digits);
 t_intarr		destroy_intarr(t_intarr *dst);
-t_intarr		create_intarr(size_t length, const char **str);
+t_intarr		create_intarr(size_t length, const char **str,
+					bool is_positive_only);
 
 // create.c
 
 t_agent_arr		destroy_agent_arr(t_agent_arr *dst);
+t_agent_arr		destroy_agent_ops(t_agent_arr *dst,
+					void (*destroy_options)(t_agent_arr *dst));
 t_agent_arr		create_agent_arr(size_t length,
 					uint64_t max_ite, uint64_t max_wait);
 t_agent_arr		create_agents(size_t length, const char **str,
@@ -118,6 +113,9 @@ bool			pthread_create_monitor(t_agent_arr *agent_arr,
 					void *(action_monitor)(void *src));
 bool			pthread_join_agents(t_agent_arr *agent_arr,
 					pthread_t *ptharr, size_t other_threads);
+int				pthread_main(int len, const char **str,
+					void *(action_agent)(void *src),
+					void *(action_monitor)(void *src));
 
 // time.c
 

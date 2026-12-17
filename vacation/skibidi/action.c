@@ -5,6 +5,7 @@ void	*action_skibidi_monitor(void *input)
 	size_t		i;
 	t_agent_arr	*src;
 	bool		continue_loop;
+	t_skibidi	*skibidi;
 
 	if (input == NULL)
 		return (NULL);
@@ -13,9 +14,10 @@ void	*action_skibidi_monitor(void *input)
 	i = 0;
 	while (continue_loop)
 	{
-		if (!schrodinger_ite(src->arr + i)
-			|| (!schrodinger_time(src->arr + i)
-				&& get_skibidi_urge(src->arr + i)))
+		skibidi = (t_skibidi *)src->arr->options;
+		if (!schrodinger_ite(&src->arr[i].record_ite)
+			|| (!schrodinger_time(&src->arr[i].record_time)
+				&& get_skibidi_urge(skibidi)))
 		{
 			continue_loop = false;
 			write_agent(src->arr + i, NULL, write_default_die);
@@ -29,24 +31,28 @@ void	*action_skibidi_monitor(void *input)
 
 void	do_skibidi_reset(t_agent_arr *src)
 {
-	int	i;
+	size_t		i;
+	t_skibidi	*skibidi;
 
 	if (src == NULL || src->arr == NULL || src->length == 0)
 		return ;
-	i = -1;
-	while (++i < (int)src->length)
+	i = 0;
+	while (i < src->length)
 	{
-		set_recordt_last(&src->arr[i].record_time);
-		set_skibidi_urge((t_skibidi *)src->arr[i].options, true);
+		skibidi = (t_skibidi *)src->arr[i].options;
+		set_recordt_last(&(src->arr[i].record_time));
+		set_skibidi_urge(skibidi, true);
+		i += 1;
 	}
 }
 
 void	*action_skibidi_reset(void *input)
 {
-	int			i;
+	size_t		i;
 	size_t		j;
 	t_agent_arr	*src;
 	bool		continue_loop;
+	t_skibidi	*skibidi;
 
 	if (input == NULL)
 		return (NULL);
@@ -56,13 +62,15 @@ void	*action_skibidi_reset(void *input)
 	while (continue_loop)
 	{
 		j = 0;
-		i = -1;
-		while (++i < (int)src->length)
+		i = 0;
+		while (i < src->length)
 		{
-			if (get_recordb(src->arr + i) == false)
+			skibidi = (t_skibidi *)src->arr[i].options;
+			if (get_recordb(&src->arr[i].life) == false)
 				continue_loop = false;
-			if (!get_need_skibidi(src->arr + i))
+			if (!get_skibidi_urge(skibidi))
 				j += 1;
+			i += 1;
 		}
 		if (j == src->length)
 			do_skibidi_reset(src);
@@ -72,11 +80,14 @@ void	*action_skibidi_reset(void *input)
 
 void	go_to_skibidi(t_agent *src)
 {
+	t_skibidi	*skibidi;
+
 	if (src == NULL || src->lock_write == NULL)
 		return ;
 	pthread_mutex_lock(((t_skibidi *)src->options)->lock_skibidi);
 	write_agent(src, NULL, where_is_skibidi);
-	set_skibidi_urge(src, false);
+	skibidi = (t_skibidi *)src->options;
+	set_skibidi_urge(skibidi, false);
 	ft_usleep(src->record_time.wait_in_lock);
 	set_recordi_ite(&src->record_ite);
 	pthread_mutex_unlock(((t_skibidi *)src->options)->lock_skibidi);

@@ -1,5 +1,5 @@
-#ifndef STARPLATINUM_H
-# define STARPLATINUM_H
+#ifndef JOTARO_H
+# define JOTARO_H
 
 # include "../src/src.h"
 

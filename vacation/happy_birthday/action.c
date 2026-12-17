@@ -13,7 +13,7 @@ void	*action_hbd_monitor(void *args)
 	i = 0;
 	while (continue_loop)
 	{
-		if (schrodinger_ite(&src->arr[i].record_ite) == false)
+		if (schrodinger_ite(&(src->arr[i].record_ite)) == false)
 		{
 			continue_loop = false;
 			write_agent(src->arr + i, NULL, write_default_die);

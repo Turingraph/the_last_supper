@@ -98,7 +98,6 @@ int	f_atoi(const char *src, bool *is_int, const char *base, size_t digits)
 	return ((int) y);
 }
 
-
 t_intarr	destroy_intarr(t_intarr *dst)
 {
 	t_intarr	out;
@@ -113,11 +112,11 @@ t_intarr	destroy_intarr(t_intarr *dst)
 	return (*dst);
 }
 
-t_intarr	create_intarr(size_t length, const char **str)
+t_intarr	create_intarr(size_t length, const char **str, bool is_positive_only)
 {
 	t_intarr	dst;
 	bool		isint;
-	int			i;
+	size_t		i;
 
 	dst.arr = NULL;
 	dst.length = 0;
@@ -128,12 +127,13 @@ t_intarr	create_intarr(size_t length, const char **str)
 		return (dst);
 	dst.length = length;
 	isint = true;
-	i = -1;
-	while (++i < (int)length)
+	i = 0;
+	while (i < length)
 	{
 		dst.arr[i] = f_atoi(str[i], &isint, "0123456789", ft_strlen(str[i]));
-		if (!isint)
+		if (!isint || (is_positive_only == true && dst.arr[i] < 0))
 			return (destroy_intarr(&dst));
+		i += 1;
 	}
 	return (dst);
 }

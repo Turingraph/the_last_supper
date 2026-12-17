@@ -21,11 +21,25 @@ typedef struct t_3rd_chakra
 	pthread_mutex_t	lock_iseat;
 }	t_3rd_chakra;
 
+// action.c
+
+void			*action_philo_monitor(void *args);
+void			*action_philo_agent(void *input);
+
 // chakra.c
 
-bool			get_iseat(t_agent *src);
-void			set_iseat(t_agent *src, bool state);
-void			concentrate_chakra(t_3rd_chakra *src,
+bool			get_iseat(t_3rd_chakra *src);
+void			set_iseat(t_3rd_chakra *src, bool state);
+void			concentrate_chakra(t_agent *src, t_3rd_chakra *forks,
 					bool yinyang, bool breathin);
+
+// create.c
+
+void			destroy_32nd_chakra(t_agent_arr *dst);
+t_agent_arr		create_agents_philo(size_t length, const char **str);
+
+// write.c
+
+void			write_philo_agent(t_agent *src, t_say_action act);
 
 #endif

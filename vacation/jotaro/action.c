@@ -1,10 +1,4 @@
-#include "starplatinum.h"
-
-typedef struct t_recordb
-{
-	bool			state;
-	pthread_mutex_t	lock;
-}	t_recordb;
+#include "jotaro.h"
 
 void	*action_ora_monitor(void *args)
 {
@@ -20,8 +14,8 @@ void	*action_ora_monitor(void *args)
 	i = 0;
 	while (continue_loop)
 	{
-		if (schrodinger_ite(&src->arr[i].record_ite) == false
-			|| schrodinger_time(&src->arr[i].record_time) == false)
+		if (schrodinger_ite(&(src->arr[i].record_ite)) == false
+			|| schrodinger_time(&(src->arr[i].record_time)) == false)
 		{
 			continue_loop = false;
 			write_agent(src->arr + i, NULL, write_default_die);

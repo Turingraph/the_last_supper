@@ -3,12 +3,6 @@
 
 # include "../src/src.h"
 
-/*
-To Do Now
-1.	create_agents_skibidi
-2.	
-*/
-
 typedef struct t_skibidi
 {
 	pthread_mutex_t	*lock_skibidi;
@@ -18,19 +12,19 @@ typedef struct t_skibidi
 
 // action.c
 
-void	*action_skibidi_monitor(void *args);
-void	*action_skibidi_reset(void *input);
-void	*action_skibidi_agent(void *args);
+void		*action_skibidi_monitor(void *args);
+void		*action_skibidi_reset(void *input);
+void		*action_skibidi_agent(void *args);
 
 // create.c
 
-void	destroy_skibidi_arr(t_agent_arr *dst);
-bool	add_skibidi_arr(t_agent_arr *dst);
+void		destroy_skibidis(t_agent_arr *dst);
+t_agent_arr	create_agents_skibidi(size_t length, const char **str);
 
-// utils.c
+// skibidi.c
 
-bool	get_skibidi_urge(t_skibidi *src);
-void	set_skibidi_urge(t_skibidi *src, bool state);
-void	where_is_skibidi(t_agent *src, void *option);
+bool		get_skibidi_urge(t_skibidi *src);
+void		set_skibidi_urge(t_skibidi *src, bool state);
+void		where_is_skibidi(t_agent *src, void *option);
 
 #endif

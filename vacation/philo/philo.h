@@ -35,7 +35,7 @@ void			concentrate_chakra(t_agent *src, t_3rd_chakra *forks,
 
 // create.c
 
-void			destroy_32nd_chakra(t_agent_arr *dst);
+void			destroy_32_chakra(t_agent_arr *dst);
 t_agent_arr		create_agents_philo(size_t length, const char **str);
 
 // write.c

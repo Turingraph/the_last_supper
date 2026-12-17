@@ -28,7 +28,7 @@ bool	add_skibidi(t_agent *dst, pthread_mutex_t *lock_skibidi)
 
 	if (dst == NULL || lock_skibidi == NULL)
 		return (false);
-	skibidi = malloc_talk(sizeof(t_skibidi), "add_skibidi");
+	skibidi = malloc(sizeof(t_skibidi));
 	if (skibidi == NULL)
 		return (false);
 	pthread_mutex_init(&skibidi->lock_urge, NULL);
@@ -44,7 +44,7 @@ bool	add_skibidis(t_agent_arr *dst)
 
 	if (dst == NULL || dst->arr == NULL || dst->length == 0)
 		return (false);
-	lock_skibidi = malloc_talk(sizeof(pthread_mutex_t), "add_skibidis");
+	lock_skibidi = malloc(sizeof(pthread_mutex_t));
 	if (lock_skibidi == NULL)
 		return (false);
 	i = 0;

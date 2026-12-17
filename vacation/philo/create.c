@@ -1,6 +1,6 @@
 #include "philo.h"
 
-void	destroy_32nd_chakra(t_agent_arr *dst)
+void	destroy_32_chakra(t_agent_arr *dst)
 {
 	pthread_mutex_t	*forks;
 	size_t			i;
@@ -36,7 +36,7 @@ bool	add_3rd_chakra(t_agent *dst,
 
 	if (dst == NULL || fork_left == NULL)
 		return (false);
-	chakra = malloc_talk(sizeof(t_3rd_chakra), "add_3rd_chakra");
+	chakra = malloc_talk(sizeof(t_3rd_chakra));
 	if (chakra == NULL)
 		return (false);
 	chakra->fork_left = fork_left;
@@ -64,7 +64,7 @@ bool	add_32nd_chakra(t_agent_arr *dst)
 			fork_right = forks + (i + 1) % dst->length;
 		if (!add_3rd_chakra(dst->arr + i, forks + i, fork_right))
 		{
-			destroy_32nd_chakra(dst);
+			destroy_32_chakra(dst);
 			return (false);
 		}
 		i += 1;

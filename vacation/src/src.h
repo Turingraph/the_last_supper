@@ -77,7 +77,7 @@ typedef struct t_agent_arr
 {
 	size_t			length;
 	t_agent			*arr;
-	pthread_mutex_t	lock_write;
+	pthread_mutex_t	*lock_write;
 }	t_agent_arr;
 
 // atoi.c
@@ -109,7 +109,7 @@ void			edit_option_wait_in_lock(t_agent *dst, uint64_t option);
 bool			pthread_create_agents(t_agent_arr *agent_arr,
 					pthread_t *ptharr, void *(action_agent)(void *src));
 bool			pthread_create_monitor(t_agent_arr *agent_arr,
-					pthread_t *ptharr, size_t pth_index,
+					pthread_t *ptharr, size_t other_thread,
 					void *(action_monitor)(void *src));
 bool			pthread_join_agents(t_agent_arr *agent_arr,
 					pthread_t *ptharr, size_t other_threads);
@@ -155,7 +155,6 @@ uint64_t		get_uint64(pthread_mutex_t *mutex, uint64_t *src);
 // utils.c
 
 size_t			ft_strlen(const char *str);
-void			*malloc_talk(size_t elem_size, const char *comment);
 
 // write.c
 

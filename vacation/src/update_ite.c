@@ -18,10 +18,10 @@ bool	schrodinger_ite(t_recordi *src)
 {
 	if (src == NULL)
 		return (false);
-	if (src->is_finite_ite == false
-		|| get_recordi_ite(src) < src->max_ite)
-		return (true);
-	return (false);
+	if (src->is_finite_ite == true
+			&& get_recordi_ite(src) >= src->max_ite)
+		return (false);
+	return (true);
 }
 
 bool	get_recordb(t_recordb *src)

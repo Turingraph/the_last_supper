@@ -22,7 +22,7 @@ void	destroy_32_chakra(t_agent_arr *dst)
 	i = 0;
 	while (i < dst->length && dst->arr[i].options != NULL)
 	{
-		pthread_mutex_destroy(&((t_3rd_chakra *)dst->arr[0].options)->lock_iseat);
+		pthread_mutex_destroy(&((t_3rd_chakra *)dst->arr[i].options)->lock_iseat);
 		free(dst->arr[i].options);
 		dst->arr[i].options = NULL;
 		i += 1;
@@ -36,9 +36,11 @@ bool	add_3rd_chakra(t_agent *dst,
 
 	if (dst == NULL || fork_left == NULL)
 		return (false);
-	chakra = malloc_talk(sizeof(t_3rd_chakra));
+	chakra = malloc(sizeof(t_3rd_chakra));
 	if (chakra == NULL)
 		return (false);
+	pthread_mutex_init(&chakra->lock_iseat, NULL);
+	chakra->iseat = false;
 	chakra->fork_left = fork_left;
 	chakra->fork_right = fork_right;
 	dst->options = (void *)chakra;
@@ -53,9 +55,15 @@ bool	add_32nd_chakra(t_agent_arr *dst)
 
 	if (dst == NULL || dst->arr == NULL || dst->length == 0)
 		return (false);
-	forks = malloc_talk(sizeof(pthread_mutex_t), "add_32nd_chakra");
+	forks = malloc(sizeof(pthread_mutex_t) * dst->length);
 	if (forks == NULL)
 		return (false);
+	i = 0;
+	while (i < dst->length)
+	{
+		pthread_mutex_init(forks + i, NULL);
+		i += 1;
+	}
 	i = 0;
 	while (i < dst->length)
 	{

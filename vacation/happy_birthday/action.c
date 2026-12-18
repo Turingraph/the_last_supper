@@ -31,7 +31,7 @@ void	write_hbd_agent(t_agent *src, void *option)
 		return ;
 	ft_putnbr_fd(src->id, 1, "0123456789", 1);
 	write(1, " is ", 4);
-	ft_putnbr_fd(src->record_ite.ite, 1, "0123456789", 1);
+	ft_putnbr_fd(get_recordi_ite(&src->record_ite), 1, "0123456789", 1);
 	write(1, " year old.\n", 11);
 }
 

@@ -18,10 +18,11 @@ void	*action_philo_monitor(void *args)
 		chakra = (t_3rd_chakra *)src->arr[i].options;
 		if (schrodinger_ite(&(src->arr[i].record_ite)) == false
 			|| (schrodinger_time(&(src->arr[i].record_time)) == false
-				&& get_iseat(chakra)))
+				&& !get_iseat(chakra)))
 		{
 			continue_loop = false;
 			write_philo_agent(src->arr + i, SAY_DIE);
+			write_debug_time(src->arr + i);
 			kill_agents_arr(src);
 		}
 		if (src->length > 1)
@@ -56,3 +57,18 @@ void	*action_philo_agent(void *input)
 	return (NULL);
 }
 
+void	*action_celibacy_agent(void *input)
+{
+	t_agent			*src;
+
+	if (input == NULL)
+		return (NULL);
+	src = (t_agent *)input;
+	while (!get_recordb(&src->turn_on) && get_recordb(&src->life))
+		usleep(500);
+	write_philo_agent(src, SAY_THINK);
+	write_philo_agent(src, SAY_FORK_LEFT);
+	while (get_recordb(&src->life))
+		usleep(100);
+	return (NULL);
+}

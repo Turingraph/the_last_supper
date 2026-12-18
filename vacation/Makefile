@@ -24,7 +24,8 @@ LIB_philo = lib/philo.a
 LIB_skibidi = lib/skibidi.a
 
 # OUT_main = $(patsubst %.c, out/%.out, $(SRC_main))
-OUT_main = $(patsubst %, out/%.out, happy_birthday jotaro)
+# OUT_main = $(patsubst %, out/%.out, happy_birthday jotaro)
+OUT_main = $(patsubst %, out/%.out, happy_birthday jotaro skibidi philo)
 
 all: $(OUT_main)
 

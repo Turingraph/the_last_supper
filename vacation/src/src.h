@@ -162,5 +162,7 @@ size_t			ft_putnbr_fd(int n, int fd, const char *base, size_t digits);
 void			write_agent(t_agent *src, void *option,
 					void (*write_action)(t_agent *src, void *option));
 void			write_default_die(t_agent *src, void *option);
+void			write_debug_time(t_agent *src);
+
 
 #endif

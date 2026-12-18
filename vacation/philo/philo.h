@@ -25,6 +25,7 @@ typedef struct t_3rd_chakra
 
 void			*action_philo_monitor(void *args);
 void			*action_philo_agent(void *input);
+void			*action_celibacy_agent(void *input);
 
 // chakra.c
 

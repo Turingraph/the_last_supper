@@ -1,33 +1,5 @@
 #include "jotaro.h"
 
-void	write_debug_time(t_agent *src)
-{
-	if (src == NULL)
-		return ;
-	pthread_mutex_lock(src->lock_write);
-	write(1, "***** record_time *****\n", 24);
-	write(1, "start:\t", 7);
-	ft_putnbr_fd(get_recordt_start(&src->record_time), 1, "0123456789", 1);
-	write(1, "\nlast:\t", 7);
-	ft_putnbr_fd(get_recordt_last(&src->record_time), 1, "0123456789", 1);
-	write(1, "\nget_time:\t", 11);
-	ft_putnbr_fd(get_time(), 1, "0123456789", 1);
-	write(1, "\nnow now:\t", 10);
-	ft_putnbr_fd(get_time() - get_recordt_last(&src->record_time) - get_recordt_start(&src->record_time), 1, "0123456789", 1);
-	write(1, " < ", 3);
-	ft_putnbr_fd(src->record_time.max_wait, 1, "0123456789", 1);
-	write(1, "\n***** record_ite *****\nmax_ite:\t", 33);
-	ft_putnbr_fd(src->record_ite.max_ite, 1, "0123456789", 1);
-	write(1, "\nite:\t", 6);
-	ft_putnbr_fd(src->record_ite.ite, 1, "0123456789", 1);
-	write(1, "\n", 1);
-	if (schrodinger_time(&src->record_time))
-		write(1, "status: not starve\n", 19);
-	else
-		write(1, "status: starve\n", 15);
-	pthread_mutex_unlock(src->lock_write);
-}
-
 void	*action_ora_monitor(void *args)
 {
 	t_agent_arr	*src;
@@ -42,9 +14,9 @@ void	*action_ora_monitor(void *args)
 	i = 0;
 	while (continue_loop)
 	{
-		if ((schrodinger_ite(&(src->arr[i].record_ite)) == false)
+		if (!schrodinger_ite(&(src->arr[i].record_ite))
 			|| (get_recordb(&src->arr[i].turn_on)
-				&& schrodinger_time(&(src->arr[i].record_time)) == false))
+				&& !schrodinger_time(&(src->arr[i].record_time))))
 		{
 			continue_loop = false;
 			write_agent(src->arr + i, NULL, write_default_die);

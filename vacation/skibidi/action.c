@@ -16,8 +16,9 @@ void	*action_skibidi_monitor(void *input)
 	{
 		skibidi = (t_skibidi *)src->arr->options;
 		if (!schrodinger_ite(&src->arr[i].record_ite)
-			|| (!schrodinger_time(&src->arr[i].record_time)
-				&& get_skibidi_urge(skibidi)))
+			|| (get_recordb(&src->arr[i].turn_on)
+				&& get_skibidi_urge(skibidi)
+				&& !schrodinger_time(&src->arr[i].record_time)))
 		{
 			continue_loop = false;
 			write_agent(src->arr + i, NULL, write_default_die);
@@ -105,7 +106,9 @@ void	*action_skibidi_agent(void *input)
 	src = (t_agent *)input;
 	while (!get_recordb(&src->turn_on) && get_recordb(&src->life))
 		usleep(500);
-	while (get_recordb(&src->life))
+	while (get_recordb(&src->life)
+		&& schrodinger_time(&src->record_time)
+		&& schrodinger_ite(&(src->record_ite)))
 		go_to_skibidi(src);
 	return (NULL);
 }

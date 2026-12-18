@@ -13,7 +13,7 @@ bool	get_bool(pthread_mutex_t *mutex, bool *src)
 {
 	bool	dst;
 
-	if (mutex == NULL)
+	if (mutex == NULL || src == NULL)
 		return (false);
 	pthread_mutex_lock(mutex);
 	dst = *src;
@@ -34,8 +34,8 @@ uint64_t	get_uint64(pthread_mutex_t *mutex, uint64_t *src)
 {
 	uint64_t	dst;
 
-	if (mutex == NULL)
-		return (false);
+	if (mutex == NULL || src == NULL)
+		return (0);
 	pthread_mutex_lock(mutex);
 	dst = *src;
 	pthread_mutex_unlock(mutex);

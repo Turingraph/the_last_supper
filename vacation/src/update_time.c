@@ -40,7 +40,7 @@ bool	schrodinger_time(t_recordt *src)
 
 	if (src == NULL)
 		return (false);
-	out = get_recordt_last(src);
+	out = get_recordt_last(src) + get_recordt_start(src);
 	if (get_time() - out > src->max_wait)
 		return (false);
 	return (true);

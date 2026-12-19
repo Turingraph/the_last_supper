@@ -1,4 +1,4 @@
-#include "philo.h"
+#include "philos.h"
 
 void	destroy_32_chakra(t_agent_arr *dst)
 {

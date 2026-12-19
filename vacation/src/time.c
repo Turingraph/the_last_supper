@@ -30,7 +30,7 @@ void	ft_usleep(uint64_t sleep_time)
 
 	start = get_time();
 	while ((get_time() - start) < sleep_time)
-		usleep(500);
+		usleep(10);
 }
 
 uint64_t	get_time(void)

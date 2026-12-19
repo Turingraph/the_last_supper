@@ -1,5 +1,5 @@
-#ifndef PHILO_H
-# define PHILO_H
+#ifndef PHILOS_H
+# define PHILOS_H
 
 # include "../src/src.h"
 
@@ -42,5 +42,6 @@ t_agent_arr		create_agents_philo(size_t length, const char **str);
 // write.c
 
 void			write_philo_agent(t_agent *src, t_say_action act);
+void			write_philo_wait(t_agent *src, void *option);
 
 #endif

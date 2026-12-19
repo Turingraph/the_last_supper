@@ -1,0 +1,1298 @@
+0	0	is thinking
+0	0	has taken a fork
+0	0	is waiting for 0
+0	0	is eating
+0	3	is thinking
+1	3	has taken a fork
+1	3	is eating
+1	4	is thinking
+1	2	is thinking
+1	2	has taken a fork
+1	1	is thinking
+200	0	is waiting for 0
+200	0	is sleeping
+201	3	is sleeping
+201	4	has taken a fork
+201	4	is waiting for 0
+201	4	is eating
+201	2	is waiting for 200
+201	2	is eating
+400	0	is thinking
+401	3	is thinking
+401	3	has taken a fork
+401	3	is eating
+401	2	is waiting for 0
+401	2	is sleeping
+401	1	has taken a fork
+401	1	is eating
+401	0	has taken a fork
+401	4	is waiting for 0
+401	4	is sleeping
+601	1	is sleeping
+601	3	is sleeping
+601	0	is waiting for 200
+601	0	is eating
+601	2	is thinking
+601	2	has taken a fork
+601	2	is waiting for 0
+601	2	is eating
+601	4	is thinking
+601	4	has taken a fork
+801	3	is thinking
+801	1	is thinking
+801	1	has taken a fork
+801	1	is eating
+801	2	is waiting for 0
+801	2	is sleeping
+801	4	is waiting for 200
+801	4	is eating
+801	0	is waiting for 0
+801	0	is sleeping
+1001	2	is thinking
+1001	2	has taken a fork
+1001	2	is waiting for 0
+1001	2	is eating
+1001	3	has taken a fork
+1001	4	is waiting for 0
+1001	4	is sleeping
+1001	0	is thinking
+1001	0	has taken a fork
+1001	0	is waiting for 0
+1001	0	is eating
+1001	1	is sleeping
+1201	1	is thinking
+1201	1	has taken a fork
+1201	1	is eating
+1201	4	is thinking
+1201	0	is waiting for 0
+1201	0	is sleeping
+1201	3	is eating
+1201	2	is waiting for 0
+1201	2	is sleeping
+1401	0	is thinking
+1401	0	has taken a fork
+1401	0	is waiting for 0
+1401	0	is eating
+1401	4	has taken a fork
+1401	1	is sleeping
+1401	2	is thinking
+1401	2	has taken a fork
+1401	2	is waiting for 0
+1401	2	is eating
+1401	3	is sleeping
+1601	1	is thinking
+1601	1	has taken a fork
+1601	1	is eating
+1601	2	is waiting for 0
+1601	2	is sleeping
+1601	3	is thinking
+1602	4	is waiting for 200
+1602	4	is eating
+1602	0	is waiting for 0
+1602	0	is sleeping
+1801	2	is thinking
+1801	2	has taken a fork
+1801	2	is waiting for 0
+1801	2	is eating
+1801	1	is sleeping
+1802	0	is thinking
+1802	4	is waiting for 0
+1802	4	is sleeping
+1802	3	has taken a fork
+1802	0	has taken a fork
+1802	0	is waiting for 0
+1802	0	is eating
+2001	1	is thinking
+2001	1	has taken a fork
+2001	3	is eating
+2001	2	is waiting for 0
+2001	2	is sleeping
+2002	0	is waiting for 0
+2002	0	is sleeping
+2002	4	is thinking
+2002	1	is eating
+2201	2	is thinking
+2201	3	is sleeping
+2201	4	has taken a fork
+2201	4	is waiting for 0
+2201	4	is eating
+2202	0	is thinking
+2202	1	is sleeping
+2202	2	has taken a fork
+2202	2	is waiting for 0
+2202	2	is eating
+2401	3	is thinking
+2401	3	has taken a fork
+2401	0	has taken a fork
+2401	0	is waiting for 0
+2401	0	is eating
+2401	4	is waiting for 0
+2401	4	is sleeping
+2402	2	is waiting for 0
+2402	2	is sleeping
+2402	1	is thinking
+2402	1	has taken a fork
+2402	3	is eating
+2601	4	is thinking
+2601	0	is waiting for 0
+2601	0	is sleeping
+2601	1	is eating
+2602	2	is thinking
+2602	3	is sleeping
+2602	4	has taken a fork
+2602	4	is waiting for 0
+2602	4	is eating
+2801	0	is thinking
+2801	1	is sleeping
+2801	2	has taken a fork
+2801	2	is waiting for 0
+2801	2	is eating
+2802	3	is thinking
+2802	3	has taken a fork
+2802	0	has taken a fork
+2802	0	is waiting for 0
+2802	0	is eating
+2802	4	is waiting for 0
+2802	4	is sleeping
+3001	2	is waiting for 0
+3001	2	is sleeping
+3001	1	is thinking
+3001	1	has taken a fork
+3001	3	is eating
+3002	4	is thinking
+3002	0	is waiting for 0
+3002	0	is sleeping
+3002	1	is eating
+3201	3	is sleeping
+3201	4	has taken a fork
+3201	4	is waiting for 0
+3201	4	is eating
+3201	2	is thinking
+3202	1	is sleeping
+3202	2	has taken a fork
+3202	2	is waiting for 0
+3202	2	is eating
+3202	0	is thinking
+3401	4	is waiting for 0
+3401	4	is sleeping
+3401	3	is thinking
+3401	3	has taken a fork
+3401	0	has taken a fork
+3401	0	is waiting for 0
+3401	0	is eating
+3402	1	is thinking
+3402	1	has taken a fork
+3402	3	is eating
+3402	2	is waiting for 0
+3402	2	is sleeping
+3601	4	is thinking
+3601	0	is waiting for 0
+3601	0	is sleeping
+3601	1	is eating
+3602	3	is sleeping
+3602	4	has taken a fork
+3602	4	is waiting for 0
+3602	4	is eating
+3602	2	is thinking
+3801	1	is sleeping
+3801	2	has taken a fork
+3801	2	is waiting for 0
+3801	2	is eating
+3801	0	is thinking
+3802	3	is thinking
+3802	3	has taken a fork
+3802	0	has taken a fork
+3802	0	is waiting for 0
+3802	0	is eating
+3802	4	is waiting for 0
+3802	4	is sleeping
+4001	2	is waiting for 0
+4001	2	is sleeping
+4001	1	is thinking
+4001	1	has taken a fork
+4001	3	is eating
+4002	4	is thinking
+4002	0	is waiting for 0
+4002	0	is sleeping
+4002	1	is eating
+4201	3	is sleeping
+4201	4	has taken a fork
+4201	4	is waiting for 0
+4201	4	is eating
+4201	2	is thinking
+4202	0	is thinking
+4202	1	is sleeping
+4202	2	has taken a fork
+4202	2	is waiting for 0
+4202	2	is eating
+4401	4	is waiting for 0
+4401	4	is sleeping
+4401	3	is thinking
+4401	3	has taken a fork
+4401	0	has taken a fork
+4401	0	is waiting for 0
+4401	0	is eating
+4402	2	is waiting for 0
+4402	2	is sleeping
+4402	1	is thinking
+4402	1	has taken a fork
+4402	3	is eating
+4601	4	is thinking
+4601	0	is waiting for 0
+4601	0	is sleeping
+4601	1	is eating
+4602	2	is thinking
+4602	3	is sleeping
+4602	4	has taken a fork
+4602	4	is waiting for 0
+4602	4	is eating
+4801	0	is thinking
+4801	1	is sleeping
+4801	2	has taken a fork
+4801	2	is waiting for 0
+4801	2	is eating
+4802	3	is thinking
+4802	3	has taken a fork
+4802	0	has taken a fork
+4802	0	is waiting for 0
+4802	0	is eating
+4802	4	is waiting for 0
+4802	4	is sleeping
+5001	1	is thinking
+5001	1	has taken a fork
+5001	3	is eating
+5001	2	is waiting for 0
+5001	2	is sleeping
+5002	4	is thinking
+5002	0	is waiting for 0
+5002	0	is sleeping
+5002	1	is eating
+5201	2	is thinking
+5201	3	is sleeping
+5201	4	has taken a fork
+5201	4	is waiting for 0
+5201	4	is eating
+5202	1	is sleeping
+5202	2	has taken a fork
+5202	2	is waiting for 0
+5202	2	is eating
+5202	0	is thinking
+5401	3	is thinking
+5401	3	has taken a fork
+5401	0	has taken a fork
+5401	0	is waiting for 0
+5401	0	is eating
+5401	4	is waiting for 0
+5401	4	is sleeping
+5402	1	is thinking
+5402	1	has taken a fork
+5402	3	is eating
+5402	2	is waiting for 0
+5402	2	is sleeping
+5601	4	is thinking
+5601	0	is waiting for 0
+5601	0	is sleeping
+5601	1	is eating
+5602	3	is sleeping
+5602	4	has taken a fork
+5602	4	is waiting for 0
+5602	4	is eating
+5602	2	is thinking
+5801	1	is sleeping
+5801	2	has taken a fork
+5801	2	is waiting for 0
+5801	2	is eating
+5801	0	is thinking
+5802	3	is thinking
+5802	4	is waiting for 0
+5802	4	is sleeping
+5802	3	has taken a fork
+5802	0	has taken a fork
+5802	0	is waiting for 0
+5802	0	is eating
+6001	1	is thinking
+6001	1	has taken a fork
+6001	3	is eating
+6001	2	is waiting for 0
+6001	2	is sleeping
+6002	4	is thinking
+6002	0	is waiting for 0
+6002	0	is sleeping
+6002	1	is eating
+6201	2	is thinking
+6201	3	is sleeping
+6201	4	has taken a fork
+6201	4	is waiting for 0
+6201	4	is eating
+6202	0	is thinking
+6202	1	is sleeping
+6202	2	has taken a fork
+6202	2	is waiting for 0
+6202	2	is eating
+6401	4	is waiting for 0
+6401	4	is sleeping
+6401	0	has taken a fork
+6401	0	is waiting for 0
+6401	0	is eating
+6401	3	is thinking
+6401	3	has taken a fork
+6402	1	is thinking
+6402	1	has taken a fork
+6402	3	is eating
+6402	2	is waiting for 0
+6402	2	is sleeping
+6601	0	is waiting for 0
+6601	0	is sleeping
+6601	1	is eating
+6601	4	is thinking
+6602	3	is sleeping
+6602	2	is thinking
+6602	4	has taken a fork
+6602	4	is waiting for 0
+6602	4	is eating
+6801	1	is sleeping
+6801	2	has taken a fork
+6801	2	is waiting for 0
+6801	2	is eating
+6801	0	is thinking
+6802	3	is thinking
+6802	3	has taken a fork
+6802	0	has taken a fork
+6802	0	is waiting for 0
+6802	0	is eating
+6802	4	is waiting for 0
+6802	4	is sleeping
+7001	1	is thinking
+7001	1	has taken a fork
+7001	3	is eating
+7001	2	is waiting for 0
+7001	2	is sleeping
+7002	4	is thinking
+7002	1	is eating
+7002	0	is waiting for 0
+7002	0	is sleeping
+7201	3	is sleeping
+7201	4	has taken a fork
+7201	4	is waiting for 0
+7201	4	is eating
+7201	2	is thinking
+7202	1	is sleeping
+7202	2	has taken a fork
+7202	2	is waiting for 0
+7202	2	is eating
+7202	0	is thinking
+7401	3	is thinking
+7401	3	has taken a fork
+7401	0	has taken a fork
+7401	0	is waiting for 0
+7401	0	is eating
+7401	4	is waiting for 0
+7401	4	is sleeping
+7402	2	is waiting for 0
+7402	2	is sleeping
+7402	1	is thinking
+7402	1	has taken a fork
+7402	3	is eating
+7601	4	is thinking
+7601	0	is waiting for 0
+7601	0	is sleeping
+7601	1	is eating
+7602	3	is sleeping
+7602	4	has taken a fork
+7602	4	is waiting for 0
+7602	4	is eating
+7602	2	is thinking
+7801	0	is thinking
+7801	2	has taken a fork
+7801	2	is waiting for 0
+7801	2	is eating
+7801	1	is sleeping
+7802	3	is thinking
+7802	3	has taken a fork
+7802	0	has taken a fork
+7802	0	is waiting for 0
+7802	0	is eating
+7802	4	is waiting for 0
+7802	4	is sleeping
+8001	1	is thinking
+8001	1	has taken a fork
+8001	3	is eating
+8001	2	is waiting for 0
+8001	2	is sleeping
+8002	4	is thinking
+8002	0	is waiting for 0
+8002	0	is sleeping
+8002	1	is eating
+8201	2	is thinking
+8201	3	is sleeping
+8201	4	has taken a fork
+8201	4	is waiting for 0
+8201	4	is eating
+8202	0	is thinking
+8202	1	is sleeping
+8202	2	has taken a fork
+8202	2	is waiting for 0
+8202	2	is eating
+8401	3	is thinking
+8401	3	has taken a fork
+8401	0	has taken a fork
+8401	0	is waiting for 0
+8401	0	is eating
+8401	4	is waiting for 0
+8401	4	is sleeping
+8402	2	is waiting for 0
+8402	2	is sleeping
+8402	1	is thinking
+8402	1	has taken a fork
+8402	3	is eating
+8601	4	is thinking
+8601	0	is waiting for 0
+8601	0	is sleeping
+8601	1	is eating
+8602	2	is thinking
+8602	3	is sleeping
+8602	4	has taken a fork
+8602	4	is waiting for 0
+8602	4	is eating
+8801	0	is thinking
+8801	1	is sleeping
+8801	2	has taken a fork
+8801	2	is waiting for 0
+8801	2	is eating
+8802	3	is thinking
+8802	3	has taken a fork
+8802	4	is waiting for 0
+8802	4	is sleeping
+8802	0	has taken a fork
+8802	0	is waiting for 0
+8802	0	is eating
+9001	1	is thinking
+9001	1	has taken a fork
+9001	3	is eating
+9001	2	is waiting for 0
+9001	2	is sleeping
+9002	4	is thinking
+9002	0	is waiting for 0
+9002	0	is sleeping
+9002	1	is eating
+9201	3	is sleeping
+9201	4	has taken a fork
+9201	4	is waiting for 0
+9201	4	is eating
+9201	2	is thinking
+9202	0	is thinking
+9202	1	is sleeping
+9202	2	has taken a fork
+9202	2	is waiting for 0
+9202	2	is eating
+9401	4	is waiting for 0
+9401	4	is sleeping
+9401	3	is thinking
+9401	3	has taken a fork
+9401	0	has taken a fork
+9401	0	is waiting for 0
+9401	0	is eating
+9402	1	is thinking
+9402	1	has taken a fork
+9402	3	is eating
+9402	2	is waiting for 0
+9402	2	is sleeping
+9601	4	is thinking
+9601	0	is waiting for 0
+9601	0	is sleeping
+9601	1	is eating
+9602	2	is thinking
+9602	3	is sleeping
+9602	4	has taken a fork
+9602	4	is waiting for 0
+9602	4	is eating
+9801	1	is sleeping
+9801	0	is thinking
+9801	2	has taken a fork
+9801	2	is waiting for 0
+9801	2	is eating
+9802	3	is thinking
+9802	0	has taken a fork
+9802	0	is waiting for 0
+9802	0	is eating
+9802	3	has taken a fork
+9802	4	is waiting for 0
+9802	4	is sleeping
+10001	2	is waiting for 0
+10001	2	is sleeping
+10001	1	is thinking
+10001	1	has taken a fork
+10001	3	is eating
+10002	4	is thinking
+10002	0	is waiting for 0
+10002	0	is sleeping
+10002	1	is eating
+10201	2	is thinking
+10201	3	is sleeping
+10201	4	has taken a fork
+10201	4	is waiting for 0
+10201	4	is eating
+10202	1	is sleeping
+10202	2	has taken a fork
+10202	2	is waiting for 0
+10202	2	is eating
+10202	0	is thinking
+10401	3	is thinking
+10401	3	has taken a fork
+10401	0	has taken a fork
+10401	0	is waiting for 0
+10401	0	is eating
+10401	4	is waiting for 0
+10401	4	is sleeping
+10402	2	is waiting for 0
+10402	2	is sleeping
+10402	3	is eating
+10402	1	is thinking
+10402	1	has taken a fork
+10601	4	is thinking
+10601	0	is waiting for 0
+10601	0	is sleeping
+10601	1	is eating
+10602	2	is thinking
+10602	3	is sleeping
+10602	4	has taken a fork
+10602	4	is waiting for 0
+10602	4	is eating
+10801	0	is thinking
+10801	1	is sleeping
+10801	2	has taken a fork
+10801	2	is waiting for 0
+10801	2	is eating
+10802	3	is thinking
+10802	3	has taken a fork
+10802	0	has taken a fork
+10802	0	is waiting for 0
+10802	0	is eating
+10802	4	is waiting for 0
+10802	4	is sleeping
+11001	1	is thinking
+11001	1	has taken a fork
+11001	3	is eating
+11001	2	is waiting for 0
+11001	2	is sleeping
+11002	4	is thinking
+11002	0	is waiting for 0
+11002	0	is sleeping
+11002	1	is eating
+11201	2	is thinking
+11201	3	is sleeping
+11201	4	has taken a fork
+11201	4	is waiting for 0
+11201	4	is eating
+11202	0	is thinking
+11202	1	is sleeping
+11202	2	has taken a fork
+11202	2	is waiting for 0
+11202	2	is eating
+11401	3	is thinking
+11401	3	has taken a fork
+11401	0	has taken a fork
+11401	0	is waiting for 0
+11401	0	is eating
+11401	4	is waiting for 0
+11401	4	is sleeping
+11402	1	is thinking
+11402	1	has taken a fork
+11402	3	is eating
+11402	2	is waiting for 0
+11402	2	is sleeping
+11601	4	is thinking
+11601	0	is waiting for 0
+11601	0	is sleeping
+11601	1	is eating
+11602	4	has taken a fork
+11602	4	is waiting for 0
+11602	4	is eating
+11602	3	is sleeping
+11602	2	is thinking
+11801	1	is sleeping
+11801	2	has taken a fork
+11801	2	is waiting for 0
+11801	2	is eating
+11801	0	is thinking
+11802	3	is thinking
+11802	3	has taken a fork
+11802	0	has taken a fork
+11802	0	is waiting for 0
+11802	0	is eating
+11802	4	is waiting for 0
+11802	4	is sleeping
+12001	1	is thinking
+12001	1	has taken a fork
+12001	3	is eating
+12001	2	is waiting for 0
+12001	2	is sleeping
+12002	0	is waiting for 0
+12002	0	is sleeping
+12002	4	is thinking
+12002	1	is eating
+12201	2	is thinking
+12201	3	is sleeping
+12201	4	has taken a fork
+12201	4	is waiting for 0
+12201	4	is eating
+12202	0	is thinking
+12202	2	has taken a fork
+12202	2	is waiting for 0
+12202	2	is eating
+12202	1	is sleeping
+12401	4	is waiting for 0
+12401	4	is sleeping
+12401	3	is thinking
+12401	3	has taken a fork
+12401	0	has taken a fork
+12401	0	is waiting for 0
+12401	0	is eating
+12402	2	is waiting for 0
+12402	2	is sleeping
+12402	1	is thinking
+12402	1	has taken a fork
+12402	3	is eating
+12601	4	is thinking
+12601	0	is waiting for 0
+12601	0	is sleeping
+12601	1	is eating
+12602	2	is thinking
+12602	3	is sleeping
+12602	4	has taken a fork
+12602	4	is waiting for 0
+12602	4	is eating
+12801	0	is thinking
+12801	1	is sleeping
+12801	2	has taken a fork
+12801	2	is waiting for 0
+12801	2	is eating
+12802	4	is waiting for 0
+12802	4	is sleeping
+12802	0	has taken a fork
+12802	0	is waiting for 0
+12802	0	is eating
+12802	3	is thinking
+12802	3	has taken a fork
+13001	2	is waiting for 0
+13001	2	is sleeping
+13001	1	is thinking
+13001	1	has taken a fork
+13001	3	is eating
+13002	4	is thinking
+13002	0	is waiting for 0
+13002	0	is sleeping
+13002	1	is eating
+13201	2	is thinking
+13201	3	is sleeping
+13201	4	has taken a fork
+13201	4	is waiting for 0
+13201	4	is eating
+13202	0	is thinking
+13202	1	is sleeping
+13202	2	has taken a fork
+13202	2	is waiting for 0
+13202	2	is eating
+13401	4	is waiting for 0
+13401	4	is sleeping
+13401	0	has taken a fork
+13401	0	is waiting for 0
+13401	0	is eating
+13401	3	is thinking
+13401	3	has taken a fork
+13402	1	is thinking
+13402	1	has taken a fork
+13402	3	is eating
+13402	2	is waiting for 0
+13402	2	is sleeping
+13601	4	is thinking
+13601	0	is waiting for 0
+13601	0	is sleeping
+13601	1	is eating
+13602	2	is thinking
+13602	3	is sleeping
+13602	4	has taken a fork
+13602	4	is waiting for 0
+13602	4	is eating
+13801	1	is sleeping
+13801	0	is thinking
+13801	2	has taken a fork
+13801	2	is waiting for 0
+13801	2	is eating
+13802	3	is thinking
+13802	3	has taken a fork
+13802	0	has taken a fork
+13802	0	is waiting for 0
+13802	0	is eating
+13802	4	is waiting for 0
+13802	4	is sleeping
+14001	1	is thinking
+14001	1	has taken a fork
+14001	3	is eating
+14001	2	is waiting for 0
+14001	2	is sleeping
+14002	4	is thinking
+14002	0	is waiting for 0
+14002	0	is sleeping
+14002	1	is eating
+14201	3	is sleeping
+14201	4	has taken a fork
+14201	4	is waiting for 0
+14201	4	is eating
+14201	2	is thinking
+14202	1	is sleeping
+14202	2	has taken a fork
+14202	2	is waiting for 0
+14202	2	is eating
+14202	0	is thinking
+14401	3	is thinking
+14401	3	has taken a fork
+14401	0	has taken a fork
+14401	0	is waiting for 0
+14401	0	is eating
+14401	4	is waiting for 0
+14401	4	is sleeping
+14402	1	is thinking
+14402	1	has taken a fork
+14402	3	is eating
+14402	2	is waiting for 0
+14402	2	is sleeping
+14601	4	is thinking
+14601	0	is waiting for 0
+14601	0	is sleeping
+14601	1	is eating
+14602	2	is thinking
+14602	3	is sleeping
+14602	4	has taken a fork
+14602	4	is waiting for 0
+14602	4	is eating
+14801	0	is thinking
+14801	1	is sleeping
+14801	2	has taken a fork
+14801	2	is waiting for 0
+14801	2	is eating
+14802	4	is waiting for 0
+14802	4	is sleeping
+14802	3	is thinking
+14802	3	has taken a fork
+14802	0	has taken a fork
+14802	0	is waiting for 0
+14802	0	is eating
+15001	1	is thinking
+15001	1	has taken a fork
+15001	3	is eating
+15001	2	is waiting for 0
+15001	2	is sleeping
+15002	0	is waiting for 0
+15002	0	is sleeping
+15002	1	is eating
+15002	4	is thinking
+15201	2	is thinking
+15201	3	is sleeping
+15201	4	has taken a fork
+15201	4	is waiting for 0
+15201	4	is eating
+15202	0	is thinking
+15202	1	is sleeping
+15202	2	has taken a fork
+15202	2	is waiting for 0
+15202	2	is eating
+15401	3	is thinking
+15401	3	has taken a fork
+15401	0	has taken a fork
+15401	0	is waiting for 0
+15401	0	is eating
+15401	4	is waiting for 0
+15401	4	is sleeping
+15402	1	is thinking
+15402	1	has taken a fork
+15402	2	is waiting for 0
+15402	2	is sleeping
+15402	3	is eating
+15601	0	is waiting for 0
+15601	0	is sleeping
+15601	4	is thinking
+15601	1	is eating
+15602	3	is sleeping
+15602	4	has taken a fork
+15602	4	is waiting for 0
+15602	4	is eating
+15602	2	is thinking
+15801	0	is thinking
+15801	1	is sleeping
+15801	2	has taken a fork
+15801	2	is waiting for 0
+15801	2	is eating
+15802	3	is thinking
+15802	3	has taken a fork
+15802	0	has taken a fork
+15802	0	is waiting for 0
+15802	0	is eating
+15802	4	is waiting for 0
+15802	4	is sleeping
+16001	2	is waiting for 0
+16001	2	is sleeping
+16001	1	is thinking
+16001	1	has taken a fork
+16001	3	is eating
+16002	4	is thinking
+16002	0	is waiting for 0
+16002	0	is sleeping
+16002	1	is eating
+16201	2	is thinking
+16201	3	is sleeping
+16201	4	has taken a fork
+16201	4	is waiting for 0
+16201	4	is eating
+16202	1	is sleeping
+16202	0	is thinking
+16202	2	has taken a fork
+16202	2	is waiting for 0
+16202	2	is eating
+16401	4	is waiting for 0
+16401	4	is sleeping
+16401	3	is thinking
+16401	3	has taken a fork
+16401	0	has taken a fork
+16401	0	is waiting for 0
+16401	0	is eating
+16402	2	is waiting for 0
+16402	2	is sleeping
+16402	1	is thinking
+16402	1	has taken a fork
+16402	3	is eating
+16601	0	is waiting for 0
+16601	0	is sleeping
+16601	4	is thinking
+16601	1	is eating
+16602	2	is thinking
+16602	3	is sleeping
+16602	4	has taken a fork
+16602	4	is waiting for 0
+16602	4	is eating
+16801	0	is thinking
+16801	1	is sleeping
+16801	2	has taken a fork
+16801	2	is waiting for 0
+16801	2	is eating
+16802	3	is thinking
+16802	3	has taken a fork
+16802	0	has taken a fork
+16802	0	is waiting for 0
+16802	0	is eating
+16802	4	is waiting for 0
+16802	4	is sleeping
+17001	1	is thinking
+17001	1	has taken a fork
+17001	3	is eating
+17001	2	is waiting for 0
+17001	2	is sleeping
+17002	4	is thinking
+17002	0	is waiting for 0
+17002	0	is sleeping
+17002	1	is eating
+17201	2	is thinking
+17201	3	is sleeping
+17201	4	has taken a fork
+17201	4	is waiting for 0
+17201	4	is eating
+17202	0	is thinking
+17202	1	is sleeping
+17202	2	has taken a fork
+17202	2	is waiting for 0
+17202	2	is eating
+17401	3	is thinking
+17401	3	has taken a fork
+17401	0	has taken a fork
+17401	0	is waiting for 0
+17401	0	is eating
+17401	4	is waiting for 0
+17401	4	is sleeping
+17402	1	is thinking
+17402	1	has taken a fork
+17402	3	is eating
+17402	2	is waiting for 0
+17402	2	is sleeping
+17601	4	is thinking
+17601	0	is waiting for 0
+17601	0	is sleeping
+17601	1	is eating
+17602	2	is thinking
+17602	3	is sleeping
+17602	4	has taken a fork
+17602	4	is waiting for 0
+17602	4	is eating
+17801	1	is sleeping
+17801	2	has taken a fork
+17801	2	is waiting for 0
+17801	2	is eating
+17801	0	is thinking
+17802	4	is waiting for 0
+17802	4	is sleeping
+17802	3	is thinking
+17802	3	has taken a fork
+17802	0	has taken a fork
+17802	0	is waiting for 0
+17802	0	is eating
+18001	1	is thinking
+18001	1	has taken a fork
+18001	3	is eating
+18001	2	is waiting for 0
+18001	2	is sleeping
+18002	4	is thinking
+18002	0	is waiting for 0
+18002	0	is sleeping
+18002	1	is eating
+18201	3	is sleeping
+18201	2	is thinking
+18201	4	has taken a fork
+18201	4	is waiting for 0
+18201	4	is eating
+18202	1	is sleeping
+18202	2	has taken a fork
+18202	2	is waiting for 0
+18202	2	is eating
+18202	0	is thinking
+18401	4	is waiting for 0
+18401	4	is sleeping
+18401	3	is thinking
+18401	3	has taken a fork
+18401	0	has taken a fork
+18401	0	is waiting for 0
+18401	0	is eating
+18402	2	is waiting for 0
+18402	2	is sleeping
+18402	1	is thinking
+18402	1	has taken a fork
+18402	3	is eating
+18601	0	is waiting for 0
+18601	0	is sleeping
+18601	4	is thinking
+18601	1	is eating
+18602	2	is thinking
+18602	3	is sleeping
+18602	4	has taken a fork
+18602	4	is waiting for 0
+18602	4	is eating
+18801	1	is sleeping
+18801	2	has taken a fork
+18801	2	is waiting for 0
+18801	2	is eating
+18801	0	is thinking
+18802	3	is thinking
+18802	3	has taken a fork
+18802	0	has taken a fork
+18802	0	is waiting for 0
+18802	0	is eating
+18802	4	is waiting for 0
+18802	4	is sleeping
+19001	2	is waiting for 0
+19001	2	is sleeping
+19001	1	is thinking
+19001	1	has taken a fork
+19001	3	is eating
+19002	0	is waiting for 0
+19002	0	is sleeping
+19002	1	is eating
+19002	4	is thinking
+19201	2	is thinking
+19201	3	is sleeping
+19201	4	has taken a fork
+19201	4	is waiting for 0
+19201	4	is eating
+19202	0	is thinking
+19202	1	is sleeping
+19202	2	has taken a fork
+19202	2	is waiting for 0
+19202	2	is eating
+19401	4	is waiting for 0
+19401	4	is sleeping
+19401	0	has taken a fork
+19401	0	is waiting for 0
+19401	0	is eating
+19401	3	is thinking
+19401	3	has taken a fork
+19402	1	is thinking
+19402	1	has taken a fork
+19402	3	is eating
+19402	2	is waiting for 0
+19402	2	is sleeping
+19601	4	is thinking
+19601	0	is waiting for 0
+19601	0	is sleeping
+19601	1	is eating
+19602	3	is sleeping
+19602	2	is thinking
+19602	4	has taken a fork
+19602	4	is waiting for 0
+19602	4	is eating
+19801	0	is thinking
+19801	1	is sleeping
+19801	2	has taken a fork
+19801	2	is waiting for 0
+19801	2	is eating
+19802	4	is waiting for 0
+19802	4	is sleeping
+19802	3	is thinking
+19802	3	has taken a fork
+19802	0	has taken a fork
+19802	0	is waiting for 0
+19802	0	is eating
+20001	2	is waiting for 0
+20001	2	is sleeping
+20001	1	is thinking
+20001	1	has taken a fork
+20001	3	is eating
+20002	4	is thinking
+20002	0	is waiting for 0
+20002	0	is sleeping
+20002	1	is eating
+20201	2	is thinking
+20201	3	is sleeping
+20201	4	has taken a fork
+20201	4	is waiting for 0
+20201	4	is eating
+20202	1	is sleeping
+20202	2	has taken a fork
+20202	2	is waiting for 0
+20202	2	is eating
+20202	0	is thinking
+20401	4	is waiting for 0
+20401	4	is sleeping
+20401	3	is thinking
+20401	3	has taken a fork
+20401	0	has taken a fork
+20401	0	is waiting for 0
+20401	0	is eating
+20402	2	is waiting for 0
+20402	2	is sleeping
+20402	1	is thinking
+20402	1	has taken a fork
+20402	3	is eating
+20601	4	is thinking
+20601	0	is waiting for 0
+20601	0	is sleeping
+20601	1	is eating
+20602	2	is thinking
+20602	3	is sleeping
+20602	4	has taken a fork
+20602	4	is waiting for 0
+20602	4	is eating
+20801	0	is thinking
+20801	1	is sleeping
+20801	2	has taken a fork
+20801	2	is waiting for 0
+20801	2	is eating
+20802	4	is waiting for 0
+20802	4	is sleeping
+20802	3	is thinking
+20802	3	has taken a fork
+20802	0	has taken a fork
+20802	0	is waiting for 0
+20802	0	is eating
+21001	1	is thinking
+21001	1	has taken a fork
+21001	3	is eating
+21001	2	is waiting for 0
+21001	2	is sleeping
+21002	0	is waiting for 0
+21002	0	is sleeping
+21002	4	is thinking
+21002	1	is eating
+21201	3	is sleeping
+21201	4	has taken a fork
+21201	4	is waiting for 0
+21201	4	is eating
+21201	2	is thinking
+21202	1	is sleeping
+21202	2	has taken a fork
+21202	2	is waiting for 0
+21202	2	is eating
+21202	0	is thinking
+21401	4	is waiting for 0
+21401	4	is sleeping
+21401	3	is thinking
+21401	3	has taken a fork
+21401	0	has taken a fork
+21401	0	is waiting for 0
+21401	0	is eating
+21402	2	is waiting for 0
+21402	2	is sleeping
+21402	1	is thinking
+21402	1	has taken a fork
+21402	3	is eating
+21601	0	is waiting for 0
+21601	0	is sleeping
+21601	4	is thinking
+21601	1	is eating
+21602	3	is sleeping
+21602	4	has taken a fork
+21602	4	is waiting for 0
+21602	4	is eating
+21602	2	is thinking
+21801	1	is sleeping
+21801	0	is thinking
+21801	2	has taken a fork
+21801	2	is waiting for 0
+21801	2	is eating
+21802	3	is thinking
+21802	3	has taken a fork
+21802	0	has taken a fork
+21802	0	is waiting for 0
+21802	0	is eating
+21802	4	is waiting for 0
+21802	4	is sleeping
+22001	2	is waiting for 0
+22001	2	is sleeping
+22001	1	is thinking
+22001	1	has taken a fork
+22001	3	is eating
+22002	4	is thinking
+22002	0	is waiting for 0
+22002	0	is sleeping
+22002	1	is eating
+22201	2	is thinking
+22201	3	is sleeping
+22201	4	has taken a fork
+22201	4	is waiting for 0
+22201	4	is eating
+22202	1	is sleeping
+22202	0	is thinking
+22202	2	has taken a fork
+22202	2	is waiting for 0
+22202	2	is eating
+22401	3	is thinking
+22401	3	has taken a fork
+22401	0	has taken a fork
+22401	0	is waiting for 0
+22401	0	is eating
+22401	4	is waiting for 0
+22401	4	is sleeping
+22402	1	is thinking
+22402	1	has taken a fork
+22402	3	is eating
+22402	2	is waiting for 0
+22402	2	is sleeping
+22601	4	is thinking
+22601	0	is waiting for 0
+22601	0	is sleeping
+22601	1	is eating
+22602	2	is thinking
+22602	3	is sleeping
+22602	4	has taken a fork
+22602	4	is waiting for 0
+22602	4	is eating
+22801	0	is thinking
+22801	1	is sleeping
+22801	2	has taken a fork
+22801	2	is waiting for 0
+22801	2	is eating
+22802	3	is thinking
+22802	4	is waiting for 0
+22802	4	is sleeping
+22802	0	has taken a fork
+22802	0	is waiting for 0
+22802	0	is eating
+22802	3	has taken a fork
+23001	1	is thinking
+23001	1	has taken a fork
+23001	3	is eating
+23001	2	is waiting for 0
+23001	2	is sleeping
+23002	4	is thinking
+23002	0	is waiting for 0
+23002	0	is sleeping
+23002	1	is eating
+23201	2	is thinking
+23201	3	is sleeping
+23201	4	has taken a fork
+23201	4	is waiting for 0
+23201	4	is eating
+23202	1	is sleeping
+23202	0	is thinking
+23202	2	has taken a fork
+23202	2	is waiting for 0
+23202	2	is eating
+23401	4	is waiting for 0
+23401	4	is sleeping
+23401	0	has taken a fork
+23401	0	is waiting for 0
+23401	0	is eating
+23401	3	is thinking
+23401	3	has taken a fork
+23402	1	is thinking
+23402	1	has taken a fork
+23402	3	is eating
+23402	2	is waiting for 0
+23402	2	is sleeping
+23601	4	is thinking
+23601	0	is waiting for 0
+23601	0	is sleeping
+23601	1	is eating
+23602	3	is sleeping
+23602	4	has taken a fork
+23602	4	is waiting for 0
+23602	4	is eating
+23602	2	is thinking
+23801	1	is sleeping
+23801	2	has taken a fork
+23801	2	is waiting for 0
+23801	2	is eating
+23801	0	is thinking
+23802	3	is thinking
+23802	3	has taken a fork
+23802	0	has taken a fork
+23802	0	is waiting for 0
+23802	0	is eating
+23802	4	is waiting for 0
+23802	4	is sleeping
+24001	1	is thinking
+24001	1	has taken a fork
+24001	3	is eating
+24001	2	is waiting for 0
+24001	2	is sleeping
+24002	4	is thinking
+24002	0	is waiting for 0
+24002	0	is sleeping
+24002	1	is eating
+24201	3	is sleeping
+24201	4	has taken a fork
+24201	4	is waiting for 0
+24201	4	is eating
+24201	2	is thinking
+24202	0	is thinking
+24202	1	is sleeping
+24202	2	has taken a fork
+24202	2	is waiting for 0
+24202	2	is eating
+24401	3	is thinking
+24401	3	has taken a fork
+24401	0	has taken a fork
+24401	0	is waiting for 0
+24401	0	is eating
+24401	4	is waiting for 0
+24401	4	is sleeping
+24402	1	is thinking
+24402	1	has taken a fork
+24402	3	is eating
+24402	2	is waiting for 0
+24402	2	is sleeping
+24601	4	is thinking
+24601	0	is waiting for 0
+24601	0	is sleeping
+24601	1	is eating
+24602	3	is sleeping
+24602	4	has taken a fork
+24602	4	is waiting for 0
+24602	4	is eating
+24801	1	is sleeping
+24802	3	is thinking
+24802	3	has taken a fork
+24802	3	is eating
+24802	4	is waiting for 0
+24802	4	is sleeping
+25002	4	is thinking
+25002	4	has taken a fork
+25002	4	is waiting for 0
+25002	4	is eating
+25002	3	is sleeping

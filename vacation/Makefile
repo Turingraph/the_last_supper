@@ -4,35 +4,21 @@ CC = cc -Wall -Wextra -Werror -pthread
 # https://www.gnu.org/software/make/manual/make.html#Secondary-Expansion
 .SECONDEXPANSION:
 
-SRC_main = $(wildcard *.c)
 SRC_src = $(wildcard src/*.c)
-SRC_happy_birthday = $(wildcard happy_birthday/*.c)
-SRC_jotaro = $(wildcard jotaro/*.c)
-SRC_philo = $(wildcard philo/*.c)
-SRC_skibidi = $(wildcard skibidi/*.c)
+SRC_philos = $(wildcard philos/*.c)
 
-OBJ_main = $(patsubst %.c, obj/%.o, $(SRC_main))
 OBJ_src = $(patsubst %.c, obj/%.o, $(SRC_src))
-OBJ_happy_birthday = $(patsubst %.c, obj/%.o, $(SRC_happy_birthday)) $(OBJ_src)
-OBJ_jotaro = $(patsubst %.c, obj/%.o, $(SRC_jotaro)) $(OBJ_src)
-OBJ_philo = $(patsubst %.c, obj/%.o, $(SRC_philo)) $(OBJ_src)
-OBJ_skibidi = $(patsubst %.c, obj/%.o, $(SRC_skibidi)) $(OBJ_src)
+OBJ_philos = $(patsubst %.c, obj/%.o, $(SRC_philos)) $(OBJ_src)
 
-LIB_happy_birthday = lib/happy_birthday.a
-LIB_jotaro = lib/jotaro.a
-LIB_philo = lib/philo.a
-LIB_skibidi = lib/skibidi.a
+LIB_philos = lib/philos.a
+NAME_makefile = -f Makefile
+NAME = philo
 
-# OUT_main = $(patsubst %.c, out/%.out, $(SRC_main))
-# OUT_main = $(patsubst %, out/%.out, happy_birthday jotaro)
-OUT_main = $(patsubst %, out/%.out, happy_birthday jotaro skibidi philo)
+all: $(NAME)
 
-all: $(OUT_main)
-
-$(OUT_main): out/%.out: obj/%.o
-	@mkdir -p $(@D)
-	make $(LIB_$(notdir $(basename $@)))
-	$(CC) -o $@ $^ -L. $(LIB_$(notdir $(basename $@)))
+$(NAME): obj/$(NAME)s.o
+	make $(NAME_makefile) $(LIB_$(NAME)s)
+	$(CC) -o $@ $^ -L. $(LIB_$(NAME)s)
 
 # ChatGPT recommended me this solution.
 # The takes away is reading the functions for files name section of Makefile manual first
@@ -42,6 +28,7 @@ $(OUT_main): out/%.out: obj/%.o
 # with `,` or `/` as the separators.
 lib/%.a: $$(OBJ_$$(notdir $$(basename $$@)))
 	@mkdir -p $(@D)
+	echo $^
 	ar rcs $@ $^
 
 # *** create object files. ***
@@ -58,7 +45,7 @@ clean:
 	rm -r -f obj/
 
 fclean: clean
-	rm -r -f out/
+	rm -f $(NAME)
 
 re: fclean all
 

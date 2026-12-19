@@ -1,4 +1,24 @@
-#include "philo.h"
+#include "philos.h"
+
+bool	schrodinger_ite_all(t_agent_arr *src)
+{
+	size_t	i;
+	size_t	j;
+
+	if (src == NULL || src->arr == NULL || src->length == 0)
+		return (false);
+	i = 0;
+	j = 0;
+	while (i < src->length)
+	{
+		if (!schrodinger_ite(&(src->arr[i].record_ite)))
+			j += 1;
+		i += 1;
+	}
+	if (j == src->length)
+		return (false);
+	return (true);
+}
 
 void	*action_philo_monitor(void *args)
 {
@@ -16,12 +36,12 @@ void	*action_philo_monitor(void *args)
 	while (continue_loop)
 	{
 		chakra = (t_3rd_chakra *)src->arr[i].options;
-		if (schrodinger_ite(&(src->arr[i].record_ite)) == false
-			|| (schrodinger_time(&(src->arr[i].record_time)) == false
-				&& !get_iseat(chakra)))
+		if ((!schrodinger_time(&(src->arr[i].record_time))
+				&& !get_iseat(chakra)) || !schrodinger_ite_all(src))
 		{
 			continue_loop = false;
-			write_philo_agent(src->arr + i, SAY_DIE);
+			if (schrodinger_ite_all(src) && !schrodinger_time(&src->arr[i].record_time) && !get_iseat(chakra))
+				write_philo_agent(src->arr + i, SAY_DIE);
 			write_debug_time(src->arr + i);
 			kill_agents_arr(src);
 		}
@@ -46,10 +66,12 @@ void	*action_philo_agent(void *input)
 	{
 		write_philo_agent(src, SAY_THINK);
 		concentrate_chakra(src, chakra, src->id % 2 == 0, true);
+		set_iseat(chakra, true);
 		write_philo_agent(src, SAY_EAT);
 		ft_usleep(src->record_time.wait_in_lock);
 		set_recordi_ite(&src->record_ite);
 		set_recordt_last(&src->record_time);
+		set_iseat(chakra, false);
 		concentrate_chakra(src, chakra, src->id % 2 == 0, false);
 		write_philo_agent(src, SAY_SLEEP);
 		ft_usleep(src->record_time.wait_out_lock);

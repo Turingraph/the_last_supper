@@ -1,4 +1,4 @@
-#include "philo/philo.h"
+#include "philos/philos.h"
 
 int	main(int len, char **str)
 {

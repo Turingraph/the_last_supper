@@ -36,7 +36,10 @@ void	write_philo_agent(t_agent *src, t_say_action act)
 {
 	if (src == NULL || src->lock_write == NULL)
 		return ;
-	write_agent(src, &act, write_philo);
+	if (act != SAY_DIE)
+		write_agent(src, &act, write_philo);
+	else
+		write_philo(src, &act);
 }
 
 void	write_philo_wait(t_agent *src, void *option)

@@ -17,8 +17,6 @@ typedef struct t_3rd_chakra
 {
 	pthread_mutex_t	*fork_left;
 	pthread_mutex_t	*fork_right;
-	bool			iseat;
-	pthread_mutex_t	lock_iseat;
 }	t_3rd_chakra;
 
 // action.c
@@ -29,8 +27,6 @@ void			*action_celibacy_agent(void *input);
 
 // chakra.c
 
-bool			get_iseat(t_3rd_chakra *src);
-void			set_iseat(t_3rd_chakra *src, bool state);
 void			concentrate_chakra(t_agent *src, t_3rd_chakra *forks,
 					bool yinyang, bool breathin);
 

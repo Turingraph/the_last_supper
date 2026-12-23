@@ -33,7 +33,8 @@ static void	create_agent_arr_loop(t_agent_arr *dst)
 	if (!dst || !dst->arr || dst->length == 0)
 		return ;
 	life = create_recordb(true);
-	i = 0;
+	i = 1;
+	dst->arr[0].life = life;
 	while (i < dst->length)
 	{
 		dst->arr[i] = init_agent((size_t)i,

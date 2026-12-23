@@ -1,1338 +1,1715 @@
-0	180	is thinking
-1	42	is thinking
-1	42	has taken a fork
-1	42	is eating
-1	108	is thinking
-1	108	has taken a fork
-1	33	is thinking
-1	33	has taken a fork
-1	31	is thinking
-1	64	is thinking
-1	155	is thinking
-1	91	is thinking
-1	91	has taken a fork
-1	91	is eating
-1	17	is thinking
-1	17	has taken a fork
-1	17	is eating
-1	23	is thinking
-1	23	has taken a fork
-1	23	is eating
-1	4	is thinking
-1	4	has taken a fork
-1	4	is eating
-1	44	is thinking
-1	44	has taken a fork
-1	44	is eating
-1	121	is thinking
-1	121	has taken a fork
-1	121	is eating
-1	6	is thinking
-1	6	has taken a fork
-1	6	is eating
-1	180	has taken a fork
-1	180	is eating
-1	5	is thinking
-2	187	is thinking
-2	187	has taken a fork
-2	187	is eating
-2	124	is thinking
-2	124	has taken a fork
-2	124	is eating
-2	168	is thinking
-2	168	has taken a fork
-2	168	is eating
-2	101	is thinking
-2	12	is thinking
-2	120	is thinking
-2	120	has taken a fork
-2	12	has taken a fork
-2	41	is thinking
-2	0	is thinking
-2	0	has taken a fork
-2	0	is eating
-2	86	is thinking
-2	86	has taken a fork
-2	165	is thinking
-2	165	has taken a fork
-2	165	is eating
-2	163	is thinking
-2	163	has taken a fork
-2	163	is eating
+0	36	is thinking
+0	73	is thinking
+0	110	is thinking
+0	20	is thinking
+0	20	has taken a fork
+0	20	has taken a fork
+0	82	is thinking
+0	82	has taken a fork
+0	64	is thinking
+0	64	has taken a fork
+0	6	is thinking
+0	184	is thinking
+0	133	is thinking
+0	137	is thinking
+1	119	is thinking
+1	119	has taken a fork
+1	49	is thinking
+1	49	has taken a fork
+1	109	is thinking
+1	153	is thinking
+1	153	has taken a fork
+1	153	has taken a fork
+1	153	is eating
+1	75	is thinking
+1	186	is thinking
+1	186	has taken a fork
+1	186	has taken a fork
+1	186	is eating
+1	75	has taken a fork
+1	75	has taken a fork
+1	75	is eating
+1	72	is thinking
+1	72	has taken a fork
+1	72	has taken a fork
+1	158	is thinking
+1	158	has taken a fork
+1	158	has taken a fork
+1	158	is eating
+1	190	is thinking
+1	190	has taken a fork
+1	190	has taken a fork
+1	190	is eating
+1	112	is thinking
+1	112	has taken a fork
+1	112	has taken a fork
+1	112	is eating
+1	60	is thinking
+1	60	has taken a fork
+1	60	has taken a fork
+1	60	is eating
+1	130	is thinking
+1	130	has taken a fork
+1	130	has taken a fork
+1	130	is eating
+1	165	is thinking
+1	165	has taken a fork
+1	165	has taken a fork
+1	165	is eating
+2	23	is thinking
+2	23	has taken a fork
+2	23	has taken a fork
+2	23	is eating
+2	26	is thinking
+2	26	has taken a fork
+2	26	has taken a fork
+2	26	is eating
+2	22	is thinking
+2	22	has taken a fork
+2	98	is thinking
+2	98	has taken a fork
+2	98	has taken a fork
+2	98	is eating
+2	116	is thinking
+2	116	has taken a fork
+2	116	has taken a fork
+2	116	is eating
+2	131	is thinking
+2	131	has taken a fork
+2	8	is thinking
+2	8	has taken a fork
+2	8	has taken a fork
+2	8	is eating
+2	195	is thinking
+2	195	has taken a fork
+2	195	has taken a fork
+2	195	is eating
+2	135	is thinking
+2	15	is thinking
+2	77	is thinking
+2	57	is thinking
+2	57	has taken a fork
+2	57	has taken a fork
+2	57	is eating
+2	126	is thinking
+2	126	has taken a fork
 2	24	is thinking
-2	137	is thinking
-2	137	has taken a fork
-2	185	is thinking
-2	185	has taken a fork
-2	185	is eating
-2	137	is eating
-2	89	is thinking
-2	89	has taken a fork
-2	89	is eating
-2	184	is thinking
-2	184	has taken a fork
-3	58	is thinking
-3	58	has taken a fork
-3	58	is eating
-3	88	is thinking
-3	93	is thinking
-3	93	has taken a fork
-3	93	is eating
-3	88	has taken a fork
-3	138	is thinking
+2	126	has taken a fork
+2	126	is eating
+2	114	is thinking
+2	81	is thinking
+2	114	has taken a fork
+2	114	has taken a fork
+3	114	is eating
+3	157	is thinking
+3	113	is thinking
+3	142	is thinking
+3	142	has taken a fork
+3	142	has taken a fork
+3	142	is eating
+3	4	is thinking
+3	4	has taken a fork
+3	4	has taken a fork
+3	4	is eating
+3	95	is thinking
+3	95	has taken a fork
+3	95	has taken a fork
+3	95	is eating
+3	127	is thinking
+3	127	has taken a fork
+3	191	is thinking
+3	191	has taken a fork
+3	43	is thinking
+3	43	has taken a fork
+3	43	has taken a fork
+3	43	is eating
+3	0	is thinking
+3	0	has taken a fork
 3	62	is thinking
-3	62	has taken a fork
-3	62	is eating
-3	75	is thinking
-3	75	has taken a fork
-3	123	is thinking
-3	75	is eating
-3	2	is thinking
-3	2	has taken a fork
-3	2	is eating
-3	166	is thinking
-3	152	is thinking
-3	152	has taken a fork
-3	152	is eating
-3	109	is thinking
-3	109	has taken a fork
-3	48	is thinking
-3	48	has taken a fork
-3	48	is eating
-4	149	is thinking
-4	149	has taken a fork
-4	149	is eating
-4	8	is thinking
-4	8	has taken a fork
-4	8	is eating
-4	167	is thinking
-4	135	is thinking
-4	135	has taken a fork
-4	135	is eating
-4	32	is thinking
-4	188	is thinking
-4	39	is thinking
-4	39	has taken a fork
-4	39	is eating
-4	29	is thinking
-4	29	has taken a fork
-4	29	is eating
-4	108	is eating
-4	190	is thinking
-4	190	has taken a fork
-4	140	is thinking
-4	140	has taken a fork
-4	140	is eating
-4	190	is eating
-4	7	is thinking
-4	139	is thinking
-5	28	is thinking
-5	28	has taken a fork
-5	37	is thinking
-5	77	is thinking
-5	77	has taken a fork
-5	77	is eating
-5	141	is thinking
-5	141	has taken a fork
-6	189	is thinking
-6	30	is thinking
-6	172	is thinking
-6	63	is thinking
-6	172	has taken a fork
-6	172	is eating
-6	33	is eating
-6	153	is thinking
-6	153	has taken a fork
-6	126	is thinking
-7	126	has taken a fork
-7	126	is eating
-7	171	is thinking
-8	80	is thinking
-8	80	has taken a fork
-8	80	is eating
-8	191	is thinking
-8	191	has taken a fork
-8	127	is thinking
-8	127	has taken a fork
-8	79	is thinking
-8	94	is thinking
-8	34	is thinking
-8	157	is thinking
-8	157	has taken a fork
-8	157	is eating
-8	106	is thinking
-8	106	has taken a fork
-8	106	is eating
-8	95	is thinking
-8	95	has taken a fork
-8	95	is eating
-8	156	is thinking
-8	66	is thinking
-9	143	is thinking
-9	143	has taken a fork
-9	143	is eating
-9	181	is thinking
-9	181	has taken a fork
-9	66	has taken a fork
-9	66	is eating
-9	155	has taken a fork
-9	105	is thinking
-9	193	is thinking
-9	129	is thinking
-9	173	is thinking
-9	173	has taken a fork
-9	51	is thinking
-9	51	has taken a fork
-9	51	is eating
-9	195	is thinking
-9	195	has taken a fork
-9	195	is eating
-9	158	is thinking
-9	50	is thinking
-9	50	has taken a fork
-10	194	is thinking
-10	176	is thinking
-11	176	has taken a fork
-11	176	is eating
-11	145	is thinking
-11	145	has taken a fork
-11	145	is eating
-11	175	is thinking
-11	71	is thinking
-11	71	has taken a fork
-11	71	is eating
-11	197	is thinking
-11	161	is thinking
-11	161	has taken a fork
-11	161	is eating
-11	82	is thinking
-11	82	has taken a fork
-11	82	is eating
+4	62	has taken a fork
+4	62	has taken a fork
+4	62	is eating
+4	0	has taken a fork
+4	0	is eating
+4	27	is thinking
+4	1	is thinking
+4	1	has taken a fork
+4	27	has taken a fork
+4	5	is thinking
+4	141	is thinking
+4	159	is thinking
+4	159	has taken a fork
+4	55	is thinking
+4	55	has taken a fork
+4	55	has taken a fork
+4	55	is eating
+4	129	is thinking
+4	21	is thinking
+4	161	is thinking
+4	161	has taken a fork
+4	161	has taken a fork
+4	161	is eating
+4	82	has taken a fork
+4	82	is eating
+4	115	is thinking
+5	175	is thinking
+5	175	has taken a fork
+5	175	has taken a fork
+5	175	is eating
+5	179	is thinking
+5	179	has taken a fork
+5	179	has taken a fork
+5	179	is eating
+5	3	is thinking
+5	177	is thinking
+5	177	has taken a fork
+5	177	has taken a fork
+5	177	is eating
+5	97	is thinking
+5	123	is thinking
+5	123	has taken a fork
+5	123	has taken a fork
+5	123	is eating
+5	66	is thinking
+5	66	has taken a fork
+5	66	has taken a fork
+5	66	is eating
+6	162	is thinking
+6	100	is thinking
+6	100	has taken a fork
+6	100	has taken a fork
+6	100	is eating
+6	164	is thinking
+6	164	has taken a fork
+6	180	is thinking
+6	117	is thinking
+6	117	has taken a fork
+6	79	is thinking
+6	79	has taken a fork
+6	79	has taken a fork
+6	79	is eating
+6	83	is thinking
+6	83	has taken a fork
+6	103	is thinking
+6	103	has taken a fork
+6	103	has taken a fork
+6	103	is eating
+6	47	is thinking
+6	47	has taken a fork
+6	47	has taken a fork
+6	47	is eating
+7	64	has taken a fork
+7	64	is eating
+7	101	is thinking
+7	101	has taken a fork
+7	25	is thinking
+7	50	is thinking
+7	41	is thinking
+7	176	is thinking
+7	146	is thinking
+7	145	is thinking
+7	145	has taken a fork
+7	145	has taken a fork
+7	145	is eating
+7	41	has taken a fork
+7	41	has taken a fork
+7	41	is eating
+8	6	has taken a fork
+8	6	has taken a fork
+8	6	is eating
+8	10	is thinking
+8	10	has taken a fork
+8	10	has taken a fork
+8	10	is eating
+8	65	is thinking
+8	150	is thinking
+8	150	has taken a fork
+8	150	has taken a fork
+8	150	is eating
+8	11	is thinking
+8	11	has taken a fork
+8	68	is thinking
+8	68	has taken a fork
+8	68	has taken a fork
+8	68	is eating
+9	7	is thinking
+9	30	is thinking
+9	30	has taken a fork
+9	30	has taken a fork
+9	30	is eating
+9	102	is thinking
+10	184	has taken a fork
+10	184	has taken a fork
+10	178	is thinking
+10	147	is thinking
+10	54	is thinking
+10	54	has taken a fork
+10	48	is thinking
+10	147	has taken a fork
+10	147	has taken a fork
+10	147	is eating
+10	29	is thinking
+11	163	is thinking
+11	166	is thinking
 11	84	is thinking
-11	84	has taken a fork
-11	84	is eating
-12	162	is thinking
-12	146	is thinking
-12	15	is thinking
-12	147	is thinking
-12	147	has taken a fork
-12	114	is thinking
-12	114	has taken a fork
-12	114	is eating
-12	16	is thinking
-12	130	is thinking
-12	69	is thinking
-13	14	is thinking
-13	14	has taken a fork
-13	14	is eating
-13	13	is thinking
-13	69	has taken a fork
-13	69	is eating
-14	148	is thinking
-14	65	is thinking
-14	21	is thinking
-14	116	is thinking
-14	116	has taken a fork
-14	116	is eating
-14	21	has taken a fork
-14	21	is eating
-14	70	is thinking
-15	68	is thinking
-15	68	has taken a fork
-15	100	is thinking
-15	53	is thinking
-15	1	is thinking
-15	160	is thinking
-15	160	has taken a fork
-15	67	is thinking
-15	85	is thinking
-15	52	is thinking
-15	177	is thinking
-15	177	has taken a fork
-16	54	is thinking
-16	38	is thinking
-16	179	is thinking
+11	87	is thinking
+11	87	has taken a fork
+11	87	has taken a fork
+11	87	is eating
+11	120	is thinking
+11	167	is thinking
+11	196	is thinking
+12	52	is thinking
+12	52	has taken a fork
+12	52	has taken a fork
+12	52	is eating
+12	86	is thinking
+12	86	has taken a fork
+12	12	is thinking
+12	124	is thinking
+12	137	has taken a fork
+12	183	is thinking
+12	67	is thinking
+13	107	is thinking
+13	151	is thinking
+13	107	has taken a fork
+13	121	is thinking
+13	71	is thinking
+13	121	has taken a fork
+13	121	has taken a fork
+13	121	is eating
+15	38	is thinking
+15	38	has taken a fork
+15	38	has taken a fork
+15	38	is eating
+15	56	is thinking
+15	169	is thinking
+15	35	is thinking
+15	169	has taken a fork
+15	169	has taken a fork
+15	169	is eating
+15	122	is thinking
+15	104	is thinking
+15	78	is thinking
+15	74	is thinking
+15	89	is thinking
+15	80	is thinking
+15	90	is thinking
 16	118	is thinking
-16	118	has taken a fork
-16	118	is eating
-16	132	is thinking
-16	132	has taken a fork
-16	132	is eating
-16	18	is thinking
-17	104	is thinking
-17	104	has taken a fork
-17	104	is eating
-17	103	is thinking
-17	57	is thinking
-17	20	is thinking
-17	20	has taken a fork
-17	61	is thinking
-18	125	is thinking
-18	164	is thinking
-18	96	is thinking
-18	183	is thinking
-19	170	is thinking
-19	170	has taken a fork
-19	170	is eating
-19	128	is thinking
-19	98	is thinking
-19	98	has taken a fork
-19	98	is eating
-19	74	is thinking
-19	101	has taken a fork
-19	101	is eating
-19	102	is thinking
-19	73	is thinking
-19	133	is thinking
-19	133	has taken a fork
-19	35	is thinking
-19	35	has taken a fork
-19	35	is eating
-19	43	is thinking
-19	55	is thinking
-19	55	has taken a fork
-19	55	is eating
-19	151	is thinking
-20	19	is thinking
-20	12	is eating
-20	72	is thinking
-20	182	is thinking
-20	25	is thinking
-20	25	has taken a fork
-20	87	is thinking
-20	3	is thinking
-21	27	is thinking
-21	76	is thinking
-21	78	is thinking
-21	122	is thinking
+16	119	has taken a fork
+16	69	is thinking
+16	88	is thinking
+16	181	is thinking
+16	53	is thinking
+16	136	is thinking
+16	106	is thinking
+16	14	is thinking
+16	16	is thinking
+16	138	is thinking
+16	168	is thinking
+16	69	has taken a fork
+16	61	is thinking
+17	155	is thinking
+17	51	is thinking
+17	32	is thinking
+17	32	has taken a fork
+17	32	has taken a fork
+17	32	is eating
+17	59	is thinking
+17	154	is thinking
+17	171	is thinking
+17	171	has taken a fork
+17	171	has taken a fork
+17	171	is eating
+17	40	is thinking
+17	40	has taken a fork
+17	37	is thinking
+17	93	is thinking
+17	93	has taken a fork
+17	93	has taken a fork
+17	93	is eating
+18	188	is thinking
+18	94	is thinking
+18	189	is thinking
+18	72	is eating
+18	111	is thinking
+18	192	is thinking
+18	34	is thinking
+18	73	has taken a fork
+18	34	has taken a fork
+18	34	has taken a fork
+18	34	is eating
+18	149	is thinking
+19	13	is thinking
+19	152	is thinking
+19	125	is thinking
+19	156	is thinking
+20	135	has taken a fork
+20	135	has taken a fork
+20	170	is thinking
+20	139	is thinking
+20	92	is thinking
+20	92	has taken a fork
+20	77	has taken a fork
+21	17	is thinking
 21	134	is thinking
-21	40	is thinking
-21	119	is thinking
-21	150	is thinking
-22	136	is thinking
-22	45	is thinking
-22	186	is thinking
-22	60	is thinking
-22	60	has taken a fork
-22	60	is eating
-22	46	is thinking
-22	22	is thinking
-22	47	is thinking
+21	77	has taken a fork
+21	77	is eating
+21	70	is thinking
+22	99	is thinking
+22	185	is thinking
+22	160	is thinking
+22	20	is eating
+22	76	is thinking
+22	187	is thinking
+22	140	is thinking
+22	96	is thinking
+22	108	is thinking
+23	143	is thinking
+23	143	has taken a fork
+23	39	is thinking
+23	174	is thinking
+23	19	is thinking
+23	173	is thinking
+23	173	has taken a fork
+23	63	is thinking
+23	173	has taken a fork
+23	173	is eating
+23	194	is thinking
+23	18	is thinking
+23	194	has taken a fork
+23	193	is thinking
+23	45	is thinking
+23	2	is thinking
+23	148	is thinking
+23	28	is thinking
 23	9	is thinking
-23	169	is thinking
-23	107	is thinking
-23	154	is thinking
-23	37	has taken a fork
-23	112	is thinking
-23	112	has taken a fork
-23	112	is eating
-23	11	is thinking
-24	49	is thinking
-24	26	is thinking
-24	31	has taken a fork
-24	192	is thinking
-24	174	is thinking
-24	64	has taken a fork
-24	64	is eating
-25	59	is thinking
-25	142	is thinking
-25	155	is eating
-25	193	has taken a fork
-25	193	is eating
-25	81	is thinking
-25	129	has taken a fork
-25	129	is eating
-26	113	is thinking
-26	196	is thinking
-26	10	is thinking
-26	115	is thinking
-26	159	is thinking
-26	15	has taken a fork
-27	36	is thinking
-27	117	is thinking
-27	147	is eating
-27	83	is thinking
-27	131	is thinking
-27	97	is thinking
-28	53	has taken a fork
-28	100	has taken a fork
-28	178	is thinking
-28	110	is thinking
-28	56	is thinking
-28	99	is thinking
-28	74	has taken a fork
-28	86	is eating
-28	25	is eating
-28	45	has taken a fork
-29	90	is thinking
-29	92	is thinking
-29	9	has taken a fork
-29	37	is eating
-29	111	is thinking
-29	31	is eating
-30	144	is thinking
-30	53	is eating
-201	23	is sleeping
-201	179	has taken a fork
-201	179	is eating
-201	6	is sleeping
-201	121	is sleeping
-201	4	is sleeping
-201	44	is sleeping
-201	180	is sleeping
-201	42	is sleeping
-201	24	has taken a fork
-201	181	is eating
-202	188	has taken a fork
-202	167	has taken a fork
-202	167	is eating
-202	45	is eating
-202	91	is sleeping
-202	43	has taken a fork
-202	43	is eating
-203	94	has taken a fork
-203	120	is eating
-203	5	has taken a fork
-203	5	is eating
-203	163	is sleeping
-204	39	is sleeping
-204	136	has taken a fork
-204	136	is eating
-205	90	has taken a fork
-205	90	is eating
-205	0	is sleeping
-205	184	is eating
-205	124	is sleeping
-205	187	is sleeping
-206	197	has taken a fork
-206	197	is eating
-206	168	is sleeping
-207	188	is eating
-207	165	is sleeping
-208	92	has taken a fork
-208	92	is eating
-208	106	is sleeping
-208	105	has taken a fork
-208	96	has taken a fork
-208	96	is eating
-208	80	is sleeping
+24	144	is thinking
+25	197	is thinking
+25	31	is thinking
+25	44	is thinking
+25	182	is thinking
+25	46	is thinking
+26	172	is thinking
+26	184	is eating
+26	132	is thinking
+26	133	has taken a fork
+26	33	is thinking
+26	133	has taken a fork
+26	133	is eating
+26	85	is thinking
+29	58	is thinking
+29	137	has taken a fork
+29	137	is eating
+29	105	is thinking
+29	151	has taken a fork
+29	107	has taken a fork
+29	107	is eating
+29	181	has taken a fork
+29	181	has taken a fork
+29	14	has taken a fork
+29	14	has taken a fork
+29	14	is eating
+30	155	has taken a fork
+30	155	has taken a fork
+30	155	is eating
+30	128	is thinking
+30	188	has taken a fork
+30	188	has taken a fork
+30	188	is eating
+30	36	has taken a fork
+30	15	has taken a fork
+30	36	has taken a fork
+30	36	is eating
+31	139	has taken a fork
+31	139	has taken a fork
+31	17	has taken a fork
+31	110	has taken a fork
+31	110	has taken a fork
+32	110	is eating
+32	42	is thinking
+32	17	has taken a fork
+32	17	is eating
+32	90	has taken a fork
+32	90	has taken a fork
+32	90	is eating
+32	181	is eating
+32	49	has taken a fork
+32	49	is eating
+32	135	is eating
+32	91	is thinking
+33	139	is eating
+33	45	has taken a fork
+33	45	has taken a fork
+33	45	is eating
+33	106	has taken a fork
+33	119	is eating
+33	167	has taken a fork
+33	167	has taken a fork
+34	167	is eating
+201	75	is sleeping
+201	165	is sleeping
+201	76	has taken a fork
+201	112	is sleeping
+201	130	is sleeping
+201	157	has taken a fork
+201	157	has taken a fork
+201	157	is eating
+201	131	has taken a fork
+202	131	is eating
+202	129	has taken a fork
+202	186	is sleeping
+202	23	is sleeping
+202	196	has taken a fork
+202	196	has taken a fork
+202	196	is eating
+202	154	has taken a fork
+202	185	has taken a fork
+203	189	has taken a fork
+203	190	is sleeping
+203	191	has taken a fork
+203	191	is eating
+203	60	is sleeping
+203	159	has taken a fork
+203	159	is eating
+203	59	has taken a fork
+203	59	has taken a fork
+204	59	is eating
+204	56	has taken a fork
+204	56	has taken a fork
+204	56	is eating
+204	126	is sleeping
+204	98	is sleeping
+204	57	is sleeping
+205	27	has taken a fork
+205	27	is eating
+205	179	is sleeping
+205	180	has taken a fork
+205	58	has taken a fork
+205	7	has taken a fork
+205	25	has taken a fork
+205	25	has taken a fork
+205	25	is eating
+206	97	has taken a fork
+206	97	has taken a fork
+206	166	has taken a fork
+206	117	has taken a fork
+206	117	is eating
+206	97	is eating
+206	194	has taken a fork
+206	194	is eating
+206	22	has taken a fork
+206	22	is eating
+207	145	is sleeping
+207	111	has taken a fork
+207	4	is sleeping
+207	142	is sleeping
+207	95	is sleeping
+207	114	is sleeping
+207	113	has taken a fork
+207	96	has taken a fork
+207	141	has taken a fork
+207	141	has taken a fork
+208	143	has taken a fork
+208	143	is eating
+208	141	is eating
+208	44	has taken a fork
+208	3	has taken a fork
 208	3	has taken a fork
 208	3	is eating
-208	158	has taken a fork
-208	158	is eating
-208	138	has taken a fork
-208	138	is eating
-208	88	is eating
-208	123	has taken a fork
-208	123	is eating
-208	75	is sleeping
-208	74	is eating
-208	2	is sleeping
-209	152	is sleeping
-209	62	is sleeping
-209	153	is eating
-209	1	has taken a fork
-209	1	is eating
-209	76	has taken a fork
-210	76	is eating
-210	151	has taken a fork
-210	151	is eating
-210	122	has taken a fork
-210	17	is sleeping
-211	135	is sleeping
-211	175	has taken a fork
-211	140	is sleeping
-211	8	is sleeping
-211	7	has taken a fork
-212	7	is eating
-212	40	has taken a fork
-212	40	is eating
-213	14	is sleeping
-213	9	is eating
-213	149	is sleeping
-213	30	has taken a fork
-213	109	is eating
-213	190	is sleeping
-213	191	is eating
-213	139	has taken a fork
-213	186	has taken a fork
-213	28	is eating
-214	116	is sleeping
-214	185	is sleeping
-214	137	is sleeping
-214	20	is eating
-214	141	is eating
-214	47	has taken a fork
-214	47	is eating
-214	57	has taken a fork
-214	57	is eating
-215	78	has taken a fork
-215	78	is eating
-215	61	has taken a fork
-215	89	is sleeping
-215	171	has taken a fork
-215	173	is eating
-215	172	is sleeping
-215	150	has taken a fork
-216	189	has taken a fork
-216	126	is sleeping
-216	34	has taken a fork
-218	127	is eating
-218	125	has taken a fork
-218	125	is eating
-219	98	is sleeping
-219	94	is eating
-219	157	is sleeping
-219	171	is eating
-219	100	is eating
-219	169	has taken a fork
-219	169	is eating
-219	18	has taken a fork
-219	18	is eating
-220	164	has taken a fork
-221	58	is sleeping
-221	79	has taken a fork
-221	195	is sleeping
-221	196	has taken a fork
-221	66	is sleeping
-221	51	is sleeping
-222	61	is eating
-222	59	has taken a fork
-222	59	is eating
-223	112	is sleeping
-223	144	has taken a fork
-223	144	is eating
-224	50	is eating
-224	93	is sleeping
-225	176	is sleeping
-226	71	is sleeping
-226	72	has taken a fork
-226	72	is eating
-226	145	is sleeping
-227	146	has taken a fork
-227	146	is eating
-227	148	has taken a fork
-227	148	is eating
-228	86	is sleeping
-228	177	is eating
-228	81	has taken a fork
-228	81	is eating
-228	160	is eating
-228	175	is eating
-229	114	is sleeping
-229	84	is sleeping
-230	113	has taken a fork
-230	83	has taken a fork
-230	83	is eating
-230	29	is sleeping
-230	108	is sleeping
-230	32	has taken a fork
-230	32	is eating
+208	82	is sleeping
+209	158	is sleeping
+209	162	has taken a fork
+209	162	has taken a fork
+209	162	is eating
+209	161	is sleeping
+209	153	is sleeping
+209	81	has taken a fork
+209	81	has taken a fork
+210	81	is eating
+210	148	has taken a fork
+210	148	has taken a fork
+210	83	has taken a fork
+210	83	is eating
+210	147	is sleeping
+210	0	is sleeping
+210	26	is sleeping
+210	197	has taken a fork
+211	87	is sleeping
+211	86	has taken a fork
+211	86	is eating
+211	125	has taken a fork
+211	125	has taken a fork
+211	125	is eating
+211	66	is sleeping
+211	65	has taken a fork
+212	65	has taken a fork
+212	65	is eating
+212	175	is sleeping
+212	176	has taken a fork
+212	176	has taken a fork
+213	176	is eating
+213	124	has taken a fork
+213	129	has taken a fork
+214	129	is eating
+214	103	is sleeping
+214	79	is sleeping
+215	80	has taken a fork
+215	104	has taken a fork
+215	100	is sleeping
+216	99	has taken a fork
+216	99	has taken a fork
+216	99	is eating
+216	127	has taken a fork
+216	195	is sleeping
+217	94	has taken a fork
+217	94	has taken a fork
+217	94	is eating
+218	34	is sleeping
+218	42	has taken a fork
+218	42	has taken a fork
+218	42	is eating
+218	64	is sleeping
+218	63	has taken a fork
+218	146	has taken a fork
+219	48	has taken a fork
+219	47	is sleeping
+219	113	has taken a fork
+219	113	is eating
+219	43	is sleeping
+219	10	is sleeping
+220	6	is sleeping
+221	5	has taken a fork
+221	11	has taken a fork
+221	11	is eating
+222	7	has taken a fork
+222	7	is eating
+222	149	has taken a fork
+222	150	is sleeping
+222	151	has taken a fork
+223	151	is eating
+223	173	is sleeping
+223	67	has taken a fork
+223	67	has taken a fork
+223	67	is eating
+224	69	has taken a fork
+224	29	has taken a fork
+224	29	has taken a fork
+224	29	is eating
+224	61	has taken a fork
+225	61	has taken a fork
+225	61	is eating
+225	8	is sleeping
+225	148	is eating
+225	88	has taken a fork
+226	1	has taken a fork
+227	1	is eating
+227	123	is sleeping
+228	52	is sleeping
+228	51	has taken a fork
+228	51	has taken a fork
+228	51	is eating
+228	122	has taken a fork
+228	122	has taken a fork
+228	122	is eating
+228	115	has taken a fork
+228	115	has taken a fork
+229	107	is sleeping
+229	170	has taken a fork
+229	170	has taken a fork
+230	170	is eating
+230	37	has taken a fork
+230	15	has taken a fork
 230	15	is eating
-230	113	is eating
-230	107	has taken a fork
-231	107	is eating
-231	13	has taken a fork
-231	13	is eating
-232	69	is sleeping
-232	70	has taken a fork
-232	70	is eating
-232	68	is eating
-232	115	has taken a fork
-232	115	is eating
-232	186	is eating
-232	21	is sleeping
-232	22	has taken a fork
-233	22	is eating
-233	77	is sleeping
-233	33	is sleeping
-234	118	is sleeping
-234	117	has taken a fork
-234	117	is eating
-234	104	is sleeping
-234	103	has taken a fork
-234	103	is eating
-234	105	is eating
-234	132	is sleeping
-234	131	has taken a fork
-234	133	is eating
-234	95	is sleeping
-235	55	is sleeping
-235	56	has taken a fork
-236	35	is sleeping
-236	36	has taken a fork
-237	34	is eating
-237	102	has taken a fork
-237	97	has taken a fork
-237	101	is sleeping
-237	170	is sleeping
-237	41	has taken a fork
-238	166	has taken a fork
-238	12	is sleeping
-238	11	has taken a fork
-238	11	is eating
-238	164	is eating
-238	60	is sleeping
-238	52	has taken a fork
-239	52	is eating
-239	143	is sleeping
-239	111	has taken a fork
-239	111	is eating
-239	65	has taken a fork
-239	193	is sleeping
-240	155	is sleeping
-240	64	is sleeping
-240	63	has taken a fork
-241	63	is eating
-241	156	has taken a fork
-241	156	is eating
-241	194	has taken a fork
-242	194	is eating
-242	129	is sleeping
-243	130	has taken a fork
-244	147	is sleeping
-244	82	is sleeping
-245	25	is sleeping
-245	85	has taken a fork
-246	85	is eating
-246	26	has taken a fork
-246	26	is eating
-246	161	is sleeping
-246	162	has taken a fork
-246	162	is eating
-247	37	is sleeping
-247	38	has taken a fork
-247	38	is eating
-247	53	is sleeping
-247	31	is sleeping
-247	54	has taken a fork
-247	54	is eating
-247	48	is sleeping
-248	131	is eating
-249	36	is eating
-250	65	is eating
-250	24	is eating
-250	30	is eating
-401	6	is thinking
-401	121	is thinking
-401	4	is thinking
-401	179	is sleeping
-401	180	is thinking
-401	180	has taken a fork
-401	42	is thinking
-407	44	is thinking
-408	44	has taken a fork
-408	106	is thinking
-408	4	has taken a fork
-408	4	is eating
-408	167	is sleeping
-408	166	is eating
-409	62	is thinking
-409	46	has taken a fork
-409	154	has taken a fork
-409	154	is eating
-409	182	has taken a fork
-409	182	is eating
-409	5	is sleeping
-410	43	is sleeping
-410	180	is eating
-411	6	has taken a fork
-412	6	is eating
-413	119	has taken a fork
-413	119	is eating
-413	27	has taken a fork
-414	185	is thinking
-414	124	is thinking
-414	124	has taken a fork
-414	184	is sleeping
-414	90	is sleeping
-414	0	is thinking
-414	0	has taken a fork
-415	0	is eating
-415	168	is thinking
-415	165	is thinking
-415	197	is sleeping
-415	196	is eating
-415	188	is sleeping
-416	189	is eating
-416	3	is sleeping
-416	142	has taken a fork
-416	142	is eating
-416	80	is thinking
-419	88	is sleeping
-420	87	has taken a fork
-420	87	is eating
-420	23	is thinking
-420	92	is sleeping
-420	75	is thinking
-420	75	has taken a fork
-420	75	is eating
-420	123	is sleeping
-420	122	is eating
-420	96	is sleeping
-420	74	is sleeping
-421	138	is sleeping
-421	44	is eating
-421	91	is thinking
-421	91	has taken a fork
-421	91	is eating
-421	2	is thinking
-421	2	has taken a fork
-421	2	is eating
-421	158	is sleeping
-421	139	is eating
-421	45	is sleeping
-421	152	is thinking
-421	1	is sleeping
-422	59	is sleeping
-422	181	is sleeping
-422	151	is sleeping
-422	150	is eating
-422	76	is sleeping
-422	135	is thinking
-422	135	has taken a fork
-422	135	is eating
-422	140	is thinking
-423	112	is thinking
-423	7	is sleeping
-423	9	is sleeping
-423	191	is sleeping
-423	110	has taken a fork
-423	109	is sleeping
-423	14	is thinking
-423	120	is sleeping
-424	192	has taken a fork
-424	192	is eating
-424	28	is sleeping
-425	93	is thinking
-425	93	has taken a fork
-425	93	is eating
-425	149	is thinking
-425	41	is eating
-425	10	has taken a fork
-425	136	is sleeping
-425	163	is thinking
-425	20	is sleeping
-425	116	is thinking
-425	57	is sleeping
-425	47	is sleeping
-426	19	has taken a fork
-426	19	is eating
-426	56	is eating
-426	39	is thinking
-426	39	has taken a fork
-426	78	is sleeping
-426	173	is sleeping
-426	89	is thinking
-426	89	has taken a fork
-426	89	is eating
-426	79	is eating
-427	146	is sleeping
-427	183	has taken a fork
-427	172	is thinking
-428	172	has taken a fork
-428	172	is eating
-428	168	has taken a fork
-428	168	is eating
-428	126	is thinking
-428	126	has taken a fork
-428	126	is eating
-428	159	has taken a fork
-428	159	is eating
-428	127	is sleeping
-428	98	is thinking
-428	157	is thinking
+230	188	is sleeping
+230	189	has taken a fork
+230	189	is eating
+230	32	is sleeping
+231	171	is sleeping
+231	172	has taken a fork
+231	172	has taken a fork
+232	172	is eating
+232	116	is sleeping
+232	92	has taken a fork
+232	92	is eating
+232	24	has taken a fork
+232	41	is sleeping
+232	181	is sleeping
+233	164	has taken a fork
+233	164	is eating
+233	71	has taken a fork
+233	71	has taken a fork
+233	71	is eating
+234	168	has taken a fork
+234	168	has taken a fork
+234	168	is eating
+234	76	has taken a fork
+235	76	is eating
+236	19	has taken a fork
+238	19	has taken a fork
+238	19	is eating
+238	9	has taken a fork
+238	9	has taken a fork
+238	9	is eating
+238	5	has taken a fork
+238	5	is eating
+238	68	is sleeping
+240	174	has taken a fork
+240	174	has taken a fork
+240	174	is eating
+240	55	is sleeping
+240	54	has taken a fork
+241	133	is sleeping
+241	184	is sleeping
+242	185	has taken a fork
+242	185	is eating
+242	134	has taken a fork
+242	134	has taken a fork
+242	134	is eating
+242	88	has taken a fork
+242	88	is eating
+242	177	is sleeping
+243	121	is sleeping
+243	178	has taken a fork
+243	38	is sleeping
+244	137	is sleeping
+244	169	is sleeping
+245	106	has taken a fork
+245	106	is eating
+245	138	has taken a fork
+245	138	has taken a fork
+245	108	has taken a fork
+245	108	has taken a fork
+245	108	is eating
+245	115	is eating
+245	104	has taken a fork
+247	104	is eating
+248	14	is sleeping
+248	13	has taken a fork
+248	13	has taken a fork
+248	13	is eating
+248	156	has taken a fork
+248	155	is sleeping
+248	154	has taken a fork
+249	154	is eating
+249	187	has taken a fork
+249	101	has taken a fork
+249	101	is eating
+249	135	is sleeping
+249	110	is sleeping
+250	90	is sleeping
+250	109	has taken a fork
+250	49	is sleeping
+250	50	has taken a fork
+250	136	has taken a fork
+250	136	has taken a fork
+250	136	is eating
+250	17	is sleeping
+250	18	has taken a fork
+251	111	has taken a fork
+254	111	is eating
+254	89	has taken a fork
+254	48	has taken a fork
+255	48	is eating
+256	127	is eating
+256	93	is sleeping
+256	182	has taken a fork
+256	182	has taken a fork
+256	182	is eating
+256	72	is sleeping
+256	180	has taken a fork
+256	180	is eating
+256	46	has taken a fork
+256	46	has taken a fork
+257	46	is eating
+257	140	has taken a fork
+257	119	is sleeping
+257	44	has taken a fork
+257	44	is eating
+257	120	has taken a fork
+257	120	has taken a fork
+257	120	is eating
+258	35	has taken a fork
+259	37	has taken a fork
+259	37	is eating
+259	36	is sleeping
+259	73	has taken a fork
+259	73	is eating
+259	35	has taken a fork
+261	40	has taken a fork
+261	40	is eating
+261	167	is sleeping
+262	166	has taken a fork
+262	166	is eating
+262	35	is eating
+262	63	has taken a fork
+262	78	has taken a fork
+262	78	has taken a fork
+262	78	is eating
+262	63	is eating
+263	62	is sleeping
+263	30	is sleeping
+263	69	is eating
+264	54	is eating
+264	183	has taken a fork
+265	178	has taken a fork
+265	178	is eating
+270	31	has taken a fork
+270	31	has taken a fork
+270	31	is eating
+270	187	has taken a fork
+270	187	is eating
+270	139	is sleeping
+270	33	has taken a fork
+270	33	has taken a fork
+270	33	is eating
+270	146	has taken a fork
+271	146	is eating
+271	77	is sleeping
+271	20	is sleeping
+271	138	is eating
+271	45	is sleeping
+401	112	is thinking
+401	156	has taken a fork
+401	156	is eating
+401	75	is thinking
+401	157	is sleeping
+401	165	is thinking
+401	130	is thinking
+402	131	is sleeping
+402	186	is thinking
+402	196	is sleeping
+402	132	has taken a fork
+403	132	has taken a fork
+403	132	is eating
+403	190	is thinking
+403	159	is sleeping
+403	160	has taken a fork
+403	160	has taken a fork
+403	160	is eating
+403	191	is sleeping
+403	197	has taken a fork
+403	197	is eating
+403	23	is thinking
+404	126	is thinking
+404	98	is thinking
+404	59	is sleeping
+404	56	is sleeping
+405	192	has taken a fork
+405	192	has taken a fork
+405	192	is eating
+405	58	has taken a fork
+405	58	is eating
+405	57	is thinking
+406	117	is sleeping
+406	27	is sleeping
+406	118	has taken a fork
+406	118	has taken a fork
+406	118	is eating
+406	28	has taken a fork
+407	60	is thinking
+407	60	has taken a fork
+407	24	has taken a fork
+407	24	is eating
+407	97	is sleeping
+408	3	is sleeping
+408	96	has taken a fork
+408	96	is eating
+409	153	is thinking
+409	22	is sleeping
+410	145	is thinking
+410	83	is sleeping
+410	142	is thinking
+410	142	has taken a fork
+410	142	has taken a fork
+410	142	is eating
+410	95	is thinking
+410	4	is thinking
+412	25	is sleeping
+412	4	has taken a fork
+415	194	is sleeping
+415	98	has taken a fork
+415	143	is sleeping
+416	141	is sleeping
+416	144	has taken a fork
+418	144	has taken a fork
+418	144	is eating
+419	47	is thinking
+419	113	is sleeping
+419	179	is thinking
+419	162	is sleeping
+419	82	is thinking
+419	82	has taken a fork
+419	82	has taken a fork
+419	82	is eating
+419	161	is thinking
+419	161	has taken a fork
+419	114	is thinking
+419	158	is thinking
+419	158	has taken a fork
+419	158	has taken a fork
+419	158	is eating
+419	147	is thinking
+420	114	has taken a fork
+420	81	is sleeping
+420	80	has taken a fork
+421	26	is thinking
+421	26	has taken a fork
+421	26	has taken a fork
+421	26	is eating
+421	21	has taken a fork
+421	84	has taken a fork
+421	125	is sleeping
+421	87	is thinking
+421	124	has taken a fork
+422	124	is eating
+422	66	is thinking
+422	66	has taken a fork
+422	86	is sleeping
+422	126	has taken a fork
+422	85	has taken a fork
+422	85	has taken a fork
+422	85	is eating
+423	151	is sleeping
+423	67	is sleeping
+423	176	is sleeping
+423	130	has taken a fork
+423	130	has taken a fork
+423	130	is eating
+423	103	is thinking
+423	129	is sleeping
+423	100	is thinking
+424	79	is thinking
+424	99	is sleeping
+425	147	has taken a fork
+425	34	is thinking
+425	149	has taken a fork
+425	149	is eating
+425	42	is sleeping
+425	64	is thinking
+425	140	has taken a fork
+425	140	is eating
+426	10	is thinking
+426	0	is thinking
+426	11	is sleeping
+426	12	has taken a fork
+426	6	is thinking
+426	80	is eating
+426	150	is thinking
+427	2	has taken a fork
+427	2	has taken a fork
+427	2	is eating
+427	65	is sleeping
+427	173	is thinking
+429	7	is sleeping
 429	94	is sleeping
-429	125	is sleeping
-429	124	is eating
-431	14	has taken a fork
-431	14	is eating
-431	169	is sleeping
-431	100	is sleeping
-431	190	is thinking
-431	99	has taken a fork
-431	99	is eating
-431	137	is thinking
-432	137	has taken a fork
-432	21	is thinking
-432	195	is thinking
-432	185	has taken a fork
-432	185	is eating
-432	97	is eating
-432	73	has taken a fork
+429	193	has taken a fork
+429	175	is thinking
+429	175	has taken a fork
+429	21	has taken a fork
+429	21	is eating
+429	152	has taken a fork
+430	152	has taken a fork
+430	152	is eating
+430	29	is sleeping
+430	28	has taken a fork
+431	28	is eating
+431	8	is thinking
+431	8	has taken a fork
+431	148	is sleeping
 432	61	is sleeping
-433	51	is thinking
-433	21	has taken a fork
-433	21	is eating
-433	152	has taken a fork
-433	152	is eating
-433	153	is sleeping
-433	17	is thinking
-433	17	has taken a fork
-434	17	is eating
-434	50	is sleeping
-435	95	is thinking
-435	95	has taken a fork
-435	95	is eating
-435	176	is thinking
-436	176	has taken a fork
-436	176	is eating
-436	71	is thinking
-436	71	has taken a fork
-436	71	is eating
-436	145	is thinking
-436	145	has taken a fork
-436	145	is eating
-436	148	is sleeping
-436	86	is thinking
-437	160	is sleeping
-438	177	is sleeping
-438	174	has taken a fork
-438	174	is eating
-438	178	has taken a fork
-439	178	is eating
-439	128	has taken a fork
-439	128	is eating
-439	187	is thinking
-439	171	is sleeping
-439	114	is thinking
-440	175	is sleeping
-440	157	has taken a fork
-441	156	is sleeping
-441	83	is sleeping
-441	113	is sleeping
-441	157	is eating
-442	16	has taken a fork
-442	32	is sleeping
-443	15	is sleeping
-443	108	is thinking
-443	108	has taken a fork
-443	108	is eating
-443	13	is sleeping
-443	107	is sleeping
-444	115	is sleeping
-444	68	is sleeping
-444	137	is eating
-445	67	has taken a fork
-445	67	is eating
-445	186	is sleeping
-446	70	is sleeping
-446	69	is thinking
-446	18	is sleeping
-446	8	is thinking
-446	8	has taken a fork
-446	8	is eating
-446	69	has taken a fork
-446	69	is eating
-446	116	has taken a fork
-447	116	is eating
-447	38	is sleeping
-447	53	is thinking
-447	58	is thinking
-448	77	is thinking
-449	62	has taken a fork
-449	144	is sleeping
-449	133	is sleeping
-449	134	has taken a fork
-449	33	is thinking
-450	33	has taken a fork
-450	30	is sleeping
-450	65	is sleeping
-450	104	is thinking
-450	104	has taken a fork
-450	104	is eating
-450	103	is sleeping
-450	102	is eating
-450	117	is sleeping
-450	106	has taken a fork
-450	106	is eating
-450	55	is thinking
-450	40	is sleeping
-451	35	is thinking
-452	35	has taken a fork
-452	72	is sleeping
-452	81	is sleeping
-452	35	is eating
-453	101	is thinking
-453	34	is sleeping
-453	164	is sleeping
-455	12	is thinking
-455	12	has taken a fork
-455	12	is eating
-455	60	is thinking
-455	60	has taken a fork
-455	60	is eating
-455	163	has taken a fork
-455	193	is thinking
-455	193	has taken a fork
-455	143	is thinking
-455	143	has taken a fork
-455	52	is sleeping
-456	112	has taken a fork
-456	112	is eating
-456	51	has taken a fork
-459	51	is eating
-461	110	is eating
-462	141	is sleeping
-462	187	has taken a fork
-462	187	is eating
-462	64	is thinking
-462	64	has taken a fork
-462	64	is eating
-462	114	has taken a fork
-463	63	is sleeping
-463	155	is thinking
-463	155	has taken a fork
-463	29	is thinking
-463	29	has taken a fork
-463	29	is eating
-464	194	is sleeping
-464	129	is thinking
-465	147	is thinking
-466	82	is thinking
-466	82	has taken a fork
-466	82	is eating
-466	25	is thinking
-466	25	has taken a fork
-466	25	is eating
-466	161	is thinking
-466	161	has taken a fork
-466	161	is eating
-466	26	is sleeping
-466	27	is eating
-466	86	has taken a fork
-466	147	has taken a fork
-466	147	is eating
-467	54	is sleeping
-467	31	is thinking
-467	31	has taken a fork
-467	31	is eating
-467	37	is thinking
-467	37	has taken a fork
-468	37	is eating
-468	162	is sleeping
-468	48	is thinking
-468	48	has taken a fork
-468	48	is eating
-468	39	is eating
-468	53	has taken a fork
-468	73	is eating
-468	22	is sleeping
-468	131	is sleeping
-469	53	is eating
-470	58	has taken a fork
-470	58	is eating
-470	62	is eating
-471	77	has taken a fork
-472	77	is eating
-472	33	is eating
-472	36	is sleeping
-473	118	is thinking
-473	118	has taken a fork
-473	24	is sleeping
-473	105	is sleeping
-473	23	has taken a fork
-473	23	is eating
-473	46	is eating
-473	170	is thinking
-474	170	has taken a fork
-474	170	is eating
-474	11	is sleeping
-474	10	is eating
-474	163	is eating
-474	111	is sleeping
-480	84	is thinking
-480	84	has taken a fork
-480	84	is eating
-480	114	is eating
-480	85	is sleeping
-481	66	is thinking
-481	66	has taken a fork
-486	132	is thinking
-490	132	has taken a fork
-490	132	is eating
-490	130	is eating
-491	49	has taken a fork
-601	179	is thinking
-608	4	is sleeping
-608	166	is sleeping
-608	165	has taken a fork
-608	165	is eating
-608	167	is thinking
-609	182	is sleeping
-609	154	is sleeping
-609	155	is eating
-609	183	is eating
-610	5	is thinking
-610	43	is thinking
-611	180	is sleeping
-613	6	is sleeping
-613	119	is sleeping
-613	5	has taken a fork
-613	5	is eating
-613	179	has taken a fork
-615	0	is sleeping
-615	195	has taken a fork
-615	195	is eating
-615	90	is thinking
-615	196	is sleeping
-616	197	is thinking
-617	197	has taken a fork
-617	197	is eating
-617	184	is thinking
-617	188	is thinking
-618	3	is thinking
-618	3	has taken a fork
-620	189	is sleeping
-620	190	has taken a fork
-621	190	is eating
-621	139	is sleeping
-621	91	is sleeping
-621	43	has taken a fork
-621	43	is eating
-624	192	is sleeping
-624	92	is thinking
-624	28	is thinking
-624	109	is thinking
-624	121	has taken a fork
-624	121	is eating
-624	88	is thinking
-624	88	has taken a fork
-625	41	is sleeping
-625	93	is sleeping
-626	19	is sleeping
-626	158	is thinking
-626	88	is eating
-627	118	is eating
-627	74	is thinking
-628	3	is eating
-628	140	has taken a fork
-628	140	is eating
-628	143	is eating
-628	138	is thinking
-628	96	is thinking
-629	142	is sleeping
-629	123	is thinking
-629	59	is thinking
-629	181	is thinking
-629	135	is sleeping
-629	45	is thinking
-629	181	has taken a fork
-629	181	is eating
-630	134	is eating
-630	151	is thinking
-630	149	has taken a fork
-630	149	is eating
-630	1	is thinking
-630	1	has taken a fork
-630	1	is eating
-630	7	is thinking
-630	120	is thinking
-631	100	is thinking
-631	100	has taken a fork
-631	100	is eating
-631	191	is thinking
-631	191	has taken a fork
-632	122	is sleeping
-633	136	is thinking
-633	57	is thinking
-633	20	is thinking
-634	136	has taken a fork
-635	86	is eating
-635	42	has taken a fork
-635	47	is thinking
-637	56	is sleeping
-637	89	is sleeping
-637	2	is sleeping
-638	177	is thinking
-638	90	has taken a fork
-638	90	is eating
-638	55	has taken a fork
-638	55	is eating
-639	178	is sleeping
-639	80	has taken a fork
-639	128	is sleeping
-639	159	is sleeping
-639	126	is sleeping
-640	127	is thinking
-640	127	has taken a fork
-640	127	is eating
-640	167	has taken a fork
-640	167	is eating
-640	172	is sleeping
-640	44	is sleeping
-640	94	is thinking
-641	83	is thinking
-641	76	is thinking
-641	76	has taken a fork
-641	150	is sleeping
-641	113	is thinking
-641	99	is sleeping
-641	169	is thinking
-643	120	has taken a fork
-644	115	is thinking
-644	107	is thinking
-644	107	has taken a fork
-644	123	has taken a fork
-644	123	is eating
-644	9	is thinking
-644	75	is sleeping
-645	92	has taken a fork
-645	61	is thinking
-646	186	is thinking
-646	186	has taken a fork
-647	115	has taken a fork
-647	193	is eating
-647	98	has taken a fork
-648	98	is eating
-648	50	is thinking
-648	87	is sleeping
-648	20	has taken a fork
-648	20	is eating
-648	96	has taken a fork
-649	96	is eating
-649	95	is sleeping
-649	148	is thinking
-650	101	has taken a fork
-650	71	is sleeping
-650	21	is sleeping
-650	176	is sleeping
-650	153	is thinking
-650	17	is sleeping
-650	16	is eating
-650	152	is sleeping
-650	151	has taken a fork
-650	151	is eating
-650	174	is sleeping
-651	40	is thinking
-651	160	is thinking
-651	160	has taken a fork
-655	173	is thinking
-655	173	has taken a fork
-655	173	is eating
-655	177	has taken a fork
-656	179	is eating
-656	171	is thinking
-656	171	has taken a fork
-656	79	is sleeping
-657	112	is sleeping
-658	80	is eating
-660	146	is thinking
-661	146	has taken a fork
-662	175	is thinking
-662	175	has taken a fork
-662	175	is eating
-662	125	is thinking
-662	125	has taken a fork
-662	125	is eating
-662	156	is thinking
-662	32	is thinking
-662	157	is sleeping
-665	194	is thinking
-666	161	is sleeping
-667	54	is thinking
-667	32	has taken a fork
-667	147	is sleeping
-667	15	is thinking
-667	68	is thinking
-667	14	is sleeping
-668	137	is sleeping
-668	67	is sleeping
-668	66	is eating
-668	136	is eating
-668	138	has taken a fork
-668	138	is eating
-668	97	is sleeping
-668	7	has taken a fork
-669	7	is eating
-669	8	is sleeping
-669	131	is thinking
-669	22	is thinking
-669	22	has taken a fork
-669	74	has taken a fork
-672	33	is sleeping
-672	18	is thinking
-672	185	is sleeping
-672	18	has taken a fork
-673	38	is thinking
-673	46	is sleeping
-673	45	has taken a fork
-673	30	is thinking
-673	30	has taken a fork
-673	30	is eating
-673	65	is thinking
-673	117	is thinking
-673	106	is sleeping
-673	103	is thinking
-673	104	is sleeping
-673	103	has taken a fork
-673	103	is eating
-673	102	is sleeping
-674	107	is eating
-674	145	is sleeping
-674	153	has taken a fork
-674	153	is eating
-675	81	is thinking
-675	81	has taken a fork
-675	78	is thinking
-675	164	is thinking
-675	164	has taken a fork
-675	35	is sleeping
-675	34	is thinking
-675	34	has taken a fork
-675	34	is eating
-675	12	is sleeping
-675	59	has taken a fork
-675	59	is eating
-676	60	is sleeping
-676	52	is thinking
-676	52	has taken a fork
-676	52	is eating
-676	51	is sleeping
-676	177	is eating
-676	110	is sleeping
-676	64	is sleeping
-677	109	has taken a fork
-677	109	is eating
-678	168	is sleeping
-678	141	is thinking
-678	141	has taken a fork
-678	94	has taken a fork
-678	94	is eating
-678	63	is thinking
-678	63	has taken a fork
-678	63	is eating
-678	188	has taken a fork
-678	188	is eating
-678	27	is sleeping
-678	28	has taken a fork
-678	28	is eating
-678	25	is sleeping
-678	108	is sleeping
-678	31	is sleeping
-679	160	is eating
-679	26	is thinking
-679	26	has taken a fork
-679	26	is eating
+434	98	has taken a fork
+435	98	is eating
+435	60	has taken a fork
+435	60	is eating
+435	43	is thinking
+435	1	is sleeping
+436	122	is sleeping
+436	51	is sleeping
+443	50	has taken a fork
+444	52	is thinking
+444	52	has taken a fork
+444	52	has taken a fork
+444	52	is eating
+444	123	is thinking
+447	104	is sleeping
+447	107	is thinking
+447	107	has taken a fork
+448	107	has taken a fork
+448	107	is eating
+448	12	has taken a fork
+448	12	is eating
+448	15	is sleeping
+448	189	is sleeping
+448	188	is thinking
+449	190	has taken a fork
+449	16	has taken a fork
+449	16	has taken a fork
+449	16	is eating
+450	116	is thinking
+450	116	has taken a fork
+450	116	has taken a fork
+450	116	is eating
+450	92	is sleeping
+450	91	has taken a fork
+450	91	has taken a fork
+450	91	is eating
+451	41	is thinking
+451	172	is sleeping
+451	100	has taken a fork
+451	100	has taken a fork
+451	100	is eating
+451	181	is thinking
+451	164	is sleeping
+451	71	is sleeping
+451	168	is sleeping
+452	163	has taken a fork
+452	163	has taken a fork
+452	163	is eating
+453	75	has taken a fork
+456	75	has taken a fork
+456	75	is eating
+456	9	is sleeping
+456	8	has taken a fork
+456	8	is eating
+456	19	is sleeping
+457	18	has taken a fork
+457	18	is eating
+458	93	is thinking
+458	93	has taken a fork
+459	93	has taken a fork
+459	93	is eating
+459	73	is sleeping
+459	36	is thinking
+459	55	is thinking
+459	55	has taken a fork
+459	173	has taken a fork
+459	173	has taken a fork
+459	173	is eating
+459	174	is sleeping
+459	133	is thinking
+459	133	has taken a fork
+459	184	is thinking
+460	177	is thinking
+460	134	is sleeping
+460	186	has taken a fork
+462	185	is sleeping
+462	4	has taken a fork
+462	38	is thinking
+463	38	has taken a fork
+463	38	has taken a fork
+463	38	is eating
+463	88	is sleeping
+463	87	has taken a fork
+463	87	has taken a fork
+463	87	is eating
+463	89	has taken a fork
+464	89	is eating
+464	137	is thinking
+464	169	is thinking
+464	169	has taken a fork
+465	169	has taken a fork
+465	169	is eating
+465	115	is sleeping
+465	108	is sleeping
+466	109	has taken a fork
+466	109	is eating
+466	105	has taken a fork
+467	105	has taken a fork
+467	105	is eating
+467	106	is sleeping
+467	50	is eating
+467	114	has taken a fork
+467	114	is eating
+467	13	is sleeping
+467	14	is thinking
+468	66	has taken a fork
+468	66	is eating
+468	195	is thinking
+469	155	is thinking
+469	135	is thinking
+469	135	has taken a fork
+469	135	has taken a fork
+469	135	is eating
+469	154	is sleeping
+469	153	has taken a fork
+469	101	is sleeping
+470	139	is thinking
+470	188	has taken a fork
+470	190	has taken a fork
+470	190	is eating
+470	90	is thinking
+470	17	is thinking
+470	49	is thinking
+470	136	is sleeping
+470	171	is thinking
+470	171	has taken a fork
+470	171	has taken a fork
+470	171	is eating
+470	41	has taken a fork
+471	76	is sleeping
+471	111	is sleeping
+471	112	has taken a fork
+471	48	is sleeping
+471	47	has taken a fork
+471	47	has taken a fork
+471	47	is eating
+471	180	is sleeping
+471	72	is thinking
+471	72	has taken a fork
+471	72	has taken a fork
+472	72	is eating
+472	179	has taken a fork
+473	179	has taken a fork
+473	179	is eating
+475	126	has taken a fork
+475	126	is eating
+475	127	is sleeping
+476	46	is sleeping
+477	44	is sleeping
+477	120	is sleeping
+477	119	is thinking
+477	119	has taken a fork
+477	43	has taken a fork
+477	43	has taken a fork
+477	43	is eating
+477	37	is sleeping
+478	74	has taken a fork
+479	68	is thinking
+479	68	has taken a fork
+479	68	has taken a fork
+479	68	is eating
+479	40	is sleeping
+479	78	is sleeping
+479	35	is sleeping
+479	165	has taken a fork
+479	165	has taken a fork
+479	165	is eating
+479	36	has taken a fork
+479	36	has taken a fork
+480	36	is eating
+480	30	is thinking
+480	30	has taken a fork
+480	30	has taken a fork
+480	63	is sleeping
+480	30	is eating
+483	121	is thinking
+484	121	has taken a fork
+484	69	is sleeping
+484	121	has taken a fork
+484	54	is sleeping
+489	55	has taken a fork
+489	55	is eating
+490	103	has taken a fork
+490	103	has taken a fork
+490	103	is eating
+490	14	has taken a fork
+491	14	has taken a fork
+491	14	is eating
+491	187	is sleeping
+491	110	is thinking
+493	33	is sleeping
+493	102	has taken a fork
+493	34	has taken a fork
+493	186	has taken a fork
+493	186	is eating
+493	32	is thinking
+493	32	has taken a fork
+494	32	has taken a fork
+494	32	is eating
+494	188	has taken a fork
+494	188	is eating
+494	178	is sleeping
+494	77	is thinking
+494	77	has taken a fork
+494	77	has taken a fork
+494	77	is eating
+495	177	has taken a fork
+495	177	has taken a fork
+502	20	is thinking
+502	20	has taken a fork
+502	147	has taken a fork
+502	147	is eating
+502	137	has taken a fork
+502	137	has taken a fork
+502	137	is eating
+503	146	is sleeping
+504	112	has taken a fork
+504	112	is eating
+504	41	has taken a fork
+504	41	is eating
+504	181	has taken a fork
+504	181	has taken a fork
+504	181	is eating
+505	195	has taken a fork
+505	195	has taken a fork
+505	195	is eating
+505	10	has taken a fork
+505	10	has taken a fork
+505	10	is eating
+505	6	has taken a fork
+505	6	has taken a fork
+505	6	is eating
+505	175	has taken a fork
+506	175	is eating
+506	167	is thinking
+507	166	is sleeping
+507	4	is eating
+508	64	has taken a fork
+508	64	has taken a fork
+508	64	is eating
+508	167	has taken a fork
+508	167	has taken a fork
+508	167	is eating
+508	70	has taken a fork
+508	70	has taken a fork
+508	70	is eating
+509	121	is eating
+510	53	has taken a fork
+510	170	is sleeping
+510	31	is sleeping
+511	34	has taken a fork
+511	34	is eating
+511	138	is sleeping
+513	177	is eating
+514	145	has taken a fork
+514	183	has taken a fork
+514	183	is eating
+514	128	has taken a fork
+514	5	is sleeping
+514	39	has taken a fork
+515	62	is thinking
+515	62	has taken a fork
+515	62	has taken a fork
+515	62	is eating
+515	182	is sleeping
+515	45	is thinking
+515	45	has taken a fork
+515	45	has taken a fork
+515	45	is eating
+515	128	has taken a fork
+515	128	is eating
+601	155	has taken a fork
+601	155	has taken a fork
+601	155	is eating
+601	157	is thinking
+601	156	is sleeping
+603	196	is thinking
+603	131	is thinking
+603	131	has taken a fork
+603	159	is thinking
+604	159	has taken a fork
+604	0	has taken a fork
+604	0	has taken a fork
+604	0	is eating
+604	160	is sleeping
+604	191	is thinking
+604	161	has taken a fork
+604	161	is eating
+605	56	is thinking
+605	133	has taken a fork
+605	133	is eating
+605	191	has taken a fork
+605	192	is sleeping
+606	119	has taken a fork
+606	119	is eating
+607	97	is thinking
+607	132	is sleeping
+607	23	has taken a fork
+607	59	is thinking
+607	118	is sleeping
+608	3	is thinking
+608	95	has taken a fork
+608	95	has taken a fork
+608	95	is eating
+608	27	is thinking
+608	57	has taken a fork
+608	117	is thinking
+608	24	is sleeping
+608	117	has taken a fork
+611	197	is sleeping
+614	23	has taken a fork
+614	96	is sleeping
+617	58	is sleeping
+617	193	has taken a fork
+617	193	is eating
+617	57	has taken a fork
+617	57	is eating
+618	22	is thinking
+618	83	is thinking
+618	142	is sleeping
+618	144	is sleeping
+618	145	has taken a fork
+618	145	is eating
+619	82	is sleeping
+619	141	is thinking
+619	141	has taken a fork
+619	162	is thinking
+619	25	is thinking
+619	23	is eating
+619	194	is thinking
+619	157	has taken a fork
+619	143	is thinking
+619	157	has taken a fork
+619	157	is eating
+620	81	is thinking
+620	81	has taken a fork
+620	158	is sleeping
+620	143	has taken a fork
+621	143	has taken a fork
+621	143	is eating
+621	113	is thinking
+621	159	has taken a fork
+621	159	is eating
+621	26	is sleeping
+621	25	has taken a fork
+621	25	has taken a fork
+624	125	is thinking
+625	86	is thinking
+625	85	is sleeping
+625	84	has taken a fork
+625	84	is eating
+625	123	has taken a fork
+625	123	has taken a fork
+625	123	is eating
+626	130	is sleeping
+626	67	is thinking
+626	81	has taken a fork
+626	81	is eating
+626	86	has taken a fork
+626	129	is thinking
+626	129	has taken a fork
+626	176	is thinking
+627	2	is sleeping
+627	65	is thinking
+628	25	is eating
+628	99	is thinking
+628	140	is sleeping
+628	42	is thinking
+629	149	is sleeping
+629	139	has taken a fork
+629	139	has taken a fork
+629	21	is sleeping
+629	124	is sleeping
+629	150	has taken a fork
+629	11	is thinking
+629	141	has taken a fork
+629	141	is eating
+629	80	is sleeping
+630	79	has taken a fork
+630	79	has taken a fork
+630	79	is eating
+630	94	is thinking
+631	7	is thinking
+631	139	is eating
+631	27	has taken a fork
+631	27	has taken a fork
+631	27	is eating
+631	150	has taken a fork
+631	150	is eating
+631	20	has taken a fork
+631	20	is eating
+631	22	has taken a fork
+631	151	is thinking
+631	151	has taken a fork
+632	131	has taken a fork
+632	29	is thinking
+632	148	is thinking
+632	153	has taken a fork
+632	153	is eating
+633	28	is sleeping
+633	152	is sleeping
+633	131	is eating
+634	61	is thinking
+635	98	is sleeping
+635	60	is sleeping
+635	97	has taken a fork
+635	97	has taken a fork
+635	97	is eating
+635	59	has taken a fork
+635	59	has taken a fork
+635	59	is eating
+636	1	is thinking
+636	1	has taken a fork
+637	122	is thinking
+644	52	is sleeping
+644	53	has taken a fork
+644	53	is eating
+647	104	is thinking
+647	51	is thinking
+647	51	has taken a fork
+648	189	is thinking
+648	107	is sleeping
+648	12	is sleeping
+648	11	has taken a fork
+648	15	is thinking
+650	116	is sleeping
+650	117	has taken a fork
+651	117	is eating
+651	92	is thinking
+651	92	has taken a fork
+651	16	is sleeping
+653	91	is sleeping
+653	15	has taken a fork
+653	164	is thinking
+653	164	has taken a fork
+653	100	is sleeping
+654	99	has taken a fork
+654	71	is thinking
+654	168	is thinking
+654	163	is sleeping
+654	99	has taken a fork
+655	99	is eating
+656	75	is sleeping
+657	8	is sleeping
+657	74	has taken a fork
+657	74	is eating
+657	7	has taken a fork
+658	19	is thinking
+658	18	is sleeping
+659	17	has taken a fork
+659	17	has taken a fork
+659	17	is eating
+659	174	is thinking
+659	93	is sleeping
+659	73	is thinking
+659	173	is sleeping
+661	94	has taken a fork
+663	92	has taken a fork
+663	92	is eating
+663	174	has taken a fork
+665	134	is thinking
+665	172	is thinking
+667	185	is thinking
+669	9	is thinking
+671	87	is sleeping
+672	88	is thinking
+672	88	has taken a fork
+672	88	has taken a fork
+672	88	is eating
+672	86	has taken a fork
+672	86	is eating
+672	38	is sleeping
+672	39	has taken a fork
+672	39	is eating
+672	89	is sleeping
+673	90	has taken a fork
+673	90	has taken a fork
+673	90	is eating
+673	115	is thinking
+674	169	is sleeping
+676	109	is sleeping
+676	108	is thinking
+677	108	has taken a fork
+677	108	has taken a fork
+677	108	is eating
+677	110	has taken a fork
+678	113	has taken a fork
+678	106	is thinking
+678	105	is sleeping
+679	49	has taken a fork
 679	13	is thinking
-680	13	has taken a fork
-680	13	is eating
-680	148	has taken a fork
-680	146	is eating
-680	114	is sleeping
-681	68	has taken a fork
-681	68	is eating
-681	113	has taken a fork
-681	113	is eating
-681	115	is eating
-681	39	is sleeping
-681	162	is thinking
-681	162	has taken a fork
-682	162	is eating
-682	37	is sleeping
-682	40	has taken a fork
-682	40	is eating
-682	47	has taken a fork
-682	47	is eating
-683	49	is eating
-683	73	is sleeping
-683	53	is sleeping
-684	58	is sleeping
-685	70	is thinking
-685	70	has taken a fork
-685	70	is eating
-685	69	is sleeping
-686	57	has taken a fork
-687	57	is eating
-687	158	has taken a fork
-688	158	is eating
-689	62	is sleeping
-690	131	has taken a fork
-691	131	is eating
-691	36	is thinking
-691	36	has taken a fork
-691	36	is eating
-691	76	is eating
-691	92	is eating
-691	32	is eating
-691	74	is eating
-692	116	is sleeping
-692	24	is thinking
-692	24	has taken a fork
-692	24	is eating
-692	18	is eating
-692	23	is sleeping
-693	133	is thinking
-694	38	has taken a fork
-694	22	is eating
-695	38	is eating
-695	144	is thinking
-701	11	is thinking
-704	11	has taken a fork
-708	170	is sleeping
-708	10	is sleeping
-708	169	has taken a fork
-708	169	is eating
-708	9	has taken a fork
-709	9	is eating
-711	171	is eating
-711	163	is sleeping
-711	72	is thinking
-712	72	has taken a fork
-712	72	is eating
-712	78	has taken a fork
-712	29	is sleeping
-712	187	is sleeping
-712	186	is eating
-712	111	is thinking
-712	111	has taken a fork
-712	111	is eating
-712	85	is thinking
-713	83	has taken a fork
-713	83	is eating
-714	124	is sleeping
-714	82	is sleeping
-714	48	is sleeping
-714	54	has taken a fork
-717	61	has taken a fork
-717	61	is eating
-717	132	is sleeping
-717	77	is sleeping
-718	130	is sleeping
-719	129	has taken a fork
-719	105	is thinking
-719	105	has taken a fork
-719	105	is eating
-719	129	is eating
-722	11	is eating
-722	84	is sleeping
-722	78	is eating
-723	45	is eating
-808	166	is thinking
-808	165	is sleeping
-808	164	is eating
-808	4	is thinking
-809	183	is sleeping
-809	154	is thinking
-809	156	has taken a fork
-809	156	is eating
-809	155	is sleeping
-809	184	has taken a fork
-809	184	is eating
-809	182	is thinking
-810	166	has taken a fork
-811	180	is thinking
-813	5	is sleeping
-813	6	is thinking
-813	6	has taken a fork
-815	195	is sleeping
-816	0	is thinking
-816	196	is thinking
-816	196	has taken a fork
-817	119	is thinking
-817	197	is sleeping
-817	196	is eating
-818	0	has taken a fork
-820	189	is thinking
-821	139	is thinking
-821	42	died
+679	49	has taken a fork
+679	114	is sleeping
+679	51	has taken a fork
+680	51	is eating
+680	101	is thinking
+682	66	is sleeping
+683	154	is thinking
+683	65	has taken a fork
+683	171	is sleeping
+683	172	has taken a fork
+683	172	has taken a fork
+684	172	is eating
+684	180	is thinking
+685	180	has taken a fork
+685	190	is sleeping
+685	48	is thinking
+685	48	has taken a fork
+685	111	is thinking
+686	76	is thinking
+687	76	has taken a fork
+687	47	is sleeping
+688	189	has taken a fork
+688	191	has taken a fork
+690	191	is eating
+690	72	is sleeping
+690	126	is sleeping
+690	127	is thinking
+690	125	has taken a fork
+690	125	has taken a fork
+690	125	is eating
+691	179	is sleeping
+691	115	has taken a fork
+691	115	has taken a fork
+692	46	is thinking
+692	120	is thinking
+693	37	is thinking
+693	37	has taken a fork
+693	37	has taken a fork
+693	37	is eating
+694	110	has taken a fork
+695	165	is sleeping
+695	40	is thinking
+695	78	is thinking
+695	78	has taken a fork
+695	106	has taken a fork
+696	106	has taken a fork
+696	106	is eating
+696	164	has taken a fork
+696	67	has taken a fork
+696	50	is sleeping
+696	49	is eating
+698	35	is thinking
+698	35	has taken a fork
+698	63	is thinking
+698	135	is sleeping
+698	30	is sleeping
+699	29	has taken a fork
+699	29	has taken a fork
+699	29	is eating
+701	36	is sleeping
+701	69	is thinking
+701	136	is thinking
+701	136	has taken a fork
+701	54	is thinking
+701	103	is sleeping
+702	102	has taken a fork
+702	102	is eating
+702	71	has taken a fork
+702	55	is sleeping
+702	13	has taken a fork
+702	13	has taken a fork
+702	13	is eating
+703	56	has taken a fork
+703	14	is sleeping
+703	15	has taken a fork
+704	43	is sleeping
+704	44	is thinking
+704	44	has taken a fork
+704	115	is eating
+705	181	is sleeping
+705	6	is sleeping
+705	9	has taken a fork
+705	9	has taken a fork
+705	9	is eating
+706	186	is sleeping
+706	175	is sleeping
+706	188	is sleeping
+706	7	has taken a fork
+707	3	has taken a fork
+709	3	has taken a fork
+709	3	is eating
+709	110	is eating
+709	77	is sleeping
+709	76	has taken a fork
+710	68	is sleeping
+710	164	is eating
+712	67	has taken a fork
+712	137	is sleeping
+713	147	is sleeping
+713	148	has taken a fork
+713	148	has taken a fork
+713	148	is eating
+713	104	has taken a fork
+713	104	has taken a fork
+713	104	is eating
+713	111	has taken a fork
+713	41	is sleeping
+713	113	has taken a fork
+713	113	is eating
+713	42	has taken a fork
+714	42	has taken a fork
+714	42	is eating
+714	187	is thinking
+716	187	has taken a fork
+717	187	has taken a fork
+718	187	is eating
+718	195	is sleeping
+718	180	has taken a fork
+719	196	has taken a fork
+719	196	has taken a fork
+719	196	is eating
+719	15	is eating
+719	11	has taken a fork
+719	11	is eating
+719	33	is thinking
+719	33	has taken a fork
+719	33	has taken a fork
+719	33	is eating
+719	185	has taken a fork
+719	185	has taken a fork
+719	185	is eating
+719	176	has taken a fork
+719	176	has taken a fork
+719	176	is eating
+719	32	is sleeping
+721	189	has taken a fork
+722	189	is eating
+727	180	is eating
+728	166	is thinking
+728	166	has taken a fork
+728	7	is eating
+728	166	has taken a fork
+734	167	is sleeping
+737	168	has taken a fork
+737	64	is sleeping
+737	63	has taken a fork
+737	63	has taken a fork
+737	63	is eating
+737	65	has taken a fork
+738	65	is eating
+738	122	has taken a fork
+738	76	is eating
+738	138	is thinking
+739	138	has taken a fork
+739	170	is thinking
+739	170	has taken a fork
+739	170	has taken a fork
+739	170	is eating
+739	31	is thinking
+740	70	is sleeping
+740	69	has taken a fork
+740	69	has taken a fork
+740	69	is eating
+740	136	has taken a fork
+740	136	is eating
+740	146	is thinking
+740	112	is sleeping
+741	67	is eating
+741	5	is thinking
+741	5	has taken a fork
+741	5	has taken a fork
+741	5	is eating
+741	31	has taken a fork
+741	31	has taken a fork
+741	31	is eating
+741	183	is sleeping
+742	184	has taken a fork
+745	62	is sleeping
+749	182	is thinking
+751	182	has taken a fork
+756	182	has taken a fork
+758	182	is eating
+760	128	is sleeping
+763	129	has taken a fork
+763	129	is eating
+763	61	has taken a fork
+763	61	has taken a fork
+763	61	is eating
+763	44	has taken a fork
+763	10	is sleeping
+764	4	is sleeping
+764	174	has taken a fork
+764	174	is eating
+764	44	is eating
+766	166	is eating
+766	121	is sleeping
+766	168	has taken a fork
+767	34	is sleeping
+767	35	has taken a fork
+767	71	has taken a fork
+767	71	is eating
+767	177	is sleeping
+769	46	has taken a fork
+769	46	has taken a fork
+769	127	has taken a fork
+769	127	has taken a fork
+769	127	is eating
+769	178	is thinking
+769	178	has taken a fork
+769	178	has taken a fork
+769	178	is eating
+769	168	is eating
+771	35	is eating
+771	45	is sleeping
+772	46	is eating
+801	155	is sleeping
+803	156	is thinking
+803	156	has taken a fork
+804	160	is thinking
+805	134	has taken a fork
+805	134	has taken a fork
+805	134	is eating
+805	161	is sleeping
+805	0	is sleeping
+805	1	has taken a fork
+805	1	is eating
+805	162	has taken a fork
+805	162	has taken a fork
+805	162	is eating
+806	192	is thinking
+806	133	is sleeping
+807	132	is thinking
+808	118	is thinking
+808	24	is thinking
+808	95	is sleeping
+809	119	is sleeping
+809	120	has taken a fork
+809	120	has taken a fork
+809	120	is eating
+809	94	has taken a fork
+809	94	is eating
+814	197	is thinking
+814	197	has taken a fork
+817	58	is thinking
+817	58	has taken a fork
+817	57	is sleeping
+817	193	is sleeping
+817	56	has taken a fork
+817	56	is eating
+817	194	has taken a fork
+817	194	has taken a fork
+817	194	is eating
+818	145	is sleeping
+819	146	has taken a fork
+819	146	has taken a fork
+819	146	is eating
+819	142	is thinking
+819	82	is thinking
+819	144	is thinking
+819	23	is sleeping
+819	22	has taken a fork
+819	22	is eating
+819	24	has taken a fork
+820	158	is thinking
+820	157	is sleeping
+820	156	has taken a fork
+820	156	is eating
+820	158	has taken a fork
+820	96	is thinking
+820	96	has taken a fork
+821	26	is thinking
+821	159	is sleeping
+823	158	has taken a fork
+823	158	is eating
+823	143	is sleeping
+823	144	has taken a fork
+823	144	has taken a fork
+823	144	is eating
+824	160	has taken a fork
+824	160	has taken a fork
+824	160	is eating
+825	123	is sleeping
+825	85	is thinking
+825	122	has taken a fork
+825	122	is eating
+826	130	is thinking
+826	81	is sleeping
+826	82	has taken a fork
+828	2	is thinking
+831	140	is thinking
+832	140	has taken a fork
+832	140	has taken a fork
+832	140	is eating
+832	25	is sleeping
+833	24	has taken a fork
+833	24	is eating
+834	82	has taken a fork
+834	82	is eating
+835	84	is sleeping
+839	149	is thinking
+840	149	has taken a fork
+840	141	is sleeping
+843	83	has taken a fork
+844	184	died

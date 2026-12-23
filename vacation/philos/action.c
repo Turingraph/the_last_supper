@@ -35,6 +35,7 @@ void	*action_philo_monitor(void *args)
 	t_agent_arr		*src;
 	size_t			i;
 	bool			continue_loop;
+	t_3rd_chakra	*chakra;
 
 	if (args == NULL)
 		return (NULL);
@@ -44,6 +45,7 @@ void	*action_philo_monitor(void *args)
 	i = 0;
 	while (continue_loop)
 	{
+		chakra = (t_3rd_chakra *)src->arr[i].options;
 		if (!schrodinger_time(&(src->arr[i].record_time))
 				|| !schrodinger_ite_all(src))
 			continue_loop = memento_mori(src, i);

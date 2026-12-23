@@ -1,12 +1,10 @@
 #include "src.h"
 
-// return (get_uint64(&src->lock_start, &src->start));
-
 uint64_t	get_recordt_start(t_recordt *src)
 {
 	if (src == NULL)
 		return (0);
-	return (src->start);
+	return (get_uint64(&src->lock_start, &src->start));
 }
 
 uint64_t	get_recordt_last(t_recordt *src)
@@ -16,13 +14,11 @@ uint64_t	get_recordt_last(t_recordt *src)
 	return (get_uint64(&src->lock_last, &src->last));
 }
 
-// set_uint64(&src->lock_start, &src->start, get_time());
-
 void	set_recordt_start(t_recordt *src)
 {
 	if (src == NULL)
 		return ;
-	src->start = get_time();
+	set_uint64(&src->lock_start, &src->start, get_time());
 }
 
 /**

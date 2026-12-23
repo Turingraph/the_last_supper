@@ -88,21 +88,22 @@ t_intarr		destroy_intarr(t_intarr *dst);
 t_intarr		create_intarr(size_t length, const char **str,
 					bool is_positive_only);
 
+// create_utils.c
+
+t_recordb		*create_recordb(bool state);
+
 // create.c
 
-t_agent_arr		destroy_agent_arr(t_agent_arr *dst);
-t_agent_arr		destroy_agent_ops(t_agent_arr *dst,
-					void (*destroy_options)(t_agent_arr *dst));
 t_agent_arr		create_agent_arr(size_t length,
 					uint64_t max_ite, uint64_t max_wait);
 t_agent_arr		create_agents(size_t length, const char **str,
 					void (*edit_option)(t_agent *dst, uint64_t option));
 
-// edit_arr.c
+// destroy.c
 
-void			edit_option_max_wait(t_agent *dst, uint64_t option);
-void			edit_option_max_ite(t_agent *dst, uint64_t option);
-void			edit_option_wait_in_lock(t_agent *dst, uint64_t option);
+t_agent_arr		destroy_agent_arr(t_agent_arr *dst);
+t_agent_arr		destroy_agent_ops(t_agent_arr *dst,
+					void (*destroy_options)(t_agent_arr *dst));
 
 // pthread.c
 

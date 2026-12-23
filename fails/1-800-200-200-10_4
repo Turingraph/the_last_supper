@@ -1,0 +1,12 @@
+1	0	is thinking
+1	0	has taken a fork
+801	0	died
+***** record_time *****
+start:	-1552459016
+last:	0
+get_time:	-1552458215
+now now:	801 < 800
+***** record_ite *****
+max_ite:	10
+ite:	0
+status: starve

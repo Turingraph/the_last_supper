@@ -1,51 +1,5 @@
 #include "src.h"
 
-t_agent_arr	destroy_agent_arr(t_agent_arr *dst)
-{
-	t_agent_arr	out;
-	size_t		i;
-
-	out.arr = NULL;
-	out.length = 0;
-	if (dst == NULL || dst->arr == NULL || dst->length == 0)
-		return (out);
-	if (dst->lock_write != NULL)
-	{
-		pthread_mutex_destroy(dst->lock_write);
-		free(dst->lock_write);
-		dst->lock_write = NULL;
-	}
-	i = 0;
-	while (i < dst->length)
-	{
-		pthread_mutex_destroy(&dst->arr[i].life.lock);
-		pthread_mutex_destroy(&dst->arr[i].turn_on.lock);
-		pthread_mutex_destroy(&dst->arr[i].record_ite.lock_ite);
-		pthread_mutex_destroy(&dst->arr[i].record_time.lock_start);
-		pthread_mutex_destroy(&dst->arr[i].record_time.lock_last);
-		i += 1;
-	}
-	free(dst->arr);
-	dst->arr = NULL;
-	dst->length = 0;
-	return (*dst);
-}
-
-t_agent_arr	destroy_agent_ops(t_agent_arr *dst,
-	void (*destroy_options)(t_agent_arr *dst))
-{
-	t_agent_arr	out;
-
-	out.arr = NULL;
-	out.length = 0;
-	if (dst == NULL)
-		return (out);
-	if (destroy_options != NULL)
-		destroy_options(dst);
-	destroy_agent_arr(dst);
-	return (*dst);
-}
-
 t_agent	init_agent(size_t id, uint64_t max_ite,
 	uint64_t max_wait, pthread_mutex_t *lock_write)
 {
@@ -72,10 +26,25 @@ t_agent	init_agent(size_t id, uint64_t max_ite,
 	return (dst);
 }
 
+static void	create_agent_arr_loop(t_agent_arr *dst)
+{
+	size_t		i;
+
+	if (!dst || !dst->arr || dst->length == 0)
+		return ;
+	i = 0;
+	while (i < dst->length)
+	{
+		dst->arr[i] = init_agent((size_t)i,
+			dst->arr[0].record_ite.max_ite,
+			dst->arr[0].record_time.max_wait, dst->lock_write);
+		i += 1;
+	}
+}
+
 t_agent_arr	create_agent_arr(size_t length,
 	uint64_t max_ite, uint64_t max_wait)
 {
-	size_t		i;
 	t_agent_arr	dst;
 
 	if (length < 1)
@@ -88,12 +57,8 @@ t_agent_arr	create_agent_arr(size_t length,
 	if (dst.lock_write == NULL)
 		return (destroy_agent_arr(&dst));
 	pthread_mutex_init(dst.lock_write, NULL);
-	i = 0;
-	while (i < dst.length)
-	{
-		dst.arr[i] = init_agent((size_t)i, max_ite, max_wait, dst.lock_write);
-		i += 1;
-	}
+	dst.arr[0] = init_agent((size_t)0, max_ite, max_wait, dst.lock_write);
+	create_agent_arr_loop(&dst);
 	return (dst);
 }
 

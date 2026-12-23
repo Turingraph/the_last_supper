@@ -81,7 +81,7 @@ void	write_agent(t_agent *src, void *option,
 	if (src == NULL || src->lock_write == NULL || write_action == NULL)
 		return ;
 	pthread_mutex_lock(src->lock_write);
-	if (get_recordb(&src->life))
+	if (get_recordb(src->life))
 		write_action(src, option);
 	pthread_mutex_unlock(src->lock_write);
 }

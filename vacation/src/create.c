@@ -6,8 +6,7 @@ t_agent	init_agent(size_t id, uint64_t max_ite,
 	t_agent	dst;
 
 	dst.id = id;
-	dst.life.state = true;
-	pthread_mutex_init(&dst.life.lock, NULL);
+	dst.life = NULL;
 	dst.turn_on.state = false;
 	pthread_mutex_init(&dst.turn_on.lock, NULL);
 	dst.record_time.last = 0;
@@ -29,17 +28,22 @@ t_agent	init_agent(size_t id, uint64_t max_ite,
 static void	create_agent_arr_loop(t_agent_arr *dst)
 {
 	size_t		i;
+	t_recordb	*life;
 
 	if (!dst || !dst->arr || dst->length == 0)
 		return ;
+	life = create_recordb(true);
 	i = 0;
 	while (i < dst->length)
 	{
 		dst->arr[i] = init_agent((size_t)i,
 			dst->arr[0].record_ite.max_ite,
 			dst->arr[0].record_time.max_wait, dst->lock_write);
+		dst->arr[i].life = life;
 		i += 1;
 	}
+	if (!life)
+		destroy_agent_arr(dst);
 }
 
 t_agent_arr	create_agent_arr(size_t length,

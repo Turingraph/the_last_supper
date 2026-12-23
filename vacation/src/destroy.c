@@ -14,10 +14,12 @@ t_agent_arr	destroy_agent_arr(t_agent_arr *dst)
 		pthread_mutex_destroy(dst->lock_write);
 	free(dst->lock_write);
 	dst->lock_write = NULL;
+	if (dst->arr[0].life != NULL)
+		pthread_mutex_destroy(&dst->arr[0].life->lock);
+	free(dst->arr[0].life);
 	i = 0;
 	while (i < dst->length)
 	{
-		pthread_mutex_destroy(&dst->arr[i].life.lock);
 		pthread_mutex_destroy(&dst->arr[i].record_ite.lock_ite);
 		pthread_mutex_destroy(&dst->arr[i].record_time.lock_start);
 		pthread_mutex_destroy(&dst->arr[i].record_time.lock_last);

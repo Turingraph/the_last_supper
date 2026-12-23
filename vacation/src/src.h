@@ -61,7 +61,7 @@ typedef struct t_recordb
 typedef struct t_agent
 {
 	size_t			id;
-	t_recordb		life;
+	t_recordb		*life;
 	t_recordb		turn_on;
 	t_recordt		record_time;
 	t_recordi		record_ite;

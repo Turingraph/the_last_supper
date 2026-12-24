@@ -1,24 +1,24 @@
 #include "philos.h"
 
-bool	schrodinger_ite_all(t_agent_arr *src)
-{
-	size_t	i;
-	size_t	j;
+// bool	schrodinger_ite_all(t_agent_arr *src)
+// {
+// 	size_t	i;
+// 	size_t	j;
 
-	if (src == NULL || src->arr == NULL || src->length == 0)
-		return (false);
-	i = 0;
-	j = 0;
-	while (i < src->length)
-	{
-		if (!schrodinger_ite(&(src->arr[i].record_ite)))
-			j += 1;
-		i += 1;
-	}
-	if (j == src->length)
-		return (false);
-	return (true);
-}
+// 	if (src == NULL || src->arr == NULL || src->length == 0)
+// 		return (false);
+// 	i = 0;
+// 	j = 0;
+// 	while (i < src->length)
+// 	{
+// 		if (!schrodinger_ite(&(src->arr[i].record_ite)))
+// 			j += 1;
+// 		i += 1;
+// 	}
+// 	if (j == src->length)
+// 		return (false);
+// 	return (true);
+// }
 
 static bool	memento_mori(t_agent_arr *src, size_t i,
 	t_count_agents *count_agents)

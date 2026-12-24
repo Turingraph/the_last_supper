@@ -1,4 +1,4 @@
-#include "philos.h"
+#include "monk.h"
 
 void	write_say_action(t_say_action src, bool newline)
 {
@@ -32,7 +32,7 @@ void	write_philo(t_agent *src, void *option)
 	write_say_action(*act, true);
 }
 
-void	write_philo_agent(t_agent *src, t_say_action act)
+void	write_monk_agent(t_agent *src, t_say_action act)
 {
 	if (src == NULL || src->lock_write == NULL)
 		return ;
@@ -42,7 +42,7 @@ void	write_philo_agent(t_agent *src, t_say_action act)
 		write_philo(src, &act);
 }
 
-void	write_philo_wait(t_agent *src, void *option)
+void	write_monk_wait(t_agent *src, void *option)
 {
 	uint64_t	*output;
 

@@ -8,22 +8,22 @@ SRC_main = $(wildcard *.c)
 SRC_src = $(wildcard src/*.c)
 SRC_happy_birthday = $(wildcard happy_birthday/*.c)
 SRC_jotaro = $(wildcard jotaro/*.c)
-SRC_philos = $(wildcard philos/*.c)
+SRC_monk = $(wildcard monk/*.c)
 SRC_skibidi = $(wildcard skibidi/*.c)
 
 OBJ_main = $(patsubst %.c, obj/%.o, $(SRC_main))
 OBJ_src = $(patsubst %.c, obj/%.o, $(SRC_src))
 OBJ_happy_birthday = $(patsubst %.c, obj/%.o, $(SRC_happy_birthday)) $(OBJ_src)
 OBJ_jotaro = $(patsubst %.c, obj/%.o, $(SRC_jotaro)) $(OBJ_src)
-OBJ_philos = $(patsubst %.c, obj/%.o, $(SRC_philos)) $(OBJ_src)
+OBJ_monk = $(patsubst %.c, obj/%.o, $(SRC_monk)) $(OBJ_src)
 OBJ_skibidi = $(patsubst %.c, obj/%.o, $(SRC_skibidi)) $(OBJ_src)
 
 LIB_happy_birthday = lib/happy_birthday.a
 LIB_jotaro = lib/jotaro.a
-LIB_philos = lib/philos.a
+LIB_monk = lib/monk.a
 LIB_skibidi = lib/skibidi.a
 
-OUT_main = $(patsubst %, out/%.out, happy_birthday jotaro skibidi philos)
+OUT_main = $(patsubst %, out/%.out, happy_birthday jotaro skibidi monk)
 
 NAME_makefile = -f make4sims.mk
 

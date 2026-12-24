@@ -5,20 +5,20 @@ CC = cc -Wall -Wextra -Werror -pthread
 .SECONDEXPANSION:
 
 SRC_src = $(wildcard src/*.c)
-SRC_philos = $(wildcard philos/*.c)
+SRC_monk = $(wildcard monk/*.c)
 
 OBJ_src = $(patsubst %.c, obj/%.o, $(SRC_src))
-OBJ_philos = $(patsubst %.c, obj/%.o, $(SRC_philos)) $(OBJ_src)
+OBJ_monk = $(patsubst %.c, obj/%.o, $(SRC_monk)) $(OBJ_src)
 
-LIB_philos = lib/philos.a
+LIB_monk = lib/monk.a
 NAME_makefile = -f Makefile
 NAME = philo
 
 all: $(NAME)
 
-$(NAME): obj/$(NAME)s.o
-	make $(NAME_makefile) $(LIB_$(NAME)s)
-	$(CC) -o $@ $^ -L. $(LIB_$(NAME)s)
+$(NAME): obj/monk.o
+	make $(NAME_makefile) $(LIB_monk)
+	$(CC) -o $@ $^ -L. $(LIB_monk)
 
 # ChatGPT recommended me this solution.
 # The takes away is reading the functions for files name section of Makefile manual first

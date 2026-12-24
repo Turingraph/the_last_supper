@@ -1,4 +1,4 @@
-#include "philos.h"
+#include "monk.h"
 
 t_count_agents	*create_count_agents(uint64_t max)
 {

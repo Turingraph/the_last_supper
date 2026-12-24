@@ -1,4 +1,4 @@
-#include "philos.h"
+#include "monk.h"
 
 // bool	schrodinger_ite_all(t_agent_arr *src)
 // {
@@ -28,11 +28,11 @@ static bool	memento_mori(t_agent_arr *src, size_t i,
 	kill_agents_arr(src);
 	if (schrodinger_count_agents(count_agents)
 		&& !schrodinger_time(&src->arr[i].record_time))
-		write_philo_agent(src->arr + i, SAY_DIE);
+		write_monk_agent(src->arr + i, SAY_DIE);
 	return (false);
 }
 
-void	*action_philo_monitor(void *args)
+void	*action_monk_monitor(void *args)
 {
 	t_agent_arr		*src;
 	size_t			i;
@@ -57,7 +57,7 @@ void	*action_philo_monitor(void *args)
 	return (NULL);
 }
 
-void	*action_philo_agent(void *input)
+void	*action_monk_agent(void *input)
 {
 	t_agent			*src;
 	t_3rd_chakra	*chakra;
@@ -72,10 +72,10 @@ void	*action_philo_agent(void *input)
 	count_agent_state = true;
 	while (get_recordb(src->life))
 	{
-		write_philo_agent(src, SAY_THINK);
+		write_monk_agent(src, SAY_THINK);
 		concentrate_chakra(src, chakra, src->id % 2 == 0, true);
 		set_recordt_last(&src->record_time);
-		write_philo_agent(src, SAY_EAT);
+		write_monk_agent(src, SAY_EAT);
 		ft_usleep(src->record_time.wait_in_lock);
 		set_recordi_ite(&src->record_ite);
 		if (count_agent_state && !schrodinger_ite(&src->record_ite))
@@ -84,7 +84,7 @@ void	*action_philo_agent(void *input)
 			count_agent_state = false;
 		}
 		concentrate_chakra(src, chakra, src->id % 2 == 0, false);
-		write_philo_agent(src, SAY_SLEEP);
+		write_monk_agent(src, SAY_SLEEP);
 		ft_usleep(src->record_time.wait_out_lock);
 	}
 	return (NULL);
@@ -99,8 +99,8 @@ void	*action_celibacy_agent(void *input)
 	src = (t_agent *)input;
 	while (!get_recordb(&src->turn_on) && get_recordb(src->life))
 		usleep(500);
-	write_philo_agent(src, SAY_THINK);
-	write_philo_agent(src, SAY_FORK_LEFT);
+	write_monk_agent(src, SAY_THINK);
+	write_monk_agent(src, SAY_FORK_LEFT);
 	while (get_recordb(src->life))
 		usleep(100);
 	return (NULL);

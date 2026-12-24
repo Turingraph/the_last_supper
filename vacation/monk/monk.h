@@ -1,5 +1,5 @@
-#ifndef PHILOS_H
-# define PHILOS_H
+#ifndef MONK_H
+# define MONK_H
 
 # include "../src/src.h"
 
@@ -29,8 +29,8 @@ typedef struct t_3rd_chakra
 
 // action.c
 
-void			*action_philo_monitor(void *args);
-void			*action_philo_agent(void *input);
+void			*action_monk_monitor(void *args);
+void			*action_monk_agent(void *input);
 void			*action_celibacy_agent(void *input);
 
 // chakra.c
@@ -52,7 +52,7 @@ t_agent_arr		create_agents_philo(size_t length, const char **str);
 
 // write.c
 
-void			write_philo_agent(t_agent *src, t_say_action act);
-void			write_philo_wait(t_agent *src, void *option);
+void			write_monk_agent(t_agent *src, t_say_action act);
+void			write_monk_wait(t_agent *src, void *option);
 
 #endif

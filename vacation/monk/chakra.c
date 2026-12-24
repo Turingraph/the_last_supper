@@ -1,4 +1,4 @@
-#include "philos.h"
+#include "monk.h"
 
 void	concentrate_chakra(t_agent *src, t_3rd_chakra *forks,
 	bool yinyang, bool breathin)
@@ -8,9 +8,9 @@ void	concentrate_chakra(t_agent *src, t_3rd_chakra *forks,
 	if (yinyang && breathin)
 	{
 		pthread_mutex_lock(forks->fork_left);
-		write_philo_agent(src, SAY_FORK_LEFT);
+		write_monk_agent(src, SAY_FORK_LEFT);
 		pthread_mutex_lock(forks->fork_right);
-		write_philo_agent(src, SAY_FORK_RIGHT);
+		write_monk_agent(src, SAY_FORK_RIGHT);
 	}
 	if (yinyang && !breathin)
 	{
@@ -20,9 +20,9 @@ void	concentrate_chakra(t_agent *src, t_3rd_chakra *forks,
 	if (!yinyang && breathin)
 	{
 		pthread_mutex_lock(forks->fork_right);
-		write_philo_agent(src, SAY_FORK_RIGHT);
+		write_monk_agent(src, SAY_FORK_RIGHT);
 		pthread_mutex_lock(forks->fork_left);
-		write_philo_agent(src, SAY_FORK_LEFT);
+		write_monk_agent(src, SAY_FORK_LEFT);
 	}
 	if (!yinyang && !breathin)
 	{

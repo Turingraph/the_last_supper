@@ -13,10 +13,18 @@ typedef enum t_say_action
 	SAY_THINK,
 }	t_say_action;
 
+typedef struct t_count_agents
+{
+	uint64_t		ite;
+	uint64_t		max;
+	pthread_mutex_t	lock;
+}	t_count_agents;
+
 typedef struct t_3rd_chakra
 {
 	pthread_mutex_t	*fork_left;
 	pthread_mutex_t	*fork_right;
+	t_count_agents	*count_agents;
 }	t_3rd_chakra;
 
 // action.c
@@ -29,10 +37,17 @@ void			*action_celibacy_agent(void *input);
 
 void			concentrate_chakra(t_agent *src, t_3rd_chakra *forks,
 					bool yinyang, bool breathin);
+bool			add_32nd_chakra(t_agent_arr *dst);
+
+// count_agent.c
+
+bool			add_count_agent(t_agent_arr *dst);
+bool			schrodinger_count_agents(t_count_agents *src);
+void			set_count_agents(t_count_agents *src);
 
 // create.c
 
-void			destroy_32_chakra(t_agent_arr *dst);
+bool			destroy_32_chakra(t_agent_arr *dst);
 t_agent_arr		create_agents_philo(size_t length, const char **str);
 
 // write.c

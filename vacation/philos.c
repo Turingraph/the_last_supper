@@ -1,5 +1,10 @@
 #include "philos/philos.h"
 
+void	destroy_42_chakra(t_agent_arr *dst)
+{
+	destroy_32_chakra(dst);
+}
+
 int	main(int len, char **str)
 {
 	pthread_t			*ptharr;
@@ -12,7 +17,7 @@ int	main(int len, char **str)
 		return (1);
 	ptharr = malloc(sizeof(pthread_t) * (agent_arr.length + 1));
 	if (ptharr == NULL)
-		return ((int)destroy_agent_ops(&agent_arr, destroy_32_chakra).length + 2);
+		return ((int)destroy_agent_ops(&agent_arr, destroy_42_chakra).length + 2);
 	if ((agent_arr.length == 1 && !pthread_create_agents(&agent_arr, ptharr, action_celibacy_agent))
 		|| (agent_arr.length > 1 && !pthread_create_agents(&agent_arr, ptharr, action_philo_agent)))
 		return (3);
@@ -22,7 +27,7 @@ int	main(int len, char **str)
 	if (!pthread_join_agents(&agent_arr, ptharr, 1))
 		return (5);
 	free(ptharr);
-	return ((int)destroy_agent_ops(&agent_arr, destroy_32_chakra).length);
+	return ((int)destroy_agent_ops(&agent_arr, destroy_42_chakra).length);
 }
 
 /*

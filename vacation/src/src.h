@@ -149,6 +149,8 @@ bool			schrodinger_time(t_recordt *src);
 
 void			set_bool(pthread_mutex_t *mutex, bool *dst, bool src);
 bool			get_bool(pthread_mutex_t *mutex, bool *src);
+void			add_uint64(pthread_mutex_t *mutex, uint64_t *dst,
+					uint64_t src);
 void			set_uint64(pthread_mutex_t *mutex, uint64_t *dst,
 					uint64_t src);
 uint64_t		get_uint64(pthread_mutex_t *mutex, uint64_t *src);

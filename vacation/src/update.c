@@ -21,6 +21,15 @@ bool	get_bool(pthread_mutex_t *mutex, bool *src)
 	return (dst);
 }
 
+void	add_uint64(pthread_mutex_t *mutex, uint64_t *dst, uint64_t src)
+{
+	if (mutex == NULL || dst == NULL)
+		return ;
+	pthread_mutex_lock(mutex);
+	*dst += src;
+	pthread_mutex_unlock(mutex);
+}
+
 void	set_uint64(pthread_mutex_t *mutex, uint64_t *dst, uint64_t src)
 {
 	if (mutex == NULL || dst == NULL)

@@ -30,6 +30,15 @@ void	set_uint64(pthread_mutex_t *mutex, uint64_t *dst, uint64_t src)
 	pthread_mutex_unlock(mutex);
 }
 
+void	ite_uint64(pthread_mutex_t *mutex, uint64_t *dst)
+{
+	if (mutex == NULL || dst == NULL)
+		return ;
+	pthread_mutex_lock(mutex);
+	*dst += 1;
+	pthread_mutex_unlock(mutex);
+}
+
 uint64_t	get_uint64(pthread_mutex_t *mutex, uint64_t *src)
 {
 	uint64_t	dst;

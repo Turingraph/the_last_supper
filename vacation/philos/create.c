@@ -1,80 +1,32 @@
 #include "philos.h"
 
-void	destroy_32_chakra(t_agent_arr *dst)
+bool	destroy_32_chakra(t_agent_arr *dst)
 {
 	pthread_mutex_t	*forks;
-	size_t			i;
+	int				i;
 
 	if (dst == NULL || dst->arr == NULL
 		|| dst->length == 0 || dst->arr[0].options == NULL)
-		return ;
-	if (((t_3rd_chakra *)dst->arr[0].options)->fork_left != NULL)
+		return (false);
+	forks = ((t_3rd_chakra *)dst->arr[0].options)->fork_left;
+	if (forks != NULL)
 	{
-		forks = ((t_3rd_chakra *)dst->arr[0].options)->fork_left;
-		i = 0;
-		while (i < dst->length)
-		{
+		i = -1;
+		while (++i < (int)dst->length)
 			pthread_mutex_destroy(forks + i);
-			i += 1;
-		}
 		free(forks);
 	}
-	i = 0;
-	while (i < dst->length && dst->arr[i].options != NULL)
+	if (!((t_3rd_chakra *)dst->arr[0].options)->count_agents)
+		pthread_mutex_destroy(
+			&((t_3rd_chakra *)dst->arr[0].options)->count_agents->lock);
+	free(((t_3rd_chakra *)dst->arr[0].options)->count_agents);
+	i = -1;
+	while (++i < (int)dst->length)
 	{
 		free(dst->arr[i].options);
 		dst->arr[i].options = NULL;
-		i += 1;
 	}
-}
-
-bool	add_3rd_chakra(t_agent *dst,
-	pthread_mutex_t *fork_left, pthread_mutex_t *fork_right)
-{
-	t_3rd_chakra	*chakra;
-
-	if (dst == NULL || fork_left == NULL)
-		return (false);
-	chakra = malloc(sizeof(t_3rd_chakra));
-	if (chakra == NULL)
-		return (false);
-	chakra->fork_left = fork_left;
-	chakra->fork_right = fork_right;
-	dst->options = (void *)chakra;
-	return (true);
-}
-
-bool	add_32nd_chakra(t_agent_arr *dst)
-{
-	size_t			i;
-	pthread_mutex_t	*forks;
-	pthread_mutex_t	*fork_right;
-
-	if (dst == NULL || dst->arr == NULL || dst->length == 0)
-		return (false);
-	forks = malloc(sizeof(pthread_mutex_t) * dst->length);
-	if (forks == NULL)
-		return (false);
-	i = 0;
-	while (i < dst->length)
-	{
-		pthread_mutex_init(forks + i, NULL);
-		i += 1;
-	}
-	i = 0;
-	while (i < dst->length)
-	{
-		fork_right = NULL;
-		if (dst->length > 1)
-			fork_right = forks + (i + 1) % dst->length;
-		if (!add_3rd_chakra(dst->arr + i, forks + i, fork_right))
-		{
-			destroy_32_chakra(dst);
-			return (false);
-		}
-		i += 1;
-	}
-	return (true);
+	return (false);
 }
 
 void	edit_philo(t_agent *dst, t_intarr *src)
@@ -90,32 +42,34 @@ void	edit_philo(t_agent *dst, t_intarr *src)
 		dst->record_ite.max_ite = (uint64_t)src->arr[4];
 }
 
+static t_agent_arr	cleanup_create_agents_philo(
+	t_agent_arr *dst, t_intarr *input, bool destroyaddon)
+{
+	destroy_intarr(input);
+	if (destroyaddon)
+		destroy_32_chakra(dst);
+	return (destroy_agent_arr(dst));
+}
+
 t_agent_arr	create_agents_philo(size_t length, const char **str)
 {
 	t_intarr	input;
 	t_agent_arr	dst;
-	size_t		i;
+	int			i;
 
 	input = create_intarr(length, str, true);
 	if (input.arr == NULL || input.length < 4)
-	{
-		destroy_intarr(&input);
-		return (destroy_agent_arr(NULL));
-	}
+		return (cleanup_create_agents_philo(NULL, &input, false));
 	dst = create_agents(length, str, NULL);
 	if (dst.arr == NULL || dst.length == 0)
-	{
-		destroy_intarr(&input);
-		return (destroy_agent_arr(NULL));
-	}
-	i = 0;
-	while (i < dst.length)
-	{
+		return (cleanup_create_agents_philo(NULL, &input, false));
+	i = -1;
+	while (++i < (int)dst.length)
 		edit_philo(&dst.arr[i], &input);
-		i += 1;
-	}
 	destroy_intarr(&input);
 	if (add_32nd_chakra(&dst) == false)
 		return (destroy_agent_arr(&dst));
+	if (!add_count_agent(&dst))
+		return (cleanup_create_agents_philo(&dst, NULL, true));
 	return (dst);
 }

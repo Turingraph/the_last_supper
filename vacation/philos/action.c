@@ -20,12 +20,14 @@ bool	schrodinger_ite_all(t_agent_arr *src)
 	return (true);
 }
 
-static bool	memento_mori(t_agent_arr *src, size_t i)
+static bool	memento_mori(t_agent_arr *src, size_t i,
+	t_count_agents *count_agents)
 {
 	if (!src || !src->arr || src->length <= i)
 		return (false);
 	kill_agents_arr(src);
-	if (schrodinger_ite_all(src) && !schrodinger_time(&src->arr[i].record_time))
+	if (schrodinger_count_agents(count_agents)
+		&& !schrodinger_time(&src->arr[i].record_time))
 		write_philo_agent(src->arr + i, SAY_DIE);
 	return (false);
 }
@@ -35,7 +37,7 @@ void	*action_philo_monitor(void *args)
 	t_agent_arr		*src;
 	size_t			i;
 	bool			continue_loop;
-	t_3rd_chakra	*chakra;
+	t_count_agents	*count_agents;
 
 	if (args == NULL)
 		return (NULL);
@@ -43,12 +45,12 @@ void	*action_philo_monitor(void *args)
 	turn_on_agent_arr(src);
 	continue_loop = true;
 	i = 0;
+	count_agents = ((t_3rd_chakra *)src->arr[0].options)->count_agents;
 	while (continue_loop)
 	{
-		chakra = (t_3rd_chakra *)src->arr[i].options;
 		if (!schrodinger_time(&(src->arr[i].record_time))
-				|| !schrodinger_ite_all(src))
-			continue_loop = memento_mori(src, i);
+			|| !schrodinger_count_agents(count_agents))
+			continue_loop = memento_mori(src, i, count_agents);
 		if (src->length > 1)
 			i = (i + 1) % src->length;
 	}
@@ -59,6 +61,7 @@ void	*action_philo_agent(void *input)
 {
 	t_agent			*src;
 	t_3rd_chakra	*chakra;
+	bool			count_agent_state;
 
 	if (input == NULL)
 		return (NULL);
@@ -66,6 +69,7 @@ void	*action_philo_agent(void *input)
 	while (!get_recordb(&src->turn_on) && get_recordb(src->life))
 		usleep(500);
 	chakra = (t_3rd_chakra *)src->options;
+	count_agent_state = true;
 	while (get_recordb(src->life))
 	{
 		write_philo_agent(src, SAY_THINK);
@@ -74,6 +78,11 @@ void	*action_philo_agent(void *input)
 		write_philo_agent(src, SAY_EAT);
 		ft_usleep(src->record_time.wait_in_lock);
 		set_recordi_ite(&src->record_ite);
+		if (count_agent_state && !schrodinger_ite(&src->record_ite))
+		{
+			set_count_agents(chakra->count_agents);
+			count_agent_state = false;
+		}
 		concentrate_chakra(src, chakra, src->id % 2 == 0, false);
 		write_philo_agent(src, SAY_SLEEP);
 		ft_usleep(src->record_time.wait_out_lock);

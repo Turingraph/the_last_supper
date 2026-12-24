@@ -11,7 +11,7 @@ void	set_recordi_ite(t_recordi *src)
 {
 	if (src == NULL)
 		return ;
-	set_uint64(&src->lock_ite, &src->ite, src->ite + 1);
+	add_uint64(&src->lock_ite, &src->ite, 1);
 }
 
 bool	schrodinger_ite(t_recordi *src)
@@ -19,7 +19,7 @@ bool	schrodinger_ite(t_recordi *src)
 	if (src == NULL)
 		return (false);
 	if (src->is_finite_ite == true
-			&& get_recordi_ite(src) >= src->max_ite)
+		&& get_recordi_ite(src) >= src->max_ite)
 		return (false);
 	return (true);
 }

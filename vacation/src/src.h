@@ -50,13 +50,11 @@ wait_out_lock = time_to_sleep
 typedef struct t_recordt
 {
 	uint64_t		delay_first;
-	uint64_t		start;
-	uint64_t		last;
+	t_record_uint	start;
+	t_record_uint	last;
 	uint64_t		wait_in_lock;
 	uint64_t		wait_out_lock;
 	uint64_t		max_wait;
-	pthread_mutex_t	lock_start;
-	pthread_mutex_t	lock_last;
 }	t_recordt;
 
 typedef struct t_recordb

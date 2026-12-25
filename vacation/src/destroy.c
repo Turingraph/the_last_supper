@@ -21,8 +21,8 @@ t_agent_arr	destroy_agent_arr(t_agent_arr *dst)
 	while (i < dst->length)
 	{
 		pthread_mutex_destroy(&dst->arr[i].record_ite.lock_ite);
-		pthread_mutex_destroy(&dst->arr[i].record_time.lock_start);
-		pthread_mutex_destroy(&dst->arr[i].record_time.lock_last);
+		pthread_mutex_destroy(&dst->arr[i].record_time.start.lock);
+		pthread_mutex_destroy(&dst->arr[i].record_time.last.lock);
 		i += 1;
 	}
 	free(dst->arr);

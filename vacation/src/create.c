@@ -10,13 +10,13 @@ t_agent	init_agent(size_t id, uint64_t max_ite,
 	dst.turn_on.state = false;
 	pthread_mutex_init(&dst.turn_on.lock, NULL);
 	dst.record_time.delay_first = 0;
-	dst.record_time.last = 0;
-	dst.record_time.start = 0;
 	dst.record_time.wait_in_lock = 0;
 	dst.record_time.wait_out_lock = 0;
 	dst.record_time.max_wait = max_wait;
-	pthread_mutex_init(&dst.record_time.lock_start, NULL);
-	pthread_mutex_init(&dst.record_time.lock_last, NULL);
+	dst.record_time.start.state = 0;
+	pthread_mutex_init(&dst.record_time.start.lock, NULL);
+	dst.record_time.last.state = 0;
+	pthread_mutex_init(&dst.record_time.last.lock, NULL);
 	dst.record_ite.is_finite_ite = true;
 	dst.record_ite.ite = 0;
 	dst.record_ite.max_ite = max_ite;

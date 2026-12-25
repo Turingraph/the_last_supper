@@ -4,21 +4,21 @@ uint64_t	get_recordt_start(t_recordt *src)
 {
 	if (src == NULL)
 		return (0);
-	return (get_uint64(&src->lock_start, &src->start));
+	return (get_uint64(&src->start.lock, &src->start.state));
 }
 
 uint64_t	get_recordt_last(t_recordt *src)
 {
 	if (src == NULL)
 		return (0);
-	return (get_uint64(&src->lock_last, &src->last));
+	return (get_uint64(&src->last.lock, &src->last.state));
 }
 
 void	set_recordt_start(t_recordt *src)
 {
 	if (src == NULL)
 		return ;
-	set_uint64(&src->lock_start, &src->start, get_time());
+	set_uint64(&src->start.lock, &src->start.state, get_time());
 }
 
 /**
@@ -30,7 +30,7 @@ void	set_recordt_last(t_recordt *src)
 {
 	if (src == NULL)
 		return ;
-	set_uint64(&src->lock_last, &src->last,
+	set_uint64(&src->last.lock, &src->last.state,
 		get_time() - get_recordt_start(src));
 }
 

@@ -29,7 +29,7 @@ bool	destroy_32_chakra(t_agent_arr *dst)
 	return (false);
 }
 
-void	edit_philo(t_agent *dst, t_intarr *src)
+void	edit_monk(t_agent *dst, t_intarr *src)
 {
 	if (dst == NULL || src == NULL || src->arr == NULL || src->length < 4)
 		return ;
@@ -42,7 +42,7 @@ void	edit_philo(t_agent *dst, t_intarr *src)
 		dst->record_ite.max_ite = (uint64_t)src->arr[4];
 }
 
-static t_agent_arr	cleanup_create_agents_philo(
+static t_agent_arr	cleanup_create_agents_monk(
 	t_agent_arr *dst, t_intarr *input, bool destroyaddon)
 {
 	destroy_intarr(input);
@@ -51,7 +51,43 @@ static t_agent_arr	cleanup_create_agents_philo(
 	return (destroy_agent_arr(dst));
 }
 
-t_agent_arr	create_agents_philo(size_t length, const char **str)
+/*
+long long	ft_start_delay(t_philo *philo)
+{
+	t_table		*table;
+	long long	s_t_e_philos;
+	long long	order;
+	long long	step;
+	long long	delay;
+
+	table = philo->table;
+	if (table->philo_count == 1)
+		return (0);
+	if (table->philo_count % 2 == 0)
+		return ((philo->id % 2 == 0) * table->eat_us);
+	s_t_e_philos = table->philo_count / 2;
+	order = ((philo->id - 1) * s_t_e_philos) % (table->philo_count);
+	step = (table->eat_us + s_t_e_philos - 1) / s_t_e_philos;
+	delay = order * step;
+	return (delay);
+}
+*/
+
+uint64_t	add_delay_lama(t_agent *dst, size_t length)
+{
+	uint64_t	order;
+	uint64_t	step;
+
+	if (!dst || length == 0 || length == 1)
+		return (0);
+	if (length % 2 == 0)
+		return ((dst->id % 2 == 0) * dst->record_time.wait_in_lock);
+	order = (uint64_t)(dst->id * length / 2) % length;
+	step = (dst->record_time.wait_in_lock + length / 2 - 1) / (length / 2);
+	return (order * step);
+}
+
+t_agent_arr	create_agents_monk(size_t length, const char **str)
 {
 	t_intarr	input;
 	t_agent_arr	dst;
@@ -59,17 +95,21 @@ t_agent_arr	create_agents_philo(size_t length, const char **str)
 
 	input = create_intarr(length, str, true);
 	if (input.arr == NULL || input.length < 4)
-		return (cleanup_create_agents_philo(NULL, &input, false));
+		return (cleanup_create_agents_monk(NULL, &input, false));
 	dst = create_agents(length, str, NULL);
 	if (dst.arr == NULL || dst.length == 0)
-		return (cleanup_create_agents_philo(NULL, &input, false));
+		return (cleanup_create_agents_monk(NULL, &input, false));
 	i = -1;
 	while (++i < (int)dst.length)
-		edit_philo(&dst.arr[i], &input);
+		edit_monk(&dst.arr[i], &input);
 	destroy_intarr(&input);
 	if (add_32nd_chakra(&dst) == false)
 		return (destroy_agent_arr(&dst));
 	if (!add_count_agent(&dst))
-		return (cleanup_create_agents_philo(&dst, NULL, true));
+		return (cleanup_create_agents_monk(&dst, NULL, true));
+	i = -1;
+	while (++i < (int)dst.length)
+		dst.arr[i].record_time.delay_first = add_delay_lama(
+				dst.arr + i, dst.length);
 	return (dst);
 }

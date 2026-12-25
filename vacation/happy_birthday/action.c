@@ -42,6 +42,7 @@ void	*action_hbd_agent(void *args)
 	if (args == NULL)
 		return (NULL);
 	src = (t_agent *)args;
+	ft_usleep(src->record_time.delay_first);
 	while (get_recordb(src->life) && schrodinger_ite(&(src->record_ite)))
 	{
 		write_agent(src, NULL, write_hbd_agent);

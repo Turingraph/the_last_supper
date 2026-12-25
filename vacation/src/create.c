@@ -9,6 +9,7 @@ t_agent	init_agent(size_t id, uint64_t max_ite,
 	dst.life = NULL;
 	dst.turn_on.state = false;
 	pthread_mutex_init(&dst.turn_on.lock, NULL);
+	dst.record_time.delay_first = 0;
 	dst.record_time.last = 0;
 	dst.record_time.start = 0;
 	dst.record_time.wait_in_lock = 0;

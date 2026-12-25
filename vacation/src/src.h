@@ -35,6 +35,12 @@ typedef struct t_recordi
 	pthread_mutex_t	lock_ite;
 }	t_recordi;
 
+typedef struct t_record_uint
+{
+	uint64_t		state;
+	pthread_mutex_t	lock;
+}	t_record_uint;
+
 /*
 max_wait = time_to_die
 wait_in_lock = time_to_eat
@@ -43,6 +49,7 @@ wait_out_lock = time_to_sleep
 
 typedef struct t_recordt
 {
+	uint64_t		delay_first;
 	uint64_t		start;
 	uint64_t		last;
 	uint64_t		wait_in_lock;

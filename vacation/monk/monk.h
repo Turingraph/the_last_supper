@@ -48,7 +48,7 @@ void			set_count_agents(t_count_agents *src);
 // create.c
 
 bool			destroy_32_chakra(t_agent_arr *dst);
-t_agent_arr		create_agents_philo(size_t length, const char **str);
+t_agent_arr		create_agents_monk(size_t length, const char **str);
 
 // write.c
 

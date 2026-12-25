@@ -28,6 +28,8 @@ void	ft_usleep(uint64_t sleep_time)
 {
 	uint64_t	start;
 
+	if (sleep_time == 0)
+		return ;
 	start = get_time();
 	while ((get_time() - start) < sleep_time)
 		usleep(10);

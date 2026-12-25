@@ -12,7 +12,7 @@ int	main(int len, char **str)
 
 	if (len < 2)
 		return (1);
-	agent_arr = create_agents_philo(len - 1, (const char **)(str + 1));
+	agent_arr = create_agents_monk(len - 1, (const char **)(str + 1));
 	if (agent_arr.length == 0 || agent_arr.arr == NULL)
 		return (1);
 	ptharr = malloc(sizeof(pthread_t) * (agent_arr.length + 1));
@@ -29,6 +29,17 @@ int	main(int len, char **str)
 	free(ptharr);
 	return ((int)destroy_agent_ops(&agent_arr, destroy_42_chakra).length);
 }
+
+/*
+Note
+
+odd die		: 00 / 20
+odd live	: 00 / 30
+even die	: 05 / 30
+even live	: 10 / 40
+
+
+*/
 
 /*
  * initialize the sim structure to zero

@@ -27,7 +27,7 @@ static bool	memento_mori(t_agent_arr *src, size_t i,
 		return (false);
 	kill_agents_arr(src);
 	if (schrodinger_count_agents(count_agents)
-		&& !schrodinger_time(&src->arr[i].record_time))
+		&& !schrodinger_time(&src->arr[i].record_time, true))
 		write_monk_agent(src->arr + i, SAY_DIE);
 	return (false);
 }
@@ -48,7 +48,7 @@ void	*action_monk_monitor(void *args)
 	count_agents = ((t_3rd_chakra *)src->arr[0].options)->count_agents;
 	while (continue_loop)
 	{
-		if (!schrodinger_time(&(src->arr[i].record_time))
+		if (!schrodinger_time(&src->arr[i].record_time, true)
 			|| !schrodinger_count_agents(count_agents))
 			continue_loop = memento_mori(src, i, count_agents);
 		i = (i + 1) % src->length;
@@ -80,8 +80,8 @@ void	*action_monk_agent(void *input)
 			first = false;
 		}
 		concentrate_chakra(src, chakra, src->id % 2 == 0, true);
-		if (schrodinger_time(&src->record_time))
-			set_recordt_last(&src->record_time);
+		if (schrodinger_time(&src->record_time, false))
+			set_recordt_last(&src->record_time, false);
 		write_monk_agent(src, SAY_EAT);
 		ft_usleep(src->record_time.wait_in_lock);
 		set_recordi_ite(&src->record_ite);

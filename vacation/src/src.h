@@ -50,6 +50,7 @@ wait_out_lock = time_to_sleep
 typedef struct t_recordt
 {
 	uint64_t		delay_first;
+	t_record_uint	start_monitor;
 	t_record_uint	start;
 	t_record_uint	last;
 	uint64_t		wait_in_lock;
@@ -144,11 +145,10 @@ void			set_recordb(t_recordb *src, bool state);
 
 // update_time.c
 
-uint64_t		get_recordt_start(t_recordt *src);
+uint64_t		get_recordt_start(t_recordt *src, bool monitor);
 uint64_t		get_recordt_last(t_recordt *src);
-void			set_recordt_start(t_recordt *src);
-void			set_recordt_last(t_recordt *src);
-bool			schrodinger_time(t_recordt *src);
+void			set_recordt_last(t_recordt *src, bool monitor);
+bool			schrodinger_time(t_recordt *src, bool monitor);
 
 // update.c
 
@@ -170,7 +170,5 @@ size_t			ft_putnbr_fd(int n, int fd, const char *base, size_t digits);
 void			write_agent(t_agent *src, void *option,
 					void (*write_action)(t_agent *src, void *option));
 void			write_default_die(t_agent *src, void *option);
-void			write_debug_time(t_agent *src);
-
 
 #endif

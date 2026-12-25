@@ -22,12 +22,12 @@ void	where_is_skibidi(t_agent *src, void *option)
 	write(1, ".\t", 2);
 	ft_putnbr_fd(get_recordi_ite(&src->record_ite), 1, "0123456789", 1);
 	write(1, "th\t", 3);
-	ft_putnbr_fd(get_time() - get_recordt_start(&src->record_time), 1, "0123456789", 1);
+	ft_putnbr_fd(get_time() - get_recordt_start(&src->record_time, false), 1, "0123456789", 1);
 	write(1, "\t- ", 3);
 	ft_putnbr_fd(get_recordt_last(&src->record_time), 1, "0123456789", 1);
 	write(1, "\t= ", 3);
 	ft_putnbr_fd(
-		get_time() - get_recordt_last(&src->record_time) - get_recordt_start(&src->record_time),
+		get_time() - get_recordt_last(&src->record_time) - get_recordt_start(&src->record_time, false),
 		1, "0123456789", 1);
 	write(1, "\t< ", 3);
 	ft_putnbr_fd(src->record_time.max_wait, 1, "0123456789", 1);

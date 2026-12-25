@@ -16,7 +16,7 @@ void	*action_ora_monitor(void *args)
 	{
 		if (!schrodinger_ite(&(src->arr[i].record_ite))
 			|| (get_recordb(&src->arr[i].turn_on)
-				&& !schrodinger_time(&(src->arr[i].record_time))))
+				&& !schrodinger_time(&src->arr[i].record_time, true)))
 		{
 			continue_loop = false;
 			write_agent(src->arr + i, NULL, write_default_die);
@@ -38,7 +38,7 @@ void	write_ora_agent(t_agent *src, void *option)
 	write(1, ".\t", 2);
 	ft_putnbr_fd(get_recordi_ite(&src->record_ite), 1, "0123456789", 1);
 	write(1, "th\t", 3);
-	ft_putnbr_fd(get_time() - get_recordt_start(&src->record_time), 1, "0123456789", 1);
+	ft_putnbr_fd(get_time() - get_recordt_start(&src->record_time, false), 1, "0123456789", 1);
 	write(1, "\t= ", 3);
 	ft_putnbr_fd(get_recordt_last(&src->record_time), 1, "0123456789", 1);
 	write(1, "\t+ ", 3);
@@ -61,7 +61,7 @@ void	*action_ora_agent(void *args)
 	ft_usleep(src->record_time.delay_first);
 	write_wait = 0;
 	while (get_recordb(src->life)
-		&& schrodinger_time(&src->record_time)
+		&& schrodinger_time(&src->record_time, false)
 		&& schrodinger_ite(&(src->record_ite)))
 	{
 		wait_ite = (int)get_recordi_ite(&src->record_ite);
@@ -69,7 +69,7 @@ void	*action_ora_agent(void *args)
 			write_wait = wait_ite - 1;
 		write_wait *= 100;
 		write_agent(src, &write_wait, write_ora_agent);
-		set_recordt_last(&src->record_time);
+		set_recordt_last(&src->record_time, false);
 		ft_usleep(100 * wait_ite);
 		set_recordi_ite(&src->record_ite);
 	}

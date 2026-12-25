@@ -20,15 +20,19 @@ void	write_say_action(t_say_action src, bool newline)
 void	write_philo(t_agent *src, void *option)
 {
 	t_say_action	*act;
+	bool			monitor;
 
-	if (src == NULL)
+	if (src == NULL || option == NULL)
 		return ;
-	ft_putnbr_fd(get_time() - get_recordt_start(&src->record_time),
+	act = (t_say_action *)option;
+	monitor = false;
+	if (act == SAY_DIE)
+		monitor = true;
+	ft_putnbr_fd(get_time() - get_recordt_start(&src->record_time, monitor),
 		1, "0123456789", 1);
 	write(1, "\t", 1);
 	ft_putnbr_fd(src->id, 1, "0123456789", 1);
 	write(1, "\t", 1);
-	act = (t_say_action *)option;
 	write_say_action(*act, true);
 }
 
@@ -42,6 +46,7 @@ void	write_monk_agent(t_agent *src, t_say_action act)
 		write_philo(src, &act);
 }
 
+/*
 void	write_monk_wait(t_agent *src, void *option)
 {
 	uint64_t	*output;
@@ -56,3 +61,4 @@ void	write_monk_wait(t_agent *src, void *option)
 	ft_putnbr_fd(*output, 1, "0123456789", 1);
 	write(1, "\n", 1);
 }
+*/

@@ -56,6 +56,76 @@ void	*action_monk_monitor(void *args)
 	return (NULL);
 }
 
+/*
+Formula
+*	P = E + S + T
+Meaning
+*	P = max_wait
+*	E = wait in
+*	S = wait out
+
+Formula
+*	P = N E / (N / 2)
+Meaning
+*	P = max_wait
+*	E = wait in
+*	N = Number of all agents
+*	(N / 2) = number of all agents that have the available forks
+*	N / (N / 2) = the discrete turns it takes
+		such that all agents get the available food.
+
+Implies that
+*	N E / (N / 2) = E + S + T
+*	T = N E / (N / 2) - E - S
+
+Counter Example
+*	P = 610
+*	N = 5
+*	E = 200
+*	S = 200
+
+Calculate Counter Example
+*	T = N E / (N / 2) - E - S
+*	T = 1000 / 2 - 200 - 200
+*	T = 500 - 200 - 200
+*/
+
+/*
+uint64_t	get_thinking_time(uint64_t length, uint64_t wait_in,
+	uint64_t wait_out)
+{
+	uint64_t	turns;
+
+	turns = length / (length / 2);
+	return (wait_in * turns - wait_in - wait_out);
+}
+*/
+
+uint64_t get_thinking_time(uint64_t length,
+    uint64_t wait_in, uint64_t wait_out)
+{
+    uint64_t capacity;
+    uint64_t rounds;
+    uint64_t cycle;
+
+    capacity = length / 2;
+    if (capacity == 0)
+        return (0);
+
+    rounds = length / capacity;
+    if (length % capacity != 0)
+        rounds++;
+
+    if (wait_in > UINT64_MAX / rounds)
+        return (UINT64_MAX);
+
+    cycle = wait_in * rounds;
+    if (cycle <= wait_in || cycle - wait_in <= wait_out)
+        return (0);
+
+    return (cycle - wait_in - wait_out);
+}
+
 void	*action_monk_agent(void *input)
 {
 	t_agent			*src;
@@ -79,6 +149,11 @@ void	*action_monk_agent(void *input)
 			ft_usleep(src->record_time.delay_first);
 			first = false;
 		}
+		else
+			ft_usleep(get_thinking_time(
+					chakra->count_agents->max,
+					src->record_time.wait_in_lock,
+					src->record_time.wait_out_lock));
 		concentrate_chakra(src, chakra, src->id % 2 == 0, true);
 		if (schrodinger_time(&src->record_time, false))
 			set_recordt_last(&src->record_time, false);

@@ -63,3 +63,8 @@ even live	: 10 / 40
 valgrind --leak-check=full --show-leak-kinds=all ./out/philo.out 3 800 200 200
 
 */
+
+/*
+odd  live:  5 610 200 200 10
+even die : 31 599 200 200 10
+*/

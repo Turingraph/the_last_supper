@@ -38,15 +38,15 @@ void	write_philo(t_agent *src, void *option)
 
 void	write_monk_agent(t_agent *src, t_say_action act)
 {
-	if (src == NULL || src->lock_write == NULL)
+	if (src == NULL || src->record_write == NULL)
 		return ;
 	if (act != SAY_DIE)
 		write_agent(src, &act, write_philo);
 	else
 	{
-		pthread_mutex_lock(src->lock_write);
+		pthread_mutex_lock(&src->record_write->lock);
 		write_philo(src, &act);
-		pthread_mutex_unlock(src->lock_write);
+		pthread_mutex_unlock(&src->record_write->lock);
 	}
 }
 

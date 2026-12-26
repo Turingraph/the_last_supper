@@ -158,12 +158,12 @@ void	*action_monk_agent(void *input)
 	if (input == NULL)
 		return (NULL);
 	src = (t_agent *)input;
-	while (!get_recordb(&src->turn_on) && get_recordb(src->life))
+	while (!get_recordb(&src->turn_on) && get_recordb(&src->record_life))
 		usleep(500);
 	chakra = (t_3rd_chakra *)src->options;
 	count_agent_state = true;
 	first = true;
-	while (get_recordb(src->life))
+	while (get_recordb(&src->record_life))
 	{
 		write_monk_agent(src, SAY_THINK);
 		if (first)
@@ -198,11 +198,11 @@ void	*action_celibacy_agent(void *input)
 	if (input == NULL)
 		return (NULL);
 	src = (t_agent *)input;
-	while (!get_recordb(&src->turn_on) && get_recordb(src->life))
+	while (!get_recordb(&src->turn_on) && get_recordb(&src->record_life))
 		usleep(500);
 	write_monk_agent(src, SAY_THINK);
 	write_monk_agent(src, SAY_FORK_LEFT);
-	while (get_recordb(src->life))
+	while (get_recordb(&src->record_life))
 		usleep(100);
 	return (NULL);
 }

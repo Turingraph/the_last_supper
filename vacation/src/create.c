@@ -1,12 +1,13 @@
 #include "src.h"
 
 t_agent	init_agent(size_t id, uint64_t max_ite,
-	uint64_t max_wait, pthread_mutex_t *lock_write)
+	uint64_t max_wait)
 {
 	t_agent	dst;
 
 	dst.id = id;
-	dst.life = NULL;
+	dst.record_life.state = true;
+	pthread_mutex_init(&dst.record_life.lock, NULL);
 	dst.turn_on.state = false;
 	pthread_mutex_init(&dst.turn_on.lock, NULL);
 	dst.record_time.delay_first = 0;
@@ -23,7 +24,7 @@ t_agent	init_agent(size_t id, uint64_t max_ite,
 	dst.record_ite.ite = 0;
 	dst.record_ite.max_ite = max_ite;
 	pthread_mutex_init(&dst.record_ite.lock_ite, NULL);
-	dst.lock_write = lock_write;
+	dst.record_write = NULL;
 	dst.options = NULL;
 	return (dst);
 }
@@ -31,23 +32,26 @@ t_agent	init_agent(size_t id, uint64_t max_ite,
 static void	create_agent_arr_loop(t_agent_arr *dst)
 {
 	size_t		i;
-	t_recordb	*life;
+	t_recordb	*record_write;
 
 	if (!dst || !dst->arr || dst->length == 0)
 		return ;
-	life = create_recordb(true);
+	record_write = create_recordb(true);
+	if (!record_write)
+	{
+		destroy_agent_arr(dst);
+		return ;
+	}
+	dst->arr[0].record_write = record_write;
 	i = 1;
-	dst->arr[0].life = life;
 	while (i < dst->length)
 	{
 		dst->arr[i] = init_agent((size_t)i,
-			dst->arr[0].record_ite.max_ite,
-			dst->arr[0].record_time.max_wait, dst->lock_write);
-		dst->arr[i].life = life;
+				dst->arr[0].record_ite.max_ite,
+				dst->arr[0].record_time.max_wait);
+		dst->arr[i].record_write = record_write;
 		i += 1;
 	}
-	if (!life)
-		destroy_agent_arr(dst);
 }
 
 t_agent_arr	create_agent_arr(size_t length,
@@ -61,12 +65,9 @@ t_agent_arr	create_agent_arr(size_t length,
 	dst.arr = malloc(sizeof(t_agent) * length);
 	if (dst.arr == NULL)
 		return (destroy_agent_arr(NULL));
-	dst.lock_write = malloc(sizeof(pthread_mutex_t));
-	if (dst.lock_write == NULL)
-		return (destroy_agent_arr(&dst));
-	pthread_mutex_init(dst.lock_write, NULL);
-	dst.arr[0] = init_agent((size_t)0, max_ite, max_wait, dst.lock_write);
+	dst.arr[0] = init_agent((size_t)0, max_ite, max_wait);
 	create_agent_arr_loop(&dst);
+	dst.record_write = dst.arr[0].record_write;
 	return (dst);
 }
 

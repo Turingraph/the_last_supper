@@ -10,13 +10,10 @@ t_agent_arr	destroy_agent_arr(t_agent_arr *dst)
 	out.length = 0;
 	if (dst == NULL || dst->arr == NULL || dst->length == 0)
 		return (out);
-	if (dst->lock_write != NULL)
-		pthread_mutex_destroy(dst->lock_write);
-	free(dst->lock_write);
-	dst->lock_write = NULL;
-	if (dst->arr[0].life != NULL)
-		pthread_mutex_destroy(&dst->arr[0].life->lock);
-	free(dst->arr[0].life);
+	if (dst->record_write != NULL)
+		pthread_mutex_destroy(&dst->record_write->lock);
+	free(dst->record_write);
+	dst->record_write = NULL;
 	i = 0;
 	while (i < dst->length)
 	{

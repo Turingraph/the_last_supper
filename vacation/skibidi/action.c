@@ -67,7 +67,7 @@ void	*action_skibidi_reset(void *input)
 		while (i < src->length)
 		{
 			skibidi = (t_skibidi *)src->arr[i].options;
-			if (get_recordb(src->arr[i].life) == false)
+			if (get_recordb(&src->arr[i].record_life) == false)
 				continue_loop = false;
 			if (!get_skibidi_urge(skibidi))
 				j += 1;
@@ -83,7 +83,7 @@ void	go_to_skibidi(t_agent *src)
 {
 	t_skibidi	*skibidi;
 
-	if (src == NULL || src->lock_write == NULL)
+	if (src == NULL)
 		return ;
 	pthread_mutex_lock(((t_skibidi *)src->options)->lock_skibidi);
 	write_agent(src, NULL, where_is_skibidi);
@@ -93,7 +93,7 @@ void	go_to_skibidi(t_agent *src)
 	set_recordi_ite(&src->record_ite);
 	pthread_mutex_unlock(((t_skibidi *)src->options)->lock_skibidi);
 	while (!get_skibidi_urge((t_skibidi *)src->options)
-		&& get_recordb(src->life))
+		&& get_recordb(&src->record_life))
 		usleep(500);
 }
 
@@ -104,10 +104,10 @@ void	*action_skibidi_agent(void *input)
 	if (input == NULL)
 		return (NULL);
 	src = (t_agent *)input;
-	while (!get_recordb(&src->turn_on) && get_recordb(src->life))
+	while (!get_recordb(&src->turn_on) && get_recordb(&src->record_life))
 		usleep(500);
 	ft_usleep(src->record_time.delay_first);
-	while (get_recordb(src->life)
+	while (get_recordb(&src->record_life)
 		&& schrodinger_time(&src->record_time, false)
 		&& schrodinger_ite(&(src->record_ite)))
 		go_to_skibidi(src);

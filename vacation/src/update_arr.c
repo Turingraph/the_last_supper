@@ -2,9 +2,17 @@
 
 void	kill_agents_arr(t_agent_arr *dst)
 {
+	size_t	i;
+
 	if (dst == NULL || dst->arr == NULL || dst->length == 0)
 		return ;
-	set_recordb(dst->arr[0].life, false);
+	set_recordb(dst->record_write, false);
+	i = 0;
+	while (i < dst->length)
+	{
+		set_recordb(&dst->arr[i].record_life, false);
+		i += 1;
+	}
 }
 
 void	set_recordt_start(t_recordt *src, bool monitor)

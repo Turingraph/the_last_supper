@@ -78,12 +78,12 @@ size_t	ft_putnbr_fd(int n, int fd, const char *base, size_t digits)
 void	write_agent(t_agent *src, void *option,
 	void (*write_action)(t_agent *src, void *option))
 {
-	if (src == NULL || src->lock_write == NULL || write_action == NULL)
+	if (src == NULL || src->record_write == NULL || write_action == NULL)
 		return ;
-	pthread_mutex_lock(src->lock_write);
-	if (get_recordb(src->life))
+	pthread_mutex_lock(&src->record_write->lock);
+	if (src->record_write->state)
 		write_action(src, option);
-	pthread_mutex_unlock(src->lock_write);
+	pthread_mutex_unlock(&src->record_write->lock);
 }
 
 void	write_default_die(t_agent *src, void *option)

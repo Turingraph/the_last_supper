@@ -67,11 +67,11 @@ typedef struct t_recordb
 typedef struct t_agent
 {
 	size_t			id;
-	t_recordb		*life;
+	t_recordb		record_life;
 	t_recordb		turn_on;
 	t_recordt		record_time;
 	t_recordi		record_ite;
-	pthread_mutex_t	*lock_write;
+	t_recordb		*record_write;
 	void			*options;
 }	t_agent;
 
@@ -83,7 +83,7 @@ typedef struct t_agent_arr
 {
 	size_t			length;
 	t_agent			*arr;
-	pthread_mutex_t	*lock_write;
+	t_recordb		*record_write;
 }	t_agent_arr;
 
 // atoi.c

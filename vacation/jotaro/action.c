@@ -56,11 +56,11 @@ void	*action_ora_agent(void *args)
 	if (args == NULL)
 		return (NULL);
 	src = (t_agent *)args;
-	while (!get_recordb(&src->turn_on) && get_recordb(src->life))
+	while (!get_recordb(&src->turn_on) && get_recordb(&src->record_life))
 		usleep(500);
 	ft_usleep(src->record_time.delay_first);
 	write_wait = 0;
-	while (get_recordb(src->life)
+	while (get_recordb(&src->record_life)
 		&& schrodinger_time(&src->record_time, false)
 		&& schrodinger_ite(&(src->record_ite)))
 	{

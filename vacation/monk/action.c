@@ -26,8 +26,7 @@ static bool	memento_mori(t_agent_arr *src, size_t i,
 	if (!src || !src->arr || src->length <= i)
 		return (false);
 	kill_agents_arr(src);
-	if (schrodinger_count_agents(count_agents)
-		&& !schrodinger_time(&src->arr[i].record_time, true))
+	if (schrodinger_count_agents(count_agents))
 		write_monk_agent(src->arr + i, SAY_DIE);
 	return (false);
 }
@@ -75,8 +74,8 @@ Meaning
 		such that all agents get the available food.
 
 Implies that
-*	N E / (N / 2) = E + S + T
-*	T = N E / (N / 2) - E - S
+*	E N / (N / 2) = E + S + T
+*	T = E N / (N / 2) - E - S
 
 Counter Example
 *	P = 610
@@ -85,9 +84,13 @@ Counter Example
 *	S = 200
 
 Calculate Counter Example
-*	T = N E / (N / 2) - E - S
-*	T = 1000 / 2 - 200 - 200
-*	T = 500 - 200 - 200
+*	T = E N / (N / 2) - E - S
+*	T = E 5 / 2 - E - S
+*	T = E 2 - E - S
+*	T = 200 * 2 - 200 - S
+*	T = 200 - S
+*	T = 200 - 200
+*	T = 0
 */
 
 /*
@@ -99,6 +102,16 @@ uint64_t	get_thinking_time(uint64_t length, uint64_t wait_in,
 	turns = length / (length / 2);
 	return (wait_in * turns - wait_in - wait_out);
 }
+*/
+
+/*
+Formula
+*	P = E + S + T
+*	T = P - E - S
+Meaning
+*	P = max_wait
+*	E = wait in
+*	S = wait out
 */
 
 uint64_t get_thinking_time(uint64_t length,
@@ -120,11 +133,20 @@ uint64_t get_thinking_time(uint64_t length,
         return (UINT64_MAX);
 
     cycle = wait_in * rounds;
-    if (cycle <= wait_in || cycle - wait_in <= wait_out)
+    if (cycle <= wait_out + wait_in)
         return (0);
 
     return (cycle - wait_in - wait_out);
 }
+
+		// else if (src->record_time.max_wait > src->record_time.wait_in_lock - src->record_time.wait_out_lock)
+		// 	ft_usleep(src->record_time.max_wait - src->record_time.wait_in_lock - src->record_time.wait_out_lock);
+
+		// else if (chakra->count_agents->max % 2 == 1
+		// 	&& src->record_time.wait_in_lock >= chakra->count_agents->max / 2)
+		// 	ft_usleep(src->record_time.wait_in_lock - chakra->count_agents->max / 2);
+		// else if (chakra->count_agents->max % 2 == 1)
+		// 	ft_usleep(src->record_time.wait_in_lock);
 
 void	*action_monk_agent(void *input)
 {
@@ -149,11 +171,8 @@ void	*action_monk_agent(void *input)
 			ft_usleep(src->record_time.delay_first);
 			first = false;
 		}
-		else
-			ft_usleep(get_thinking_time(
-					chakra->count_agents->max,
-					src->record_time.wait_in_lock,
-					src->record_time.wait_out_lock));
+		else if (chakra->count_agents->max % 2 == 1)
+			ft_usleep(src->record_time.wait_in_lock);
 		concentrate_chakra(src, chakra, src->id % 2 == 0, true);
 		if (schrodinger_time(&src->record_time, false))
 			set_recordt_last(&src->record_time, false);

@@ -43,7 +43,11 @@ void	write_monk_agent(t_agent *src, t_say_action act)
 	if (act != SAY_DIE)
 		write_agent(src, &act, write_philo);
 	else
+	{
+		pthread_mutex_lock(src->lock_write);
 		write_philo(src, &act);
+		pthread_mutex_unlock(src->lock_write);
+	}
 }
 
 /*
